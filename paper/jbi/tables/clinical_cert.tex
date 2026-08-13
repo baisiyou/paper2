@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Clinical certificates on virgin Cert. \textbf{CRR-Boot}: empirical held-out selection gate $U_{\mathrm{Boot}}{<}{-}\gamma$ with budget $B_{\mathrm{Boot}}{=}\max(0,-U_{\mathrm{Boot}}-\gamma)$. Primary operational $\gamma{=}0.01$; $B_{\mathrm{Boot}}$ uses that margin. Columns ``$\gamma{=}0$'' / ``$\gamma{=}0.01$'' report the held-out selection action (candidate iff $U_{\mathrm{Boot}}{<}{-}\gamma$). \textbf{CRR-Formal} / \textbf{Formal-EB}: report-only Hoeffding and Maurer--Pontil UCBs (never the selection gate). Holdout $\bar D$: patient-mean of Cert $d_i$. I-SPY1: $\bar D$ $=$ mean of fold-level Cert $\bar D$; $U_{\mathrm{Boot}}$, $U_{\mathrm{Formal}}$, $U_{\mathrm{EB}}$ $=$ median of fold-level UCBs (not patient-pooled; $N_{\mathrm{cert}}$ is per-fold; ref$=$GBM fixed by config).}
+\label{tab:clinical_cert}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+Cohort & $N_{\mathrm{cert}}$ & $\bar D$ & $U_{\mathrm{Boot}}$ & $B_{\mathrm{Boot}}$ & $U_{\mathrm{Formal}}$ & $U_{\mathrm{EB}}$ & $B_{\mathrm{Formal}}$ & Action $\gamma{=}0$ & Primary $\gamma{=}0.01$ \\
+\midrule
+METABRIC & 327 & -0.091 & -0.005 & 0.000 & 1.779 & 0.796 & 0.000 & candidate & ref \\
+TCGA-BRCA & 39 & -0.300 & 0.020 & 0.000 & 5.115 & 6.801 & 0.000 & ref & ref \\
+I-SPY1 (agg.\ stability) & 29$^{\dagger}$ & -0.277 & 0.000 & 0.000 & 6.280 & 8.506 & 0.000 & ref & ref \\
+\multicolumn{10}{l}{\scriptsize Fold-wise: 1/10 folds pass $U_{\mathrm{Boot}}{<}{-}\gamma$ ($\gamma{=}0$ sensitivity); aggregate stability summary $=$ ref under primary $\gamma{=}0.01$ (not a deploy policy). $^{\dagger}$per-fold Cert $n$. $B_{\mathrm{Boot}}$ empirical; $B_{\mathrm{Formal}}$ FS-certified; $U_{\mathrm{EB}}$ report-only.} \\
+\bottomrule
+\end{tabular}}
+\end{table}

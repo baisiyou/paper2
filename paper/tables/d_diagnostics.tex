@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{$d_i$ diagnostics on Cert (clipped NLL $\varepsilon{=}10^{-6}$, $B{=}{-}\log\varepsilon{\approx}13.8$). Holdout: patient-level Cert sample. I-SPY1: across-fold aggregates---$\bar D$ $=$ mean of fold-level Cert $\bar D$; $U_{\mathrm{Boot}}$/$U_{\mathrm{Formal}}$ $=$ median of fold-level UCBs (same rule as Table~\ref{tab:clinical_cert} / Table~\ref{tab:clipping_sens} at $\varepsilon{=}10^{-6}$; mean fold $U$ is \emph{not} reported here); $n$ $=$ per-fold Cert size; $\max|d_i|$ $=$ max over folds.}
+\label{tab:d_diagnostics}
+\begin{tabular}{lcccccc}
+\toprule
+Cohort & $n$ & $\bar D$ & $\max|d_i|$ & Formal radius & $U_{\mathrm{Boot}}$ & $U_{\mathrm{Formal}}$ \\
+\midrule
+Synthetic & 2251 & -0.023 & 1.642 & 0.713 & -0.016 & 0.690 \\
+METABRIC & 327 & -0.091 & 13.064 & 1.870 & -0.005 & 1.779 \\
+TCGA-BRCA & 39 & -0.300 & 12.081 & 5.415 & 0.020 & 5.115 \\
+I-SPY1 (across folds) & 29$^{\dagger}$ & -0.277 & 12.717 & 6.280 & 0.000 & 6.280 \\
+\multicolumn{7}{l}{\scriptsize $^{\dagger}$I-SPY1 $n$: per-fold Cert size (median across folds), not pooled.} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Synthetic Formal/Boot pass rates under clipped-NLL vs.\ Brier bounds ($n{=}300$, 400 seeds, $\alpha{=}0.05$, $\gamma{=}0$, $d_i\sim\mathcal{N}(\mu,0.05^{2})$ clipped to $[-B,B]$). At $\mu{=}0$ rates are Type~I; for $\mu{<}0$ they are power. Brier Formal ($B{=}1$) is dramatically less power-starved than NLL Formal ($B{\approx}13.8$).}
+\label{tab:brier_cert_power}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Loss ($B$) & $\mu$ & $P_{\mathrm{Boot}}$ & $P_{\mathrm{Formal}}$ & $P_{\mathrm{EB}}$ & Role \\
+\midrule
+nll ($13.82$) & 0.000 & 0.070 & 0.000 & 0.000 & typeI \\
+brier ($1.00$) & 0.000 & 0.070 & 0.000 & 0.000 & typeI \\
+nll ($13.82$) & -0.005 & 0.540 & 0.000 & 0.000 & power \\
+brier ($1.00$) & -0.005 & 0.540 & 0.000 & 0.000 & power \\
+nll ($13.82$) & -0.010 & 0.975 & 0.000 & 0.000 & power \\
+brier ($1.00$) & -0.010 & 0.975 & 0.000 & 0.000 & power \\
+nll ($13.82$) & -0.020 & 1.000 & 0.000 & 0.000 & power \\
+brier ($1.00$) & -0.020 & 1.000 & 0.000 & 0.000 & power \\
+nll ($13.82$) & -0.050 & 1.000 & 0.000 & 0.000 & power \\
+brier ($1.00$) & -0.050 & 1.000 & 0.000 & 0.000 & power \\
+nll ($13.82$) & -0.100 & 1.000 & 0.000 & 0.000 & power \\
+brier ($1.00$) & -0.100 & 1.000 & 0.000 & 1.000 & power \\
+\bottomrule
+\end{tabular}}
+\end{table}

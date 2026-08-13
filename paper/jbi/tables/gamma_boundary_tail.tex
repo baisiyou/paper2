@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{CRR-Boot Type~I at the margin boundary $\mu{=}{-}\gamma$ under non-Gaussian nulls at clinical-small Cert sizes $n\in\{30,40\}$ (and $n{=}100,300$ for context; Section~\ref{app:boot_families}; $500$ seeds, $\alpha{=}0.05$, $\sigma{=}0.05$). Skewed nulls inflate Type~I at $n{\sim}30$; heavy tails are milder but still above the gaussian baseline at the smallest $n$.}
+\label{tab:gamma_boundary_tail}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+$n$ & family & $\gamma{=}0$ & $\gamma{=}0.005$ & $\gamma{=}0.01$ & $\gamma{=}0.015$ & $\gamma{=}0.02$ \\
+\midrule
+30 & gaussian & 0.052 & 0.066 & 0.062 & 0.042 & 0.062 \\
+30 & skewed & 0.108 & 0.106 & 0.088 & 0.098 & 0.092 \\
+30 & heavy\_tail & 0.060 & 0.064 & 0.068 & 0.074 & 0.058 \\
+\midrule
+40 & gaussian & 0.064 & 0.058 & 0.064 & 0.042 & 0.046 \\
+40 & skewed & 0.108 & 0.090 & 0.088 & 0.088 & 0.078 \\
+40 & heavy\_tail & 0.072 & 0.070 & 0.054 & 0.066 & 0.058 \\
+\midrule
+100 & gaussian & 0.058 & 0.068 & 0.068 & 0.052 & 0.040 \\
+100 & skewed & 0.064 & 0.080 & 0.074 & 0.060 & 0.074 \\
+100 & heavy\_tail & 0.060 & 0.050 & 0.044 & 0.050 & 0.054 \\
+\midrule
+300 & gaussian & 0.048 & 0.040 & 0.036 & 0.060 & 0.052 \\
+300 & skewed & 0.068 & 0.056 & 0.046 & 0.058 & 0.064 \\
+300 & heavy\_tail & 0.044 & 0.064 & 0.044 & 0.046 & 0.050 \\
+\bottomrule
+\end{tabular}}
+\end{table}

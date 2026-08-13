@@ -1,0 +1,30 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.egg-info/
+.pytest_cache/
+outputs/
+miccai/
+
+# Redistributable-restricted / derived patient tables (rebuild with scripts/)
+data/imaging/*/raw/
+data/imaging/*/processed/cohort.csv
+data/imaging/bus/
+
+# Compiled PDFs (keep graphical abstract)
+paper/main.pdf
+paper/jbi/main.pdf
+paper/jbi/supplement.pdf
+paper/jbi/*.aux
+paper/jbi/*.log
+paper/jbi/*.out
+paper/jbi/*.blg
+paper/jbi/*.bbl
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.bbl
+paper/main.tex
+paper/update_cert_table.py.DISABLED

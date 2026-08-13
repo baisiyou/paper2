@@ -1,0 +1,535 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{caption}
+\usepackage{xspace}
+\onehalfspacing
+
+\newcommand{\SRR}{\textsc{SRR}\xspace}
+\newcommand{\CRR}{\textsc{CRR}\xspace}
+\newtheorem{proposition}{Proposition}
+\graphicspath{{figures/}{../figures/}}
+
+\title{When should we route? A recoverability audit for changing a clinical
+reference model in breast cancer recurrence prediction}
+\author{
+Yuran Zhang$^{a}$,
+Rubing Zhang$^{b,*}$\\[0.4em]
+{\small $^{a}$McGill University, Montreal, Quebec, Canada}\\
+{\small $^{b}$Vanier College, Montreal, Quebec, Canada}\\
+{\small $^{*}$Corresponding author.}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\textbf{Objective.}
+Clinical teams often maintain several calibrated models for the same
+recurrence endpoint. We ask when residual diversity is recoverable by
+\emph{hard routing}, only by \emph{soft combination}, or should be refused in
+favor of a deployed reference.
+
+\textbf{Methods.}
+We define a recoverability ladder
+$L_{\mathrm{O3}}\le L_{\mathrm{soft}}^\star(Z)\le L_{\mathrm{hard}}^\star(Z)\le L_{\mathrm{ref}}$
+and the decomposition
+$\Delta_{\mathrm{hind}}=\Delta_{\mathrm{hard}}+\Delta_{\mathrm{comb}}+\Delta_{\mathrm{irrec}}$
+under the current experts and information set $Z$.
+A dual-gate protocol \emph{promotes} a conditional-regret candidate for
+held-out evaluation only if the percentile-bootstrap UCB satisfies
+$U_{\mathrm{Boot}}{<}{-}\gamma$ with primary $\gamma{=}0.01$ NLL
+($\gamma{=}0$ is sensitivity).
+Formal Hoeffding / Maurer--Pontil budgets are
+reported, not used for selection. The primary soft action is a Cal
+simplex mixture-NLL convex ensemble; logistic stacking and MoE are
+sensitivity only.
+Hard and soft Cert tests are \emph{separate pre-specified audits} (no
+arbitration that picks the lower UCB).
+Evaluation uses a synthetic stress cohort and three public datasets
+(METABRIC 60-month RFS; TCGA-BRCA 60-month DFS; I-SPY1 3-year RFS), with
+patient-level four-way splits.
+
+\textbf{Results.}
+Matched oracles identify ROUTE, COMBINE, and KEEP regimes.
+Primary hard \CRR\ refuses on all three clinical cohorts (METABRIC
+$U_{\mathrm{Boot}}{=}{-}0.005\not<{-}0.01$).
+The primary soft audit (simplex mixture-NLL) promotes COMBINE on METABRIC
+($U_{\mathrm{Boot}}^{\mathrm{w}}{=}{-}0.021$) and KEEP on TCGA ($U{\approx}0$).
+Corresponding Test $\Delta\mathrm{NLL}$ is $-0.014$ $[{-}0.027,{-}0.001]$ and
+$0.000$ $[0.000,0.000]$.
+On 100 METABRIC splits, hard Boot passes $6/100$ times at $\gamma{=}0.01$;
+mix-NLL Boot-passes $21/100$ ($20/21$ with Test $\Delta{<}0$).
+Soft-gated mean NLL is $0.581$ versus always-mix $0.553$ and ref $0.599$.
+Population $\Delta_{\mathrm{pop}}$ remains unidentified clinically.
+
+\textbf{Conclusion.}
+The appropriate informatics action is often to keep the reference rather than
+promote a router. The protocol is a generalizable recoverability
+\emph{governance screen} for clinical model stacks, with breast cancer as the
+testbed; live deployment still requires external or prospective validation.
+\end{abstract}
+
+\noindent\textbf{Keywords:}
+clinical decision support;
+model governance;
+selective prediction;
+ensemble methods;
+proper scoring rules;
+breast cancer recurrence;
+bootstrap;
+finite-sample certification
+
+\section{Introduction}
+\label{sec:intro}
+Hospitals that run machine-learning decision support rarely have a single
+model. They accumulate logistic scores, gradient-boosted trees, neural nets,
+and later ensembles for the same endpoint. The operational question is not
+``which architecture wins AUROC?'' but \emph{when is it justified even to
+promote a candidate to replace a deployed reference}~\cite{van2019calibration,norgeot2020minimar}.
+Changing a live score without a minimum-benefit rule and without external
+validation can inject noise into oncology workflows; refusing to promote a
+candidate when a recoverable gap exists wastes calibrated diversity.
+
+Breast cancer recurrence prediction is a natural testbed: public cohorts
+exist, proper scores (NLL, Brier) are clinically more relevant than ranking
+alone~\cite{gneiting2007strictly}, and fusion papers often report gains that
+are hard to attribute once patient leakage and censoring are
+controlled~\cite{kaufman2012leakage,huang2020fusion}.
+We hold the feature regime fixed---structured clinical covariates, with
+handcrafted I-SPY1 radiomics only as a small-$n$ stress set---and treat the
+already-trained stack as given. Endpoints follow each public dataset
+(METABRIC 60-month RFS; TCGA 60-month DFS; I-SPY1 3-year RFS) and are
+\emph{not} claimed to be clinically identical.
+
+The methodological object is a recoverability audit. Hard routing can recover
+error only if some baseline is better than the reference inside a deployable
+information set $Z$. Soft combination can recover additional error when
+experts have opposing residual bias even if no single expert dominates.
+If neither budget is identifiable, or if a virgin certificate split does not
+support a pre-specified margin, the protocol \emph{keeps the reference} for
+held-out evaluation. That refuse-to-change outcome is a success of
+governance, not a failed router. A Cert pass promotes a candidate for Test
+evaluation and for later prospective checks; it does \emph{not} authorize
+changing a live clinical system.
+
+\paragraph{Statement of Significance.}
+\begin{center}
+\small
+\begin{tabular}{p{0.22\textwidth}p{0.72\textwidth}}
+\toprule
+Problem or Issue &
+Clinical teams maintain multiple calibrated models for one endpoint but lack
+a protocol for when routing or combining them should replace a deployed
+reference. \\
+What is Already Known &
+Stacking and mixtures often improve proper scores; selective prediction and
+conformal methods address abstention; leakage, calibration, and censoring
+are known evaluation pitfalls. \\
+What this Paper Adds &
+A recoverability ladder (Proposition~\ref{prop:order}) that splits residual error into hard-selectable,
+combination-only, and residual gaps, plus a dual-gate (empirical Boot vs.\
+Formal) with primary $\gamma{=}0.01$. Clinically, hard routing is not
+established; the primary soft action is COMBINE on METABRIC and KEEP on
+TCGA. \\
+Who would benefit &
+Informatics groups that govern model stacks, clinical ML teams deciding
+whether to promote a candidate off a live reference, and researchers working
+on routing or ensemble methods. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Related Work}
+\label{sec:related}
+Multimodal oncology risk models fuse structured covariates with imaging
+descriptors~\cite{huang2020fusion,vale2021multimodal,chitalia2022ispy1}.
+We stay in the exported-feature regime to isolate evaluation methodology from
+representation learning. Calibration and proper scoring remain first-class
+clinical requirements~\cite{guo2017calibration,zadrozny2002transforming,van2019calibration}.
+Mixture-of-experts and stacking exploit complementary
+experts~\cite{jacobs1991adaptive,wolpert1992stacked,breiman1996bagging};
+they do not answer when a \emph{hard} switch is identifiable.
+Selective prediction and conformal methods support
+abstention~\cite{geifman2017selective,vovk2005algorithmic,angelopoulos2023conformal};
+\CRR\ is complementary: it gates a change of the reference rather than
+wrapping a single model.
+Finite-sample mean bounds (Hoeffding, Maurer--Pontil) supply certificates
+with explicit Type~I control at the cost of
+power~\cite{hoeffding1963,maurer2009empirical}.
+Our contribution is a \emph{method of methods}: measure recoverability before
+routing, distinguish hard vs.\ soft budgets, and refuse when the certificate
+does not clear a pre-specified margin.
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Problem and cohorts}
+\label{sec:cohorts}
+Let $\mathcal{M}$ be a finite family of probability models with a designated
+reference $m_{\mathrm{ref}}$ (Cal-best single model, or a pre-fixed slot).
+Loss $\ell$ is clipped Bernoulli NLL (primary) or Brier (sensitivity).
+$Z$ is a deployable information set (clinical covariates and error-map
+features; never the label).
+We study (C0)~a synthetic stress generator ($N{=}10{,}000$);
+(C1)~METABRIC~\cite{curtis2012metabric} 60-month RFS ($N{\approx}2185$);
+(C2)~TCGA-BRCA 60-month DFS ($N{\approx}264$);
+(C3)~I-SPY1~\cite{chitalia2022ispy1,newitt2016ispy1} 3-year RFS radiomics
+stress ($N{=}145$, $5{\times}2$ folds).
+On I-SPY1, NLL/Brier/AUROC columns are \emph{fold-means};
+certificate $U_{\mathrm{Boot}}$ and COMBINE/KEEP use the \emph{median}
+fold UCB so one low-$U$ fold cannot create a pass; Test $\Delta$ is the
+fold-median with $[q_{25},q_{75}]$ (not a mean of fold CIs).
+All splits are at the patient-identity level:
+Train$\cap$Cal$\cap$Cert$\cap$Test$=\emptyset$.
+Train fits baselines and the router; Cal fits isotonic maps and ensembles;
+Cert is used \emph{only} for gating; Test is final metrics.
+Censored-before-horizon patients are not treated as non-events.
+Baselines are $\ell_2$-logistic regression, gradient-boosted trees, and a
+small MLP, each isotonic-calibrated on Cal.
+The reference is the Cal-best single model except where a slot is pre-fixed
+(I-SPY1 uses GBM on every fold to avoid tiny-fold ref flips).
+Error-opportunity features (entropy, cross-model disagreement, optional
+trajectory flags) form $Z$ for the hard router; they are never labels.
+Sharing Cal between isotonic fitting and ensemble/reference selection can
+induce calibration--selection optimism; it is not Test leakage.
+
+\subsection{Recoverability ladder}
+\label{sec:ladder}
+O3 is hindsight selection of the best expert after $y$ is revealed
+(diagnostic, not deployable).
+The hard ceiling $L_{\mathrm{hard}}^\star(Z)$ is the population risk of the
+$Z$-measurable selector $m_{\mathrm{hard}}^\star(z)=\arg\min_m\mathbb{E}[\ell_m\mid Z{=}z]$.
+Soft combination uses $w(Z)\in\Delta^{K-1}$ and
+$p_w=\sum_m w_m(Z)\,p_m$. The soft ceiling is
+\begin{equation}
+  L_{\mathrm{soft}}^\star(Z)
+  =\inf_{w(Z)}\mathbb{E}\bigl[\ell(p_w(X),Y)\bigr].
+\end{equation}
+\begin{proposition}[Recoverability ordering]
+\label{prop:order}
+For $Y\in\{0,1\}$ and binary NLL or Brier, with $p_m(x)\in(0,1)$,
+\[
+  L_{\mathrm{O3}}
+  \;\le\;
+  L_{\mathrm{soft}}^\star(Z)
+  \;\le\;
+  L_{\mathrm{hard}}^\star(Z)
+  \;\le\;
+  L_{\mathrm{ref}}.
+\]
+\end{proposition}
+\begin{proof}
+Vertices of $\Delta^{K-1}$ are feasible (one-hot weights recover experts), so
+$L_{\mathrm{soft}}^\star(Z)\le L_{\mathrm{hard}}^\star(Z)$.
+If $m_{\mathrm{ref}}\in\mathcal{M}$, the constant selector
+$m_{\mathrm{hard}}(z)\equiv m_{\mathrm{ref}}$ is feasible, so
+$L_{\mathrm{hard}}^\star(Z)\le L_{\mathrm{ref}}$.
+Any mixture satisfies $p_w(x)\in[\min_m p_m(x),\max_m p_m(x)]$.
+For $y{=}1$, both $-\log p$ and $(1-p)^2$ decrease on $(0,1)$;
+for $y{=}0$, $-\log(1-p)$ and $p^2$ increase. Hence
+$\min_m\ell(p_m,y)\le\ell(p_w,y)$ pointwise, and
+$L_{\mathrm{O3}}\le L_{\mathrm{soft}}^\star(Z)$.
+\end{proof}
+Write
+\begin{align}
+  \Delta_{\mathrm{hard}} &= L_{\mathrm{ref}}-L_{\mathrm{hard}}^\star,\\
+  \Delta_{\mathrm{comb}} &= L_{\mathrm{hard}}^\star-L_{\mathrm{soft}}^\star,\\
+  \Delta_{\mathrm{irrec}} &= L_{\mathrm{soft}}^\star-L_{\mathrm{O3}},
+\end{align}
+where $\Delta_{\mathrm{irrec}}$ is residual under the \emph{current} experts,
+$Z$, and convex-mixture class---not absolute irrecoverability.
+ROUTE / COMBINE / KEEP are population-regime labels on a matched-oracle
+simulator (finite $J{=}8$ partition of $Z$; cell-wise hard selector and
+Brent-optimized convex mixture; visual cutoff $\varepsilon_{\mathrm{vis}}{=}0.005$,
+not operational $\gamma$).
+
+The primary empirical soft candidate is a Cal-constant convex mixture
+whose weights minimize Cal mixture NLL (clipped $\varepsilon{=}10^{-6}$):
+\begin{equation}
+\label{eq:mix_nll}
+  \hat w
+  \;=\;
+  \arg\min_{w\in\Delta^{K-1}}
+  \sum_{i\in\mathrm{Cal}}\ell\Bigl(\sum_m w_m p_m(x_i),\,y_i\Bigr),
+\end{equation}
+\begin{equation}
+\label{eq:soft_star}
+  p_{\hat w}(x)=\sum_{m\in\mathcal{M}} \hat w_m\,p_m(x),
+  \qquad \hat w\in\Delta^{K-1}.
+\end{equation}
+This is a feasible point in the $Z$-constant convex-mixture class, not the
+$Z$-measurable soft oracle $L_{\mathrm{soft}}^\star(Z)$.
+Numerically we evaluate a barycentric lattice ($n_{\mathrm{grid}}{=}40$) and
+polish by SLSQP from the lattice minimizer, the vertices, uniform, and the
+unit-temperature softmax of per-expert Cal NLLs
+(Supplement).
+That softmax heuristic is \emph{not} the primary rule: at temperature $1$ it
+collapses toward uniform averaging whenever expert Cal NLLs are close, and it
+does not minimize mixture NLL.
+Logistic stacking $\sigma(\beta_0+\sum_m\beta_m p_m)$ is a broader class and is
+sensitivity only; MoE uses matched $Z$ but is also not the clinical action.
+Implemented RIC$^*$ on clinical data is a \emph{proxy}: if it fails to
+dominate $m_{\mathrm{ref}}$, $\Delta_{\mathrm{pop}}$ is reported unidentified.
+Finite-sample RIC is a plug-in selector on Cal; the gap
+$L_{\mathrm{RIC}}-L_{\mathrm{hard}}^\star$ scales with rare cells and a thin
+slack $\Delta_{\mathrm{pop}}-\gamma$, which is why small recoverable effects
+are hard to learn even before the Cert gate.
+
+\subsection{Gated recoverability routing}
+\label{sec:crr}
+The hard candidate $\pi$ is conditional-regret selective recovery (\SRR).
+Per-case winner labels are high-variance, so we estimate
+$d_m(z)=\mathbb{E}[\ell_m-\ell_{m_{\mathrm{ref}}}\mid Z{=}z]$ with
+gradient-boosted regressors on Train using calibrated OOF features and
+patient-grouped OOF residual scales (Supplement, SRR specification). The policy emits
+$m_{\mathrm{ref}}$ unless some $m$ satisfies
+$\hat d_m(z)<-\delta_{\mathrm{sw}}$,
+$d_{\mathrm{UCB}}(z)<-\tfrac12\delta_{\mathrm{sw}}$, and entropy at or below
+the Cal quantile; $\delta_{\mathrm{sw}}$ is the \emph{router} margin
+(default $0.01$ on METABRIC/TCGA, $0.03$ on I-SPY1), distinct from $\gamma$.
+On Cert let $d_i=\ell(\pi(x_i),y_i)-\ell(m_{\mathrm{ref}}(x_i),y_i)$ and
+$\mu=\mathbb{E}[D]$. Patient-block percentile bootstrap gives a one-sided UCB
+$U_{\mathrm{Boot}}$. Primary selection:
+\begin{equation}
+  \text{pass iff}\quad U_{\mathrm{Boot}}<-\gamma,\qquad \gamma=0.01~\mathrm{NLL}.
+\end{equation}
+Refuse $\Rightarrow$ held-out Test predictions equal $m_{\mathrm{ref}}$.
+A pass \emph{promotes} $\pi$ as a candidate for Test evaluation; it is not
+a live-deployment decision.
+$\gamma{=}0$ is reported as sensitivity only.
+Boot is an empirical power-oriented screen, \emph{not} a finite-sample
+safety certificate (simulations show Type~I inflation at small skewed $n$;
+Supplement).
+A separate Hoeffding UCB $U_{\mathrm{Formal}}$ (and Maurer--Pontil Formal-EB)
+is reported; we reserve ``certified'' for Formal.
+Hard \SRR\ and the primary soft ensemble are audited on the same virgin Cert
+as \emph{separate pre-specified tests}
+($d_i^{\mathrm{hard}}=\ell_{\pi,i}-\ell_{\mathrm{ref},i}$ and
+$d_i^{\mathrm{soft}}=\ell_{\mathrm{w},i}-\ell_{\mathrm{ref},i}$).
+We do \emph{not} choose the lower UCB, and we do \emph{not} define an
+arbitration rule that prefers ROUTE over COMBINE when both pass: both
+candidates would be promoted for further validation.
+Because the two tests are not a joint family, this protocol does \emph{not}
+provide family-wise error control across hard and soft audits.
+Logistic stacking and MoE are sensitivity-only Cert rows, not additional
+arms in a selection contest.
+Operationally: (1)~fit baselines and \SRR\ on Train/Cal;
+(2)~compute $U_{\mathrm{Boot}}$ for hard \SRR\ vs.\ $m_{\mathrm{ref}}$ on
+Cert; (3)~if $U_{\mathrm{Boot}}<{-}0.01$, promote \SRR\ for Test evaluation,
+else keep $m_{\mathrm{ref}}$ on Test;
+(4)~separately, apply the same inequality to the pre-fixed simplex
+mixture-NLL ensemble (COMBINE vs.\ KEEP as a second audit);
+(5)~report $U_{\mathrm{Formal}}$ without using it to select.
+Whenever $\gamma{=}0$ and $\gamma{=}0.01$ disagree, the primary decision is
+$\gamma{=}0.01$.
+
+\begin{proposition}[Harmful-deployment control, Formal]
+\label{prop:hoeffding}
+If $d_i\in[-B,B]$ i.i.d.,
+$U_{\mathrm{Formal}}=\hat\mu+B\sqrt{2\log(1/\alpha)/n}$ satisfies
+$\mathbb{P}(\mu>U_{\mathrm{Formal}})\le\alpha$. Passing
+$U_{\mathrm{Formal}}<-\gamma$ controls
+$\sup_{\mu\ge-\gamma}P(\mathrm{pass})\le\alpha$.
+\end{proposition}
+Clipped NLL uses $\varepsilon{=}10^{-6}$, so $B{=}{-}\log\varepsilon\approx 13.8$;
+Brier uses $B{=}1$. The large NLL range is why Formal is typically powerless
+at clinical Cert $n$ even when Boot has power. We do not claim that every
+finite-sample bounded-mean certificate is powerless---only the Hoeffding /
+Maurer--Pontil forms we evaluated.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Matched oracles identify when routing is even on the table}
+Figure~\ref{fig:hard_soft_phase} and Table~\ref{tab:hard_soft_oracle} show the
+controlled simulator. At $\rho_{\mathrm{info}}{=}0$, $\rho_{\mathrm{comp}}{=}1$,
+$\Delta_{\mathrm{hard}}{=}0$ and $\Delta_{\mathrm{comb}}{=}0.015$ (COMBINE).
+Raising router information yields ROUTE; both near zero yields KEEP.
+This is a finite partition of $Z$, not the unrestricted $Z$-measurable
+infimum. Soft oracles use bounded Brent minimization ($xatol{=}10^{-8}$).
+
+A weak-reference synthetic audit (Table~\ref{tab:strong_ref_synth}) is the
+only setting where hard \CRR\ is selected and improves Test NLL; under the
+strongest single baseline, Boot refuses. Logistic stacking is an empirical
+soft comparator there, not a feasible proxy for $L_{\mathrm{soft}}^\star$.
+
+\subsection{Primary hard CRR refuses on all three clinical cohorts}
+Tables~\ref{tab:clinical_main}--\ref{tab:clinical_cert} are synchronized.
+METABRIC $U_{\mathrm{Boot}}{=}{-}0.005$: $\gamma{=}0$ would select the
+candidate (Test $\Delta\mathrm{NLL}{=}{+}0.002$ $[{-}0.028,0.031]$), but
+primary $\gamma{=}0.01$ keeps GBM (NLL $0.603$, $\Delta{=}0$).
+That pair---a negative UCB smaller than the operational margin, and a Test
+point estimate with no gain---is the motivation for $\gamma$, not a
+post-hoc cutoff.
+TCGA ($U_{\mathrm{Boot}}{=}0.020$) and I-SPY1 (median-fold $U{=}0$;
+$1/10$ folds pass at both margins) keep the reference under the primary
+rule. Uncapped \SRR\ is not a promoted policy; it is the candidate the
+gate is allowed to refuse.
+RIC$^*$ proxies fail dominance, so clinical $\Delta_{\mathrm{pop}}$ is
+unidentified---we do not claim hard recoverability is absent, only that it
+is not established.
+IPCW reweighting of horizon-evaluable Test (Supplement) preserves the
+METABRIC ranking and the primary-CRR-equals-ref identity.
+
+\subsection{Primary soft action: COMBINE on METABRIC, KEEP on TCGA}
+Table~\ref{tab:soft_cert} uses one pre-specified primary soft candidate, the
+Cal simplex mixture-NLL ensemble~\eqref{eq:mix_nll}.
+METABRIC $U_{\mathrm{Boot}}^{\mathrm{w}}{=}{-}0.021{<}{-}0.01$ promotes
+COMBINE as a Cert-screen action; Test $\Delta\mathrm{NLL}{=}{-}0.014$
+$[{-}0.027,{-}0.001]$.
+TCGA selects essentially the reference itself ($\hat w_{\mathrm{lr}}{\approx}1$;
+$U{\approx}0$) and keeps it; Test $\Delta\mathrm{NLL}{=}0.000$ $[0.000,0.000]$.
+I-SPY1 primary soft Cert keeps
+(median-fold $U{=}0.151$; Test fold-median $\Delta{=}0.000$ $[{-}0.045,0.307]$).
+Stacking and MoE are sensitivity-only Cert rows and are \emph{not} used to
+justify the primary COMBINE/KEEP labels.
+On these three cohorts, hard \CRR\ never passes at $\gamma{=}0.01$, so
+hard/soft dual-pass arbitration does not arise; the protocol still treats
+the two audits as separate and does not control a joint family-wise error
+rate.
+
+\subsection{Repeated splits: the soft gate trades power for safety}
+On 100 METABRIC patient-level re-splits (Table~\ref{tab:metabric_repeats}),
+hard \CRR\ at primary $\gamma{=}0.01$ yields $6/100$ Boot passes; $5/6$ have
+negative uncapped-\SRR\ Test $\Delta$ versus $52/94$ among fails (mean
+$\Delta$ $-0.060$ vs.\ $+0.002$). The $\gamma{=}0$ sensitivity is $8/100$.
+With $n_{\mathrm{pass}}{=}6$ this is descriptive enrichment, not a
+Fisher-significant identification claim.
+The same splits decompose the primary soft gate.
+Mix-NLL Boot-passes $21/100$ at $\gamma{=}0.01$.
+Pass splits are enriched for Test benefit:
+$\mathbb{E}[\Delta_{\mathrm{mix}}\mid\mathrm{pass}]{=}{-}0.086$ versus
+$\mathbb{E}[\Delta_{\mathrm{mix}}\mid\mathrm{fail}]{=}{-}0.035$;
+$20/21$ passes have $\Delta{<}0$ and $19/21$ have $\Delta{<}{-}0.01$,
+with one harmful pass ($\Delta{=}{+}0.007$).
+The gate is conservative: $70/79$ fails still have $\Delta{<}0$ and
+$52/79$ have $\Delta{<}{-}0.01$.
+The operational policy $L_{\mathrm{soft\text{-}gated}}$ (mix iff pass, else
+ref) has mean Test NLL $0.581$, between $L_{\mathrm{ref}}{=}0.599$ and
+ungated always-mix $0.553$ ($\approx 40\%$ of the always-mix gain).
+
+\subsection{Score dependence and Formal power}
+Under $\gamma{=}0$, METABRIC NLL Boot can pass while Brier Boot refuses;
+under primary $\gamma{=}0.01$, both refuse.
+Formal remains FAIL on clinical Cert; switching to Brier ($B{=}1$) narrows
+radii without unlocking a Formal pass at observed effect sizes
+(Supplement). Percentile Boot Type~I inflates at $n{\sim}30$ under skewed
+nulls (nominal $\alpha{=}0.05$).
+
+\input{tables/hard_soft_oracle}
+\input{tables/strong_ref_synth}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{hard_soft_phase.png}
+\caption{Matched-oracle phase diagram. Left: ROUTE / COMBINE / KEEP under
+$\varepsilon_{\mathrm{vis}}{=}0.005$ (not operational $\gamma$).
+Right: $\Delta_{\mathrm{comb}}$ with $\Delta_{\mathrm{hard}}{=}0.01$ contour.
+$Z$ is the $J{=}8$ cell partition used by the oracles.}
+\label{fig:hard_soft_phase}
+\end{figure}
+
+\input{tables/clinical_main}
+\input{tables/clinical_delta}
+\input{tables/clinical_cert}
+\input{tables/soft_cert}
+\input{tables/metabric_repeats}
+
+\section{Discussion}
+\label{sec:discussion}
+This is not a paper in which a router wins on METABRIC. The informatics
+contribution is a protocol that asks, in order: is residual diversity
+hard-selectable, only combinable, or unavailable; can finite data learn it;
+and does an untouched Cert split justify \emph{promoting} a candidate under a
+minimum-benefit margin?
+
+The path here is governance: a candidate is promoted for held-out evaluation
+only if it clears $\gamma{=}0.01$ on virgin Cert. That is not a license to
+change a live reference; external or prospective validation remains required.
+Primary hard \CRR\ keeps the reference on all three cohorts.
+The primary soft ensemble is the only COMBINE \emph{screen} (METABRIC);
+TCGA's simplex weights collapse to the reference. That cohort-dependence
+is the result, not a nuisance.
+The METABRIC 100-split audit shows the intended governance shape: the soft
+gate concentrates larger Test gains and almost never promotes a harmful
+split, while withholding mix on many splits that would have improved Test
+NLL---an explicit safety--power cost of requiring virgin-Cert evidence.
+Hard and soft audits stay separate: we do not arbitrage them into a single
+winner, and we do not claim joint family-wise error control.
+Percentile bootstrap is retained as a power-oriented empirical screen, not as
+a stand-alone clinical safety mechanism. At clinical-small skewed Cert sizes
+($n{\sim}30$) its boundary Type~I can inflate above nominal $\alpha{=}0.05$;
+Formal supplies the Type~I-controlled report and is typically too wide to
+fire (Supplement: Boot families, $\gamma$ sensitivity, Hoeffding radius).
+
+Limitations are explicit. Clinical hard (and matched soft) ceilings remain
+unidentified. Cal is shared by calibration and ensemble/reference selection
+(not Test leakage; nested Cal-half sensitivity in the Supplement). Percentile Boot Type~I can reach ${\approx}0.11$ under
+skewed Cert laws versus nominal $0.05$. I-SPY1 is a stress set, not an
+efficacy cohort. Formal certificates that we evaluated are power-starved;
+we do not claim every finite-sample bound is powerless.
+Implemented \SRR\ lacks routing-margin / noise-condition theory; that is a
+future ML contribution, not required for this audit.
+Recurrence probabilities remain decision-support signals, not directives;
+recoverable slices should be monitored for equity if they correlate with
+protected attributes.
+
+\section{Conclusion}
+\label{sec:conclusion}
+We proposed a recoverability audit for clinical model stacks and instantiated
+it on breast cancer recurrence prediction. Under the primary protocol, hard
+routing is not promoted on METABRIC, TCGA, or I-SPY1; the simplex mixture-NLL
+ensemble is promoted as a COMBINE \emph{candidate} only on METABRIC;
+and refuse-to-change is a valid informatics outcome.
+Live clinical deployment is out of scope until external or prospective
+validation. The methods apply to any setting where multiple calibrated
+predictors share an endpoint and a deployed reference must not be changed
+casually.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Yuran Zhang:} methodology, software, investigation, writing---original draft.
+\textbf{Rubing Zhang:} conceptualization, methodology, supervision, writing---review and editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or
+personal relationships that could have appeared to influence the work
+reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the
+public, commercial, or not-for-profit sectors.
+
+\section*{Ethics}
+The study uses only public, de-identified cohorts (METABRIC; TCGA-BRCA;
+I-SPY1 clinical and radiomics tables under TCIA CC~BY~3.0). No TCIA images
+were trained on. No new human-subjects enrollment was performed.
+
+\section*{Data availability}
+Code and experiment configs are at
+\url{https://github.com/baisiyou/paper2}.
+Source datasets are available from the
+METABRIC, TCGA, and TCIA/I-SPY1 distributors under their licenses.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Large language models were used to assist with code scaffolding and
+copy-editing. The authors reviewed every scientific claim, table, and
+citation. No generative AI was used to create the graphical abstract or
+other figures.
+
+{\small
+\setlength{\bibsep}{0.2ex}
+\bibliographystyle{unsrtnat}
+\bibliography{../references}
+}
+
+\end{document}

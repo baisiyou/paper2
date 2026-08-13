@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{METABRIC \emph{split-stability} audit over 100 patient-level 4-way re-splits of the \emph{same} cohort (not 100 populations). Primary hard pass $=$ $U_{\mathrm{Boot}}{<}{-}\gamma$ at $\gamma{=}0.01$ ($\gamma{=}0$: 8/100). Refused CRR equals ref; enrichment uses uncapped \SRR\ Test $\Delta\mathrm{NLL}$. Soft rows: mix-NLL vs.\ the same splits. $L_{\mathrm{soft\text{-}gated}}$ uses mix on Boot-pass and ref otherwise; $L_{\mathrm{always\text{-}mix}}$ is ungated. Test outcomes $\Delta_{\mathrm{mix}}{<}0$ and ${<}{-}0.01$ (aligned with $\gamma$).}
+\label{tab:metabric_repeats}
+\begin{tabular}{lc}
+\toprule
+Quantity (primary $\gamma{=}0.01$) & Estimate \\
+\midrule
+Hard CRR Boot-pass fraction (splits) & 6/100 (0.060) \\
+Splits with $\Delta_{\mathrm{SRR}}{<}0$ & 57/100 (0.570) \\
+Among pass splits: $\Delta_{\mathrm{SRR}}{<}0$ & 5/6 (0.833) \\
+Among fail splits: $\Delta_{\mathrm{SRR}}{<}0$ & 52/94 (0.553) \\
+Mean $\Delta_{\mathrm{SRR}}$ on pass / fail splits & -0.060 / 0.002 \\
+Among pass splits: $\Delta_{\mathrm{SRR}}{>}0$ & 1/6 \\
+Mean NLL ref / CRR($\gamma{=}0.01$) / SRR & 0.599 / 0.595 / 0.597 \\
+\midrule
+Soft mix-NLL Boot-pass ($\gamma{=}0.01$) & 21/100 (0.210) \\
+Among pass: $\Delta_{\mathrm{mix}}{<}0$ / ${<}{-}0.01$ & 20/21 / 19/21 \\
+Among fail: $\Delta_{\mathrm{mix}}{<}0$ / ${<}{-}0.01$ & 70/79 / 52/79 \\
+Mean $\Delta_{\mathrm{mix}}$ on pass / fail & -0.086 / -0.035 \\
+Among pass: $\Delta_{\mathrm{mix}}{>}0$ & 1/21 \\
+Mean NLL $L_{\mathrm{ref}}$ / always-mix / soft-gated & 0.599 / 0.553 / 0.581 \\
+\bottomrule
+\end{tabular}
+\end{table}

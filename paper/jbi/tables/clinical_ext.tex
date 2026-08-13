@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Extended clinical metrics (AUPRC$\uparrow$, ECE$\downarrow$). I-SPY1 reports fold-mean; CRR rows match the main-text clinical-results table (primary $\gamma{=}0.01$ refuses $\Rightarrow$ CRR equals ref).}
+\label{tab:clinical_ext}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcc cc cc}
+\toprule
+ & \multicolumn{2}{c}{METABRIC} & \multicolumn{2}{c}{TCGA} & \multicolumn{2}{c}{I-SPY1} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Method & AUPRC & ECE & AUPRC & ECE & AUPRC & ECE \\
+\midrule
+LR & 0.467 & 0.047 & 0.500 & 0.101 & 0.298 & 0.140 \\
+GBM & 0.464 & 0.075 & 0.404 & 0.137 & 0.291 & 0.130 \\
+MLP & 0.482 & 0.049 & 0.355 & 0.126 & 0.234 & 0.163 \\
+Cal-best & 0.464 & 0.075 & 0.500 & 0.101 & 0.286 & 0.139 \\
+Stacking & 0.520 & 0.068 & 0.576 & 0.111 & 0.313 & 0.064 \\
+Mixture-NLL ens. & 0.520 & 0.068 & 0.593 & 0.101 & 0.312 & 0.145 \\
+MoE gate & 0.525 & 0.064 & 0.536 & 0.127 & --- & --- \\
+SRR uncapped & 0.457 & 0.070 & 0.487 & 0.119 & 0.269 & 0.132 \\
+CRR-Boot (primary $\gamma{=}0.01$) & 0.464 & 0.075 & 0.500 & 0.101 & 0.291 & 0.130 \\
+CRR-Boot ($\gamma{=}0$ sensitivity) & 0.457 & 0.070 & 0.500 & 0.101 & 0.276 & 0.131 \\
+$\widehat{\mathrm{RIC}}^\star$ & 0.472 & 0.081 & 0.448 & 0.156 & 0.290 & 0.196 \\
+RIC & 0.484 & 0.076 & 0.444 & 0.113 & 0.299 & 0.168 \\
+O3 hindsight & 0.816 & 0.134 & 0.883 & 0.112 & 0.826 & 0.177 \\
+\bottomrule
+\end{tabular}}
+\end{table}

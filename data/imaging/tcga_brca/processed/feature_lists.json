@@ -1,0 +1,34 @@
+{
+  "source": "tcga_brca",
+  "endpoint": "DFS_event_by_60m",
+  "horizon_months": 60.0,
+  "n_patients": 264,
+  "n_rows": 264,
+  "event_rate": 0.2803030303030303,
+  "ehr_cols": [
+    "AGE",
+    "stage_ord",
+    "cat_SUBTYPE",
+    "cat_SEX",
+    "cat_RACE",
+    "cat_ETHNICITY",
+    "cat_RADIATION_THERAPY",
+    "cat_PATH_T_STAGE",
+    "cat_PATH_N_STAGE",
+    "cat_PATH_M_STAGE"
+  ],
+  "img_cols": [],
+  "feature_cols": [
+    "AGE",
+    "stage_ord",
+    "cat_SUBTYPE",
+    "cat_SEX",
+    "cat_RACE",
+    "cat_ETHNICITY",
+    "cat_RADIATION_THERAPY",
+    "cat_PATH_T_STAGE",
+    "cat_PATH_N_STAGE",
+    "cat_PATH_M_STAGE"
+  ],
+  "note": "Independent TCGA-BRCA clinical survival cohort; no imaging."
+}

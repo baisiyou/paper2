@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{CRR-Boot power $P(U_{\mathrm{Boot}}{<}{-}\gamma)$ at true
+$\mu{=}{-0.01}$ with $\gamma{=}0$ vs.\ Cert size and distribution family
+(Appendix~\ref{app:boot_families}; $400$ seeds, $\sigma{=}0.05$).
+Power collapses at $n{\sim}30$--$40$ (TCGA/I-SPY regime) even when
+$\mu{<}{-}\gamma$.}
+\label{tab:boot_n_power}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Family & $n{=}30$ & $n{=}40$ & $n{=}100$ & $n{=}300$ & $n{=}500$ \\
+\midrule
+gaussian\_clip & 0.330 & 0.383 & 0.608 & 0.965 & 1.000 \\
+skewed & 0.200 & 0.200 & 0.292 & 0.555 & 0.665 \\
+heavy\_tail & 0.292 & 0.360 & 0.570 & 0.907 & 0.975 \\
+rare\_outlier & 0.292 & 0.318 & 0.487 & 0.870 & 0.975 \\
+\bottomrule
+\end{tabular}}
+\end{table}

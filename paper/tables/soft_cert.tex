@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Pre-fixed soft-combination virgin-Cert audits (separate from the hard-routing CRR gate; \emph{not} multi-arm selection on Cert). \textbf{Primary soft candidate:} Cal simplex mixture-NLL convex ensemble (feasible $Z$-constant mixture). Logistic stacking and MoE are \emph{sensitivity} comparators only (broader / matched-$Z$ classes) and do \emph{not} define the clinical COMBINE/KEEP action. For each candidate, $d_i{=}\ell_{\mathrm{soft},i}-\ell_{\mathrm{ref},i}$ on Cert yields $U_{\mathrm{Boot}}^{\mathrm{soft}}$. Primary soft action uses $\gamma{=}0.01$ on the weighted ensemble (COMBINE/KEEP); sensitivity rows report Boot pass/fail only. $\gamma{=}0$ is zero-margin sensitivity. I-SPY1: median fold $U$ (aggregate stability).}
+\label{tab:soft_cert}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllcccc}
+\toprule
+Cohort & Role & Soft candidate & $U_{\mathrm{Boot}}$ & Gate $\gamma{=}0$ & Gate $\gamma{=}0.01$ & Hard CRR primary \\
+\midrule
+METABRIC & primary & Mixture-NLL ens. & -0.021 & combine & combine & KEEP \\
+ & sensitivity & Stacking & -0.026 & pass & pass &  \\
+ & sensitivity & MoE gate & -0.030 & pass & pass &  \\
+TCGA-BRCA & primary & Mixture-NLL ens. & 0.000 & keep & keep & KEEP \\
+ & sensitivity & Stacking & 0.031 & fail & fail &  \\
+ & sensitivity & MoE gate & 0.262 & fail & fail &  \\
+I-SPY1 (agg.) & primary & Mixture-NLL ens. & 0.151 & keep & keep & KEEP \\
+ & sensitivity & Stacking & 0.018 & fail & fail &  \\
+\bottomrule
+\end{tabular}}
+\end{table}

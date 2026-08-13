@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Finite-sample gates under clipped-NLL $B{\approx}13.8$ ($R{=}2B{\approx}27.6$): $P(U{<}{-}\gamma)$ at true $\mu{=}{-}0.02$, $\gamma{=}0$ (500 seeds). Formal-EB uses Maurer--Pontil Thm.~4 (Prop.~\ref{prop:eb}: $\ln(2/\alpha)$ and $7R\ln(2/\alpha)/(3(n-1))$); it is valid and variance-adaptive, but the range-linear term still yields near-zero power at clinical $n$---so EB does \emph{not} close the safety--power frontier under clipped NLL.}
+\label{tab:formal_eb_power}
+\begin{tabular}{lcccc}
+\toprule
+Gate & $n{=}40$ & $n{=}100$ & $n{=}300$ & $n{=}500$ \\
+\midrule
+Boot (empirical) & 0.830 & 0.988 & 1.000 & 1.000 \\
+Formal (Hoeffding) & 0.000 & 0.000 & 0.000 & 0.000 \\
+Formal-EB & 0.000 & 0.000 & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

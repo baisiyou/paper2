@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{CRR-Boot empirical pass rate $P(U_{\mathrm{Boot}}{<}{-}\gamma)$ at
+true $\mu{=}{-}\gamma$ with $\gamma{=}0$ across Cert sizes matching clinical
+regimes (METABRIC ${\sim}327$, TCGA ${\sim}39$, I-SPY fold ${\sim}29$) and
+non-Gaussian null families (Section~\ref{app:boot_families}; $400$ seeds,
+$\alpha{=}0.05$, $n_{\mathrm{boot}}{=}400$, $\sigma{=}0.05$,
+$\varepsilon{=}10^{-6}$).
+Rates near $\alpha$ are \emph{consistent with} nominal level---not a verified
+finite-sample bound. At small $n$, \emph{skewed} nulls inflate Type~I most
+clearly; heavy-tail / rare-outlier effects are milder but still visible.}
+\label{tab:boot_n_typeI}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Null family & $n{=}30$ & $n{=}40$ & $n{=}100$ & $n{=}300$ & $n{=}500$ \\
+\midrule
+gaussian\_clip & 0.048 & 0.075 & 0.052 & 0.070 & 0.058 \\
+skewed & 0.130 & 0.092 & 0.095 & 0.072 & 0.045 \\
+heavy\_tail & 0.070 & 0.062 & 0.050 & 0.043 & 0.040 \\
+rare\_outlier & 0.062 & 0.065 & 0.072 & 0.052 & 0.043 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Strong-reference synthetic recoverability audit. \texttt{weak\_lr}: intentional weak reference (mechanism setting). \texttt{best\_single}: Cal-NLL argmin among \{LR,GBM,MLP\}. $\widehat{\Delta}_{\mathrm{hard}}{=}L_{\mathrm{ref}}-L_{\widehat{\mathrm{RIC}}^\star}$ (proxy for $\Delta_{\mathrm{pop}}$); $\widehat{\Delta}_{\mathrm{soft}}{=}L_{\mathrm{ref}}-L_{\mathrm{stack}}$ (empirical stacking gap; logistic stacking is a broader class than the Cal simplex mixture~\eqref{eq:mix_nll}--\eqref{eq:soft_star}, not a feasible proxy for $L_{\mathrm{soft}}^\star$); $\widehat{\Delta}_{\mathrm{comb}}{=}L_{\widehat{\mathrm{RIC}}^\star}-L_{\mathrm{stack}}$ (proxy gap only---\textbf{not} identified $\Delta_{\mathrm{comb}}$). Negative $\widehat{\Delta}_{\mathrm{hard}}$ $=$ unidentified.}
+\label{tab:strong_ref_synth}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccccccc}
+\toprule
+Mode & Ref & $L_{\mathrm{ref}}$ & $L_{\mathrm{CRR}}$ & $L_{\mathrm{stack}}$ & $L_{\widehat{\mathrm{RIC}}^\star}$ & $\Delta_{\mathrm{hind}}$ & $\widehat{\Delta}_{\mathrm{hard}}$ & $\widehat{\Delta}_{\mathrm{soft}}$ & $\widehat{\Delta}_{\mathrm{comb}}$ \\
+\midrule
+weak\_lr & lr & 0.601 & 0.585 & 0.590 & 0.583 & 0.122 & 0.018 & 0.011 & -0.007 \\
+best\_single & mlp & 0.592 & 0.592 & 0.590 & 0.584 & 0.112 & 0.008 & 0.002 & -0.007 \\
+\bottomrule
+\end{tabular}}
+\end{table}

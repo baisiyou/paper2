@@ -1,0 +1,18 @@
+Dear Editor,
+
+Please consider our manuscript, “When should we route? A recoverability audit for changing a clinical reference model in breast cancer recurrence prediction,” as an Original Research Paper in the Journal of Biomedical Informatics.
+
+JBI asks machine-learning submissions to demonstrate methodological novelty with generalizable lessons, not incremental classifier gains. This paper is a method of methods for a real clinical-informatics problem: hospitals already maintain several calibrated models for the same endpoint, yet have no principled rule for when to route among them, combine them, or refuse to change a deployed reference.
+
+We introduce a recoverability ladder that decomposes residual proper-score error into (i) a hard-selection budget, (ii) a combination-only budget, and (iii) a residual gap under the current experts and information set Z. A dual-gate protocol then separates an empirical held-out selection screen (percentile bootstrap with a pre-specified minimum-benefit margin γ=0.01) from a report-only finite-sample Formal certificate. Breast cancer recurrence (METABRIC RFS, TCGA DFS, I-SPY1 RFS) is the testbed; the object of study is the audit, not a new fusion architecture.
+
+The clinical headline is disciplined refusal, not a routing win. Under the primary hard gate, all three cohorts keep the reference. A single pre-specified soft candidate (Cal simplex mixture-NLL ensemble) is promoted as COMBINE on METABRIC and KEEP on TCGA as a separate Cert audit (no hard-vs-soft arbitration and no joint family-wise error control; stacking is sensitivity only). On 100 METABRIC re-splits the soft gate enriches large Test gains and almost never promotes a harmful split, while capturing only part of the ungated mix benefit (an explicit safety–power cost). A Boot pass is a governance / candidate-promotion screen on retrospective splits, not authorization to change a live clinical system. Population hard recoverability remains unidentified on clinical data; we report that limit rather than overclaim it.
+
+We believe this fits JBI’s emphasis on generalizable informatics methods, patient-safety-relevant model governance, and honest evaluation. A structured abstract, Statement of Significance, graphical abstract, competing-interest declaration, and a supplement containing additional calibration tables are included. The work uses only public de-identified cohorts (METABRIC, TCGA-BRCA, I-SPY1/TCIA).
+
+Thank you for your consideration.
+
+Sincerely,
+Rubing Zhang (corresponding author)
+Vanier College, Montreal, Quebec, Canada
+Co-author: Yuran Zhang, McGill University, Montreal, Quebec, Canada

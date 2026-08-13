@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering
+\caption{Paired $\Delta\mathrm{NLL}=\mathrm{NLL}_{\mathrm{method}}-\mathrm{NLL}_{\mathrm{ref}}$ (negative $=$ better than ref). METABRIC/TCGA: patient-block bootstrap point estimate with 95\% CI on holdout Test. I-SPY1: \emph{fold-wise} median $\Delta$ with $[q_{25},q_{75}]$ across the 10 folds (repeated-CV distribution; \textbf{not} a population 95\% CI---averaging fold CI endpoints would be invalid for a certification paper). Primary CRR ($\gamma{=}0.01$) refuses on all three cohorts $\Rightarrow$ $\Delta{=}0$. Oracles are diagnostic (O3 peeks at $y$). Ladder footer: a negative $\widehat{\Delta}_{\mathrm{pop}}{=}L_{\mathrm{ref}}{-}L_{\widehat{\mathrm{RIC}}^\star}$ is \textbf{unidentified} population recoverability (proxy failure), \emph{not} negative $\Delta_{\mathrm{pop}}$.}
+\label{tab:clinical_delta}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+Method & METABRIC $\Delta$NLL [95\% CI] & TCGA $\Delta$NLL [95\% CI] & I-SPY1 $\Delta$ med $[q_{25},q_{75}]$ \\
+\midrule
+LR & 0.000 [-0.036, 0.040] & 0.000 [0.000, 0.000] & 0.372 [-0.004, 0.488] \\
+GBM & 0.000 [0.000, 0.000] & 0.082 [-0.028, 0.214] & 0.000 [0.000, 0.000] \\
+MLP & 0.050 [-0.038, 0.158] & 0.368 [0.015, 1.005] & 0.384 [0.151, 0.484] \\
+Cal-best & 0.000 [0.000, 0.000] & 0.000 [0.000, 0.000] & 0.350 [0.000, 1.138] \\
+Stacking & -0.047 [-0.124, -0.001] & 0.084 [0.012, 0.177] & -0.050 [-0.341, -0.002] \\
+Mixture-NLL ens. & -0.014 [-0.027, -0.001] & 0.000 [-0.000, 0.000] & 0.000 [-0.045, 0.307] \\
+MoE gate & -0.015 [-0.039, 0.010] & 0.110 [-0.048, 0.355] & --- \\
+SRR uncapped & 0.002 [-0.029, 0.032] & 0.051 [0.003, 0.124] & 0.000 [0.000, 0.007] \\
+CRR-Boot (primary $\gamma{=}0.01$) & 0.000 [0.000, 0.000] & 0.000 [0.000, 0.000] & 0.000 [0.000,0.000] \\
+CRR-Boot ($\gamma{=}0$ sensitivity) & 0.002 [-0.029, 0.032] & 0.000 [0.000, 0.000] & 0.000 [0.000, 0.000] \\
+$\widehat{\mathrm{RIC}}^\star$ & 0.031 [-0.012, 0.111] & 0.338 [-0.036, 0.958] & 0.435 [0.419, 0.739] \\
+RIC & 0.026 [-0.027, 0.110] & 0.013 [-0.009, 0.038] & 0.366 [0.030, 0.787] \\
+O3 hindsight & -0.148 [-0.175, -0.121] & -0.063 [-0.120, -0.020] & -0.184 [-0.527, -0.111] \\
+\midrule
+\multicolumn{4}{p{0.95\textwidth}}{\textit{Ladder:} true $\Delta_{\mathrm{pop}}\ge 0$ is unidentified on these cohorts (proxy $\widehat{\mathrm{RIC}}^\star$ fails dominance). Report proxy $\widehat{\Delta}_{\mathrm{pop}}{=}L_{\mathrm{ref}}{-}L_{\widehat{\mathrm{RIC}}^\star}$ (not a population claim) / $\Delta_{\mathrm{hind}}$: MET \textbf{unidentified} (proxy ${=}{-0.031}$)~/~0.148; TCGA \textbf{unidentified} (proxy ${=}{-0.338}$)~/~0.063; I-SPY1 \textbf{unidentified} (proxy ${=}{-0.635}$)~/~0.340.} \\
+\bottomrule
+\end{tabular}}
+\end{table*}

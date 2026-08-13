@@ -1,0 +1,32 @@
+source: synthetic
+seed: 7
+n_patients: 10000
+calibration: isotonic
+ref_name: lr
+split_ratios: [0.55, 0.15, 0.15, 0.15]
+router:
+  switch_delta: 0.01
+  model: gbm
+  min_n: 30
+  z_score: 0.0
+  max_entropy_q: 0.95
+  n_oof_splits: 5
+  require_global_nonworse: true
+  global_slack: 0.02
+  min_gate_n: 80
+subgroup:
+  alpha: 1.10
+  beta: 0.05
+  opportunity_alpha: 1.30
+  min_n: 25
+bootstrap:
+  n_boot: 2000
+certify:
+  margin_gamma: 0.0  # pre-fixed; pass iff U < -gamma
+  enabled: true
+  alpha: 0.05
+  n_boot: 2000
+  method: bootstrap
+  fallback: ref
+output_dir: outputs
+leakage_control: true

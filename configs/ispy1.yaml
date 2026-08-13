@@ -1,0 +1,41 @@
+source: ispy1
+seed: 7
+calibration: isotonic
+ref_name: gbm
+cohort_csv: data/imaging/ispy1/processed/cohort.csv
+feature_lists: data/imaging/ispy1/processed/feature_lists.json
+label_col: y
+patient_col: patient_id
+protocol: kfold
+n_splits: 5
+n_repeats: 2
+pca_dim: 16
+role: stress_small_n
+survival:
+  enabled: true
+  horizon_days: 1095.75
+router:
+  switch_delta: 0.03
+  model: gbm
+  min_n: 8
+  z_score: 1.0
+  max_entropy_q: 0.85
+  n_oof_splits: 5
+  global_slack: 0.01
+  min_gate_n: 80
+subgroup:
+  alpha: 1.05
+  beta: 0.08
+  opportunity_alpha: 1.20
+  min_n: 8
+bootstrap:
+  n_boot: 800
+certify:
+  margin_gamma: 0.01  # primary operational margin; pass iff U < -gamma
+  enabled: true
+  alpha: 0.05
+  n_boot: 800
+  method: bootstrap
+  fallback: ref
+output_dir: outputs/ispy1
+leakage_control: false

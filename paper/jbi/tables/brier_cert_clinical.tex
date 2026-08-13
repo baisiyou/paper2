@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Certification under clipped NLL ($B{\approx}13.8$) vs.\ Brier ($B{=}1$) on the same virgin Cert differences for uncapped \SRR\ vs.\ ref. Boot columns use the $\gamma{=}0$ sensitivity (pass iff $U_{\mathrm{Boot}}{<}0$); under the primary $\gamma{=}0.01$, METABRIC NLL Boot also refuses ($U{=}{-}0.006\not<{-}0.01$ in this table; main-text Cert table reports $-0.005$ after rounding). Formal/EB use Hoeffding and Maurer--Pontil UCBs. Test $\Delta$ is the holdout mean loss difference (method$-$ref).}
+\label{tab:brier_cert_clinical}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+Cohort & Loss & $B$ & $\bar D$ & $U_{\mathrm{Boot}}$ & Boot & $U_{\mathrm{Formal}}$ & Formal & Test $\Delta$ \\
+\midrule
+METABRIC & nll & 13.816 & -0.092 & -0.006 & PASS & 1.778 & FAIL & 0.001 \\
+ & brier & 1.000 & -0.010 & 0.001 & FAIL & 0.125 & FAIL & 0.000 \\
+\midrule
+TCGA-BRCA & nll & 13.816 & -0.300 & 0.015 & FAIL & 5.115 & FAIL & 0.051 \\
+ & brier & 1.000 & -0.007 & 0.002 & FAIL & 0.385 & FAIL & 0.018 \\
+\bottomrule
+\end{tabular}}
+\end{table}
