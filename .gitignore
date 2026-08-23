@@ -18,6 +18,7 @@ paper/jbi/main.pdf
 paper/jbi/supplement.pdf
 paper/jamia/main.pdf
 paper/jamia/supplement.pdf
+paper/jamia/main_flat.tex
 paper/jamia/*.aux
 paper/jamia/*.log
 paper/jamia/*.out

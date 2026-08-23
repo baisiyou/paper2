@@ -27,7 +27,7 @@ in Breast Cancer Cohorts}
 \author{%
 Rubing Zhang\\
 Vanier College, Montreal, Quebec, Canada\\
-\href{mailto:rubing.zhang@example.com}{rubing.zhang@example.com}%
+\href{mailto:baisiyou@users.noreply.github.com}{baisiyou@users.noreply.github.com}%
 }
 \date{}
 
@@ -39,48 +39,37 @@ predictive modeling; reproducibility of results; machine learning
 
 \begin{abstract}
 \noindent\textbf{Objective:}
-Multimodal recurrence stacks are often deployed without asking whether held-out
-evidence justifies replacing an incumbent model. We developed and evaluated a
-\emph{recoverability audit} that separates hindsight opportunity from
-hard-routable, combination-favored, and irreducible components before any switch.
+Multimodal recurrence stacks are often deployed without held-out evidence
+that replacing an incumbent model is justified. We evaluated a
+\emph{recoverability audit} separating hindsight opportunity from hard-routable,
+combination-favored, and irreducible components.
 
 \noindent\textbf{Materials and Methods:}
-We applied a four-split protocol (Train/Cal/Cert/Test) to METABRIC
-($N{=}2185$), TCGA-BRCA, I-SPY1, and a synthetic stress cohort. A
-bootstrap upper-confidence bound on Cert-layer regret
-($U_{\mathrm{Boot}}{<}{-}\gamma$, $\gamma{=}0.01$) gates deployment; a parallel
-soft-mixture gate tests combination value. We calibrated O3 hindsight gaps
-against same-architecture seed nulls across $K\in\{2,3,5,10\}$, audited repeated
-METABRIC splits ($N_{\mathrm{seeds}}{=}40$), and measured finite-sample action
-recovery on a matched simulator.
+Four-split Train/Cal/Cert/Test evaluation on METABRIC ($N{=}2185$), TCGA-BRCA,
+I-SPY1, and a synthetic cohort. A bootstrap Cert regret UCB
+($U_{\mathrm{Boot}}{<}{-}\gamma$, $\gamma{=}0.01$) gates hard deployment; a
+parallel soft-mixture gate tests combination value. We calibrated O3 gaps against
+same-architecture seed nulls ($K\in\{2,3,5,10\}$), audited 40 METABRIC splits,
+and measured simulator action recovery.
 
 \noindent\textbf{Results:}
-On every clinical cohort the primary \textbf{hard} gate \emph{refused} to replace
-the reference (METABRIC GBM Test NLL$=0.600$; TCGA LR $=0.532$). Population
-ceiling proxies exceeded the reference at clinical $N$, so residual opportunity
-was \textbf{unidentified}. Cert means were tail-dominated on METABRIC
-($\max|d_i|{>}|\sum d_i|$). The METABRIC O3 gap was largely reproducible by
-same-architecture seed multiplicity (83\% on the canonical split; median
-$\approx$58\% at $K{=}3$ across 20 independent seed groups, rising with $K$).
-Hard-gate pass enriched ungated routing on only 10\% of splits without reliable
-discrimination ($P(\Delta{<}0\mid\mathrm{pass}){=}0.50$). The \textbf{soft}
-gate showed preliminary enrichment ($P(\mathrm{pass}){=}0.20$;
-$P(\Delta{<}{-}\gamma\mid\mathrm{pass}){=}0.88$ vs.\ $0.59$ among fails).
-Simulator action recovery was strong for refusal and routing but weak for
-COMBINE (operational recall $\approx$0.60 at $n_{\mathrm{Cert}}{=}327$).
+Every clinical cohort \textbf{refused} hard replacement (METABRIC GBM NLL
+0.600; TCGA LR 0.532). Population ceilings failed at clinical $N$
+(\textbf{unidentified} $\widehat{\Delta}_{\mathrm{pop}}$). METABRIC Cert means
+were tail-dominated. O3 gaps were largely reproducible by seed multiplicity
+(83\% seed-null on the canonical split; median 58\% at $K{=}3$). Hard-gate pass
+(10\%) did not enrich routing ($P(\Delta{<}0\mid\mathrm{pass}){=}0.50$). Soft
+gate pass (20\%) showed preliminary margin-aligned enrichment
+($P(\Delta{<}{-}\gamma\mid\mathrm{pass}){=}0.88$ vs.\ 0.59 among fails).
+Simulator COMBINE recall was low (0.60 at $n_{\mathrm{Cert}}{=}327$).
 
 \noindent\textbf{Discussion:}
-The informatics contribution is a deployable audit framework---not a new
-architecture---that makes \emph{when not to switch} a first-class outcome.
-Refusal is often the correct clinical action when recoverability is
-unidentified, Cert $n$ is small, or gains are tail-sensitive.
+The contribution is a deployable audit making \emph{when not to switch} explicit;
+refusal is often correct when recoverability is unidentified or Cert $n$ is small.
 
 \noindent\textbf{Conclusion:}
-Before replacing a breast-cancer recurrence model, teams should audit whether
-residual opportunity is real, hard-selectable or combination-favored, learnable at
-available $N$, and strong enough to justify changing the incumbent. Our dual-gate
-protocol supports that decision; conservative refusal was the dominant
-clinical outcome.
+Teams should audit recoverability before replacing recurrence models; conservative
+refusal was the dominant clinical outcome in our cohorts.
 \end{abstract}
 
 %==============================================================================
@@ -135,8 +124,7 @@ population ($\varepsilon_{\mathrm{vis}}{=}0.005$) and operational
 ($\gamma{=}0.01$) action labels (Table~\ref{tab:action_recovery}).
 
 Code, configs, and canonical tables:
-\url{https://github.com/PLACEHOLDER/recoverability-audit} (to be finalized at
-acceptance).
+\url{https://github.com/baisiyou/paper2}.
 
 %==============================================================================
 \section{Results}
@@ -192,6 +180,10 @@ candidate losses (upper bound, not an implemented-router guarantee).
 \caption{Recoverability ladder on synthetic weak-reference cohort (Test NLL).
 Primary $\gamma{=}0.01$ gate refuses; uncapped \SRR\ is ablation only.}
 \label{fig:ladder}
+
+\noindent\textit{Alt text:} Bar chart of Test negative log-likelihood from reference
+through fusion, routing, and hindsight oracles on the synthetic cohort; the
+primary gated router equals the reference.
 \end{figure}
 
 \begin{figure}[t]
@@ -199,6 +191,10 @@ Primary $\gamma{=}0.01$ gate refuses; uncapped \SRR\ is ablation only.}
 \includegraphics[width=0.62\linewidth]{../figures/action_recovery.png}
 \caption{Operational action recovery heatmap ($n_{\mathrm{Cert}}{=}327$).}
 \label{fig:action}
+
+\noindent\textit{Alt text:} Heatmap of operational action-recovery accuracy across
+simulator information and complementarity axes at Cert size 327; darker cells
+indicate higher accuracy.
 \end{figure}
 
 %==============================================================================
@@ -207,7 +203,7 @@ Primary $\gamma{=}0.01$ gate refuses; uncapped \SRR\ is ablation only.}
 \textbf{Informatics contribution.} We provide a reproducible audit protocol that
 turns ``should we deploy the stack?'' into an estimand with explicit refusal
 semantics---aligned with selective prediction and learning-to-defer
-literature\citep{geifman2017selective,mozannar2020learning} but specialized to
+literature\citep{geifman2017selective,mozannar2020consistent} but specialized to
 survival NLL and multimodal breast-cancer cohorts.
 
 \textbf{Clinical interpretation.} Negative results are informative: when Cert $n$
@@ -242,8 +238,8 @@ Not applicable (no individual patient data).
 
 \noindent\textbf{Availability of data and materials.}
 METABRIC and TCGA-BRCA are available via cBioPortal; I-SPY1 via TCIA. Analysis
-code, configuration files, and canonical output manifest are provided in the
-project repository (URL to be added at publication).
+code, configuration files, and canonical output manifest are at
+\url{https://github.com/baisiyou/paper2}.
 
 \noindent\textbf{Competing interests.}
 The author declares no competing interests.
@@ -263,7 +259,7 @@ I-SPY1 tables are used under TCIA CC~BY~3.0.
 Large language models assisted with code scaffolding and copy-editing; all claims
 were verified by the author.
 
-\bibliographystyle{plainnat}
+\bibliographystyle{vancouver}
 \bibliography{../references}
 
 \end{document}

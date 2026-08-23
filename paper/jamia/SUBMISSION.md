@@ -21,15 +21,26 @@ tectonic main.tex
 tectonic supplement.tex
 ```
 
-**注意:** JAMIA 要求 **Word 双行距** 投稿。可用 Pandoc 转换：
+**注意:** JAMIA 要求 **Word 双行距** 投稿。导出脚本：
 
 ```bash
-pandoc main.tex -o jamia_main.docx --bibliography=../references.bib
+cd paper/jamia
+./export_docx.sh
 ```
 
-上传前在 Word 中：双倍行距、表嵌入正文首次引用处、图单独上传。
+生成 `jamia_main.docx`（含展开后的 4 张主表、Vancouver 顺序编码参考文献）。
+LaTeX 源稿亦使用 `\bibliographystyle{vancouver}`。
 
-## 主文 vs 当前 `paper/main.tex`
+- 作者邮箱：`baisiyou@users.noreply.github.com`（可改为机构邮箱）
+- 代码仓库：https://github.com/baisiyou/paper2
+- 摘要词数：约 **221** 词（≤250）
+- 主文词数：约 **1500–2000** 词（含表，远低于 4000 上限；以 Word 统计为准）
+- 图 alt text：已写在每张图 caption 下方
+
+## 投稿前必做
+
+- [ ] 在 Word 中确认全文 **双倍行距**（Layout → Paragraph → Double）
+- [ ] 用 Word 字数统计复核主文 ≤4000 词（不含参考文献）
 
 | 项目 | CHIL/MLHC 版 (`main.tex`) | JAMIA 版 (`jamia/main.tex`) |
 |------|---------------------------|------------------------------|
@@ -42,15 +53,11 @@ pandoc main.tex -o jamia_main.docx --bibliography=../references.bib
 
 ## 投稿前必做
 
-- [ ] 替换 `cover_letter.txt` 与 `main.tex` 中的邮箱、GitHub URL
-- [ ] 确认 structured abstract **≤250 词**（当前草稿约 240 词）
-- [ ] 主文 **≤4000 词**（不含参考文献）；用 Word 字数统计复核
-- [ ] 每张图 legend 下加 **alt text**（JAMIA 要求）
-- [ ] Title page：5 个以内 keywords（已在主文）
-- [ ] Ethics / Data availability / Competing interests / Funding / CRediT（已在 `Required statements`）
-- [ ] 参考文献改为 **Vancouver 顺序编码**（ScholarOne 可选；或与 `plainnat` 核对后手工调整）
-- [ ] 删除或匿名化可识别信息（若双盲审稿）
-- [ ] Supplement 在 ScholarOne 选 **Supplementary File**
+- [x] 替换邮箱与 GitHub URL（`main.tex`, `cover_letter.txt`）
+- [x] 结构化摘要 ≤250 词；图 alt text
+- [x] Vancouver 参考文献（`vancouver` bst + docx CSL）
+- [ ] 在 Word 中确认全文 **双倍行距**
+- [ ] 用 Word 字数统计复核主文 ≤4000 词（不含参考文献）
 
 ## JAMIA 定位话术（cover letter 已用）
 

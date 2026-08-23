@@ -11,10 +11,12 @@ We evaluate on METABRIC (N=2185), TCGA-BRCA, I-SPY1, and a synthetic stress coho
 WHY JAMIA
 This work addresses a core informatics decision: when to change the deployed model in a clinical prediction workflow. The negative and mechanism results (unidentified population ceilings at clinical N, tail-dominated Cert means, max-of-K multiplicity) are directly relevant to safe deployment of AI-assisted recurrence tools. We believe JAMIA readers will value the explicit refusal semantics and reproducible audit protocol over incremental AUC gains.
 
-The manuscript has not been published elsewhere and is not under consideration by another journal. All authors have approved the submission. There are no conflicts of interest. Data are public; code and canonical outputs will be released upon acceptance.
+The manuscript has not been published elsewhere and is not under consideration by another journal. All authors have approved the submission. There are no conflicts of interest. Data are public; code and canonical outputs are at https://github.com/baisiyou/paper2.
 
 Thank you for your consideration.
 
 Sincerely,
 Rubing Zhang
 Vanier College, Montreal, Quebec, Canada
+baisiyou@users.noreply.github.com
+https://github.com/baisiyou/paper2
