@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Canonical run manifest (single source for Cert $\bar D$, $U_{\mathrm{Boot}}$, $U_{\mathrm{Formal}}$). All clinical Cert tables in this revision trace to these summaries unless noted as simulation-only.}
+\label{tab:run_manifest}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+Cohort & Summary JSON & $n_{\mathrm{cert}}$ & $\bar D$ & $U_{\mathrm{Boot}}$ & $U_{\mathrm{Formal}}$ & Ref \\
+\midrule
+Synthetic & \texttt{outputs/summary.json} & 2251 & -0.010 & -0.0054 & 0.703 & lr \\
+METABRIC & \texttt{outputs/metabric/summary.json} & 327 & -0.031 & 0.0213 & 1.839 & gbm \\
+TCGA-BRCA & \texttt{outputs/tcga\_brca/summary.json} & 39 & -0.295 & 0.0127 & 5.120 & lr \\
+I-SPY1 & \texttt{outputs/ispy1/summary.json} & 29 & -0.118 & 0.0210 & 6.280 & gbm \\
+\bottomrule
+\end{tabular}}
+\end{table}

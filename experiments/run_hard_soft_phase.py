@@ -225,6 +225,78 @@ def simulate_regime(
     }
 
 
+def simulate_patient_losses(
+    n: int,
+    *,
+    info: float,
+    complementarity: float,
+    seed: int,
+    n_cells: int = 8,
+) -> dict:
+    """Per-patient CE losses for ref / finite-partition hard / soft mixture."""
+    rng = np.random.default_rng(seed)
+    z_cont = rng.uniform(0.0, 1.0, size=n)
+    cell = np.minimum((z_cont * n_cells).astype(int), n_cells - 1)
+    logit = -0.2 + 1.4 * (z_cont - 0.5) + rng.normal(0.0, 0.25, size=n)
+    p_star = expit(logit)
+
+    err_scale = 0.15 + 1.1 * complementarity
+    err_a = err_scale * (0.5 - z_cont) + rng.normal(0.0, 0.15, size=n)
+    err_b = err_scale * (z_cont - 0.5) + rng.normal(0.0, 0.15, size=n)
+    p_a_base = expit(logit + err_a)
+    p_b_base = expit(logit + err_b)
+
+    home_a = z_cont < 0.5
+    home_b = ~home_a
+    p_a_spec = np.where(
+        home_a,
+        expit(logit + rng.normal(0.0, 0.08, size=n)),
+        expit(logit + err_a + rng.normal(0.0, 0.85, size=n)),
+    )
+    p_b_spec = np.where(
+        home_b,
+        expit(logit + rng.normal(0.0, 0.08, size=n)),
+        expit(logit + err_b + rng.normal(0.0, 0.85, size=n)),
+    )
+    p_a = np.clip((1.0 - info) * p_a_base + info * p_a_spec, 1e-4, 1 - 1e-4)
+    p_b = np.clip((1.0 - info) * p_b_base + info * p_b_spec, 1e-4, 1 - 1e-4)
+
+    P = np.column_stack([p_a, p_b])
+    ce_mat = np.column_stack([expected_nll(p_star, P[:, i]) for i in range(P.shape[1])])
+    ref_idx = int(ce_mat.mean(axis=0).argmin())
+    ce_ref = ce_mat[:, ref_idx]
+
+    ce_hard = np.zeros(n)
+    ce_soft = np.zeros(n)
+    for c in range(n_cells):
+        idx = np.where(cell == c)[0]
+        if len(idx) == 0:
+            continue
+        mean_ce = ce_mat[idx].mean(axis=0)
+        m_star = int(mean_ce.argmin())
+        ce_hard[idx] = ce_mat[idx, m_star]
+        w_star = soft_weights(P[idx], p_star[idx])
+        mix = np.clip(w_star[0] * P[idx, 0] + w_star[1] * P[idx, 1], 1e-6, 1 - 1e-6)
+        ce_soft[idx] = expected_nll(p_star[idx], mix)
+
+    pop = simulate_regime(
+        n,
+        info=info,
+        complementarity=complementarity,
+        seed=seed,
+        n_cells=n_cells,
+        region_eps=0.005,
+    )
+    return {
+        **pop,
+        "ce_ref": ce_ref,
+        "ce_hard": ce_hard,
+        "ce_soft": ce_soft,
+        "z": z_cont,
+        "cell": cell,
+    }
+
+
 
 def phase_grid(n: int, seed: int, region_eps: float = 0.005) -> list[dict]:
     infos = np.linspace(0.0, 1.0, 9)

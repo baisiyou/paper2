@@ -92,23 +92,40 @@ def binary_at_horizon(
     """
     time = np.asarray(time, dtype=float)
     event = np.asarray(event, dtype=float)
-    event_by_h = (event == 1) & (time <= horizon)
-    survived_h = time >= horizon
-    evaluable = event_by_h | survived_h
-    y = np.zeros(len(time), dtype=float)
-    y[event_by_h] = 1.0
-    # IPCW: weight = 1 / G(min(T, horizon)) for evaluable cases
-    G = km_censoring_survival(time, event)
-    t_star = np.minimum(time, horizon)
-    w = np.zeros(len(time), dtype=float)
+    n = len(time)
+    finite = np.isfinite(time) & np.isfinite(event)
+    y = np.zeros(n, dtype=float)
+    evaluable = np.zeros(n, dtype=bool)
+    w = np.zeros(n, dtype=float)
+    if not finite.any():
+        return {
+            "y": y,
+            "evaluable": evaluable,
+            "weight": w,
+            "horizon": float(horizon),
+            "n_evaluable": 0,
+            "n_censored_pre_horizon": n,
+            "event_rate_evaluable": float("nan"),
+        }
+    t_f, e_f = time[finite], event[finite]
+    event_by_h = (e_f == 1) & (t_f <= horizon)
+    survived_h = t_f >= horizon
+    ev_f = event_by_h | survived_h
+    y_f = np.zeros(len(t_f), dtype=float)
+    y_f[event_by_h] = 1.0
+    G = km_censoring_survival(t_f, e_f)
+    t_star = np.minimum(t_f, horizon)
+    w_f = np.zeros(len(t_f), dtype=float)
     g = np.clip(G(t_star), 1e-3, 1.0)
-    w[evaluable] = 1.0 / g[evaluable]
-    # normalize mean weight among evaluable to 1
-    if evaluable.any():
-        w[evaluable] = w[evaluable] / w[evaluable].mean()
+    w_f[ev_f] = 1.0 / g[ev_f]
+    if ev_f.any():
+        w_f[ev_f] = w_f[ev_f] / w_f[ev_f].mean()
+    y[finite] = y_f
+    evaluable[finite] = ev_f
+    w[finite] = w_f
     return {
         "y": y,
-        "evaluable": evaluable.astype(bool),
+        "evaluable": evaluable,
         "weight": w,
         "horizon": float(horizon),
         "n_evaluable": int(evaluable.sum()),

@@ -1,0 +1,53 @@
+% JAMIA Supplementary Material
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage{setspace}
+\doublespacing
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+
+\title{Supplementary Material:\\Recoverability Audit for Gated Selective Prediction}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{../appendix_experiments}
+
+\section{Additional tables}
+\input{../tables/metabric_repeats}
+\input{../tables/o3_k_sens}
+\input{../tables/clinical_cert}
+\input{../tables/d_diagnostics}
+\input{../tables/leakage_control}
+\input{../tables/strong_ref_synth}
+\input{../tables/hard_soft_oracle}
+\input{../tables/run_manifest}
+
+\section{Additional figures}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{../figures/eom_subgroups.png}
+\caption{Cal Error Opportunity Map screens.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.72\linewidth]{../figures/leakage_control.png}
+\caption{Leakage control: uncapped \SRR\ closure under patient- vs.\ admission-level splits.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.72\linewidth]{../figures/dca_clinical.png}
+\caption{Decision-curve net benefit (Test).}
+\end{figure}
+
+\bibliographystyle{plainnat}
+\bibliography{../references}
+
+\end{document}

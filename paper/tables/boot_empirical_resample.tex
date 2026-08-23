@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Empirical $d_i$ resampling null: draw $n$ Cert losses with replacement from locked clinical \texttt{cert\_d} (METABRIC/TCGA). Null pool centers the vector ($\mu{\approx}0$); alt pool uses the raw vector. Percentile Boot, $\alpha=0.05$, $n_{\mathrm{boot}}=400$, 200 seeds. Complements parametric families in Table~\ref{tab:boot_calibration}.}
+\label{tab:boot_empirical_resample}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Cohort & Role & $n{=}39$ & $n{=}100$ & $n{=}327$ & $n{=}500$ \\
+\midrule
+METABRIC & null & 0.000 & 0.005 & 0.025 & 0.005 \\
+METABRIC & alt & 0.065 & 0.030 & 0.100 & 0.220 \\
+TCGA-BRCA & null & 0.005 & 0.020 & 0.020 & 0.045 \\
+TCGA-BRCA & alt & 0.100 & 0.450 & 0.980 & 1.000 \\
+\bottomrule
+\end{tabular}}
+\end{table}

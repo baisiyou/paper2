@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{CRR-Boot calibration vs.\ Cert size and null family (Appendix~\ref{app:boot_families}; $400$ seeds, $\alpha{=}0.05$, $\sigma{=}0.05$, $\varepsilon{=}10^{-6}$, $n_{\mathrm{boot}}{=}400$). \textbf{(a)} Type~I at $\mu{=}{-}\gamma$, $\gamma{=}0$. \textbf{(b)} Power at $\mu{=}{-}0.01$, $\gamma{=}0$. Clinical Cert sizes (${\sim}30$--$327$) sit left of the large-$n$ regime.}
+\label{tab:boot_calibration}
+\textbf{(a) Type~I.}\par\smallskip
+\begin{tabular}{lccccc}
+\toprule
+Null family & $n{=}30$ & $n{=}40$ & $n{=}100$ & $n{=}300$ & $n{=}500$ \\
+\midrule
+gaussian\_clip & 0.048 & 0.075 & 0.052 & 0.070 & 0.058 \\
+skewed & 0.130 & 0.092 & 0.095 & 0.072 & 0.045 \\
+heavy\_tail & 0.070 & 0.062 & 0.050 & 0.043 & 0.040 \\
+rare\_outlier & 0.062 & 0.065 & 0.072 & 0.052 & 0.043 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textbf{(b) Power.}\par\smallskip
+\begin{tabular}{lccccc}
+\toprule
+Family & $n{=}30$ & $n{=}40$ & $n{=}100$ & $n{=}300$ & $n{=}500$ \\
+\midrule
+gaussian\_clip & 0.330 & 0.383 & 0.608 & 0.965 & 1.000 \\
+skewed & 0.200 & 0.200 & 0.292 & 0.555 & 0.665 \\
+heavy\_tail & 0.292 & 0.360 & 0.570 & 0.907 & 0.975 \\
+rare\_outlier & 0.292 & 0.318 & 0.487 & 0.870 & 0.975 \\
+\bottomrule
+\end{tabular}
+\end{table}

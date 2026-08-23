@@ -1,0 +1,9 @@
+{
+  "source": "/Users/zrb/\u4e73\u817a\u764c/outputs/summary.json",
+  "crr_nll": 0.6009872638268201,
+  "ref_nll": 0.6009872638268201,
+  "stacking_nll": 0.5935007808653453,
+  "U_boot": -0.005441541636405807,
+  "crr_certified": false,
+  "crr_label": "CRR (Boot refuse \u2192 ref)"
+}

@@ -1,0 +1,57 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Formal superiority ($U{<}{-}\gamma$, $\gamma{=}0.01$) and non-inferiority harm control ($U{<}\gamma_{\mathrm{harm}}$, $\gamma_{\mathrm{harm}}{=}0.01$) on canonical virgin Cert $d_i$, clipped NLL ($B{\approx}13.8$) vs.\ Brier ($B{=}1$). Boot column uses CRR-Boot at the same margin (NLL row synced to Table~\ref{tab:clinical_cert}). Only finite-sample Formal / Formal-EB gates; Boot is empirical.}
+\label{tab:formal_ni_grid}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrccccccc}
+\toprule
+Cohort & Loss & $n$ & $B$ & $\bar D$ & $U_{\mathrm{Boot}}$ & $U_{\mathrm{Hoeff}}$ & $U_{\mathrm{EB}}$ & Boot & Sup.\ Hoeff & Sup.\ EB & NI Hoeff & NI EB \\
+\midrule
+METABRIC & nll & 327 & 13.8 & -0.031 & 0.021 & 1.839 & 0.808 & N & N & N & N & N \\
+METABRIC & brier & 327 & 1.0 & 0.003 & 0.012 & 0.139 & 0.070 & N & N & N & N & N \\
+TCGA-BRCA & nll & 39 & 13.8 & -0.295 & 0.013 & 5.120 & 6.784 & N & N & N & N & N \\
+TCGA-BRCA & brier & 39 & 1.0 & -0.005 & 0.003 & 0.387 & 0.465 & N & N & N & N & N \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Formal NI simulation at $n{=}327$ (METABRIC Cert size): $P(U{<}\gamma_{\mathrm{harm}})$ with $\gamma_{\mathrm{harm}}{=}0.01$, $\alpha{=}0.05$, clipped $\mathcal{N}(\mu,0.05^2)$ (400 seeds). Brier Formal-EB can pass at moderate negative $\mu$ where clipped-NLL Hoeffding cannot.}
+\label{tab:formal_ni_grid_sim}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Loss & $\mu$ & $P_{\mathrm{NI}}^{\mathrm{Hoeff}}$ & $P_{\mathrm{NI}}^{\mathrm{EB}}$ & Role \\
+\midrule
+nll & +0.00 & 0.000 & 0.000 & null \\
+nll & +0.01 & 0.000 & 0.000 & null \\
+nll & -0.01 & 0.000 & 0.000 & alt \\
+nll & -0.02 & 0.000 & 0.000 & alt \\
+nll & -0.05 & 0.000 & 0.000 & alt \\
+brier & +0.00 & 0.000 & 0.000 & null \\
+brier & +0.01 & 0.000 & 0.000 & null \\
+brier & -0.01 & 0.000 & 0.000 & alt \\
+brier & -0.02 & 0.000 & 0.000 & alt \\
+brier & -0.05 & 0.000 & 0.410 & alt \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Betting-based vs.\ CLT vs.\ Hoeffding/EB on canonical Cert $d_i$ (Brier rows; $\gamma_{\mathrm{harm}}{=}0.01$ NI). Betting UCB follows Waudby--Smith--Ramdas; CLT is diagnostic only.}
+\label{tab:betting_cert_clinical}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+Cohort & Loss & $\bar D$ & $U_{\mathrm{Hoeff}}$ & $U_{\mathrm{EB}}$ & $U_{\mathrm{Bet}}$ & $U_{\mathrm{CLT}}$ & NI Hoeff & NI Bet. \\
+\midrule
+METABRIC & nll & -0.031 & 1.839 & 0.808 & 0.058 & 0.035 & N & N \\
+METABRIC & brier & 0.003 & 0.139 & 0.070 & 0.013 & 0.012 & N & N \\
+TCGA-BRCA & nll & -0.295 & 5.120 & 6.784 & 0.867 & 0.202 & N & N \\
+TCGA-BRCA & brier & -0.005 & 0.387 & 0.465 & 0.079 & 0.005 & N & N \\
+\bottomrule
+\end{tabular}}
+\end{table}

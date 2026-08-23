@@ -22,7 +22,7 @@ subgroup:
 bootstrap:
   n_boot: 2000
 certify:
-  margin_gamma: 0.0  # pre-fixed; pass iff U < -gamma
+  margin_gamma: 0.01  # primary operational margin (same as clinical); γ=0 reported as sensitivity only
   enabled: true
   alpha: 0.05
   n_boot: 2000

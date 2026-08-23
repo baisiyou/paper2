@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{O3 null calibration: observed hindsight gap $\Delta_{\mathrm{hind}}^{\mathrm{obs}}=L_{\mathrm{ref}}-L_{\mathrm{O3}}(\mathrm{LR,GBM,MLP})$ vs.\ nulls on the same Train/Cal/Test split. Seed null: $K$ seed-perturbed refits of one architecture. Boot null: median min-loss over bootstrap refits (resample Train/Cal, refit $K$ copies). Perm.\ null: independently permute each model's per-case loss vector across patients ($500$ draws; median), preserving marginal loss histograms while breaking case-level complementarity. Fraction columns $=\Delta_{\mathrm{hind}}^{\mathrm{null}}/\Delta_{\mathrm{hind}}^{\mathrm{obs}}$.}
+\label{tab:o3_null}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+Cohort & Ref & $K$ & $\Delta_{\mathrm{hind}}^{\mathrm{obs}}$ & $\Delta_{\mathrm{hind}}^{\mathrm{seed}}$ & $\Delta_{\mathrm{hind}}^{\mathrm{boot}}$ & $\Delta_{\mathrm{hind}}^{\mathrm{perm}}$ & Residual & Frac.\ seed & Frac.\ boot & Frac.\ perm \\
+\midrule
+synthetic$^{\dagger}$ & lr & 3 & 0.115575 & 0.000000 & -0.004700 & 0.246080 & 0.115575 & 0.0000 & -0.0407 & 2.1292 \\
+metabric & gbm & 3 & 0.141131 & 0.116762 & 0.074578 & 0.387672 & 0.024370 & 0.8273 & 0.5284 & 2.7469 \\
+tcga\_brca$^{\dagger}$ & lr & 3 & 0.096396 & 0.000000 & -0.070185 & 0.395428 & 0.096396 & 0.0000 & -0.7281 & 4.1021 \\
+\bottomrule
+\multicolumn{11}{l}{\scriptsize $^\dagger$Ref$=$LR cohorts: null copies use LR only---a degenerate zero-diversity baseline; interpret residuals vs.\ heterogeneous $\{\mathrm{LR,GBM,MLP}\}$ obs gaps accordingly.} \\
+\end{tabular}}
+\end{table}

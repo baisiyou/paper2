@@ -1,0 +1,38 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Formal/Boot under clipped NLL ($B{\approx}13.8$) vs.\ Brier ($B{=}1$). \textbf{(a)} Canonical clinical Cert (Table~\ref{tab:run_manifest}). \textbf{(b)} Synthetic grid at $n{=}300$ (400 seeds).}
+\label{tab:brier_cert}
+\textbf{(a) Clinical.}\par\smallskip
+\begin{tabular}{llccccccc}
+\toprule
+Cohort & Loss & $B$ & $\bar D$ & $U_{\mathrm{Boot}}$ & Boot & $U_{\mathrm{Formal}}$ & Formal & $U_{\mathrm{EB}}$ \\
+\midrule
+METABRIC & nll & 13.816 & -0.031 & 0.021 & FAIL & 1.839 & FAIL & 0.808 \\
+ & brier & 1.000 & 0.003 & 0.012 & FAIL & 0.139 & FAIL & 0.070 \\
+\midrule
+TCGA-BRCA & nll & 13.816 & -0.295 & 0.013 & FAIL & 5.120 & FAIL & 6.784 \\
+ & brier & 1.000 & -0.005 & 0.003 & FAIL & 0.387 & FAIL & 0.465 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textbf{(b) Simulation.}\par\smallskip
+\begin{tabular}{lcccccc}
+\toprule
+Loss ($B$) & $\mu$ & $P_{\mathrm{Boot}}$ & $P_{\mathrm{Formal}}$ & $P_{\mathrm{EB}}$ & Role \\
+\midrule
+nll ($13.82$) & 0.000 & 0.070 & 0.000 & 0.000 & typeI \\
+brier ($1.00$) & 0.000 & 0.070 & 0.000 & 0.000 & typeI \\
+nll ($13.82$) & -0.005 & 0.540 & 0.000 & 0.000 & power \\
+brier ($1.00$) & -0.005 & 0.540 & 0.000 & 0.000 & power \\
+nll ($13.82$) & -0.010 & 0.975 & 0.000 & 0.000 & power \\
+brier ($1.00$) & -0.010 & 0.975 & 0.000 & 0.000 & power \\
+nll ($13.82$) & -0.020 & 1.000 & 0.000 & 0.000 & power \\
+brier ($1.00$) & -0.020 & 1.000 & 0.000 & 0.000 & power \\
+nll ($13.82$) & -0.050 & 1.000 & 0.000 & 0.000 & power \\
+brier ($1.00$) & -0.050 & 1.000 & 0.000 & 0.000 & power \\
+nll ($13.82$) & -0.100 & 1.000 & 0.000 & 0.000 & power \\
+brier ($1.00$) & -0.100 & 1.000 & 0.000 & 1.000 & power \\
+\bottomrule
+\end{tabular}
+\end{table}

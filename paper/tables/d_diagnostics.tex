@@ -1,16 +1,18 @@
 \begin{table}[t]
 \centering
-\caption{$d_i$ diagnostics on Cert (clipped NLL $\varepsilon{=}10^{-6}$, $B{=}{-}\log\varepsilon{\approx}13.8$). Holdout: patient-level Cert sample. I-SPY1: across-fold aggregates---$\bar D$ $=$ mean of fold-level Cert $\bar D$; $U_{\mathrm{Boot}}$/$U_{\mathrm{Formal}}$ $=$ median of fold-level UCBs (same rule as Table~\ref{tab:clinical_cert} / Table~\ref{tab:clipping_sens} at $\varepsilon{=}10^{-6}$; mean fold $U$ is \emph{not} reported here); $n$ $=$ per-fold Cert size; $\max|d_i|$ $=$ max over folds.}
+\scriptsize
+\caption{Cert $d_i$ audit (clipped NLL unless noted). $\sum d_i=n\bar D$; when $\max|d_i|>|\sum d_i|$ the mean is tail-dominated. $\bar D_{10\%}$: 10\% trimmed mean sensitivity. I-SPY1: fold aggregates ($n$ per-fold; no pooled vector).}
 \label{tab:d_diagnostics}
-\begin{tabular}{lcccccc}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
 \toprule
-Cohort & $n$ & $\bar D$ & $\max|d_i|$ & Formal radius & $U_{\mathrm{Boot}}$ & $U_{\mathrm{Formal}}$ \\
+Cohort & $n$ & $\bar D$ & $\sum d_i$ & $\max|d_i|$ & $\bar D_{10\%}$ & skew & $U_{\mathrm{Boot}}$ & $U_{\mathrm{Formal}}$ \\
 \midrule
-Synthetic & 2251 & -0.023 & 1.642 & 0.713 & -0.016 & 0.690 \\
-METABRIC & 327 & -0.091 & 13.064 & 1.870 & -0.005 & 1.779 \\
-TCGA-BRCA & 39 & -0.300 & 12.081 & 5.415 & 0.020 & 5.115 \\
-I-SPY1 (across folds) & 29$^{\dagger}$ & -0.277 & 12.717 & 6.280 & 0.000 & 6.280 \\
-\multicolumn{7}{l}{\scriptsize $^{\dagger}$I-SPY1 $n$: per-fold Cert size (median across folds), not pooled.} \\
+Synthetic & 2251 & -0.010 & -22.7 & 1.15 & --- & --- & -0.005 & 0.703 \\
+METABRIC & 327 & -0.031 & -10.1 & 12.43 & 0.002 & -15.1 & 0.021 & 1.839 \\
+TCGA-BRCA & 39 & -0.295 & -11.5 & 11.78 & 0.000 & -5.8 & 0.013 & 5.120 \\
+I-SPY1 (across folds) & 29$^{\dagger}$ & -0.118 & -3.4 & 12.47 & --- & --- & 0.021 & 6.280 \\
 \bottomrule
-\end{tabular}
+\multicolumn{9}{l}{\scriptsize $^{\dagger}$I-SPY1 $n$: per-fold Cert size (median), not pooled.} \\
+\end{tabular}}
 \end{table}

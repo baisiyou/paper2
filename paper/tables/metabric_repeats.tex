@@ -1,26 +1,21 @@
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{METABRIC \emph{split-stability} audit over 100 patient-level 4-way re-splits of the \emph{same} cohort (not 100 populations). Primary hard pass $=$ $U_{\mathrm{Boot}}{<}{-}\gamma$ at $\gamma{=}0.01$ ($\gamma{=}0$: 8/100). Refused CRR equals ref; enrichment uses uncapped \SRR\ Test $\Delta\mathrm{NLL}$. Soft rows: mix-NLL vs.\ the same splits. $L_{\mathrm{soft\text{-}gated}}$ uses mix on Boot-pass and ref otherwise; $L_{\mathrm{always\text{-}mix}}$ is ungated. Test outcomes $\Delta_{\mathrm{mix}}{<}0$ and ${<}{-}0.01$ (aligned with $\gamma$).}
+\caption{METABRIC repeated patient-level 4-way splits ($N_{\mathrm{seeds}}{=}40$; full Train$\to$Cal$\to$Cert$\to$Test; leakage control off). \textbf{Gate} (explanatory): $U_{\mathrm{Boot}}{<}{-}\gamma$ at primary $\gamma{=}0.01$ on Cert. \textbf{Outcome} (fixed candidate, never gated): $\Delta_{\mathrm{SRR,Test}}{=}L_{\mathrm{SRR}}{-}L_{\mathrm{ref}}$ on Test. Improve rates: point estimate with Beta--binomial (Jeffreys) 95\% CI; parenthetical bootstrap 95\% CI over splits ($B{=}2000$). Gated CRR $\Delta{=}0$ on fail splits by construction---never used as outcome.}
 \label{tab:metabric_repeats}
 \begin{tabular}{lc}
 \toprule
-Quantity (primary $\gamma{=}0.01$) & Estimate \\
+Quantity & Estimate \\
 \midrule
-Hard CRR Boot-pass fraction (splits) & 6/100 (0.060) \\
-Splits with $\Delta_{\mathrm{SRR}}{<}0$ & 57/100 (0.570) \\
-Among pass splits: $\Delta_{\mathrm{SRR}}{<}0$ & 5/6 (0.833) \\
-Among fail splits: $\Delta_{\mathrm{SRR}}{<}0$ & 52/94 (0.553) \\
-Mean $\Delta_{\mathrm{SRR}}$ on pass / fail splits & -0.060 / 0.002 \\
-Among pass splits: $\Delta_{\mathrm{SRR}}{>}0$ & 1/6 \\
-Mean NLL ref / CRR($\gamma{=}0.01$) / SRR & 0.599 / 0.595 / 0.597 \\
-\midrule
-Soft mix-NLL Boot-pass ($\gamma{=}0.01$) & 21/100 (0.210) \\
-Among pass: $\Delta_{\mathrm{mix}}{<}0$ / ${<}{-}0.01$ & 20/21 / 19/21 \\
-Among fail: $\Delta_{\mathrm{mix}}{<}0$ / ${<}{-}0.01$ & 70/79 / 52/79 \\
-Mean $\Delta_{\mathrm{mix}}$ on pass / fail & -0.086 / -0.035 \\
-Among pass: $\Delta_{\mathrm{mix}}{>}0$ & 1/21 \\
-Mean NLL $L_{\mathrm{ref}}$ / always-mix / soft-gated & 0.599 / 0.553 / 0.581 \\
+$P(\mathrm{Boot\ pass})$ & 0.100 \\
+$P(\Delta_{\mathrm{SRR,Test}}{<}0)$ & 0.625 \\
+$P(\Delta_{\mathrm{SRR,Test}}{<}0\mid\mathrm{pass})$ & 0.500 [0.123, 0.877] (boot [0.000, 1.000]) \\
+$P(\Delta_{\mathrm{SRR,Test}}{<}0\mid\mathrm{fail})$ & 0.639 [0.476, 0.780] \\
+$\mathbb{E}[\Delta_{\mathrm{SRR,Test}}\mid\mathrm{pass}]$ & -0.014 (boot [-0.060, 0.023]) \\
+$\mathbb{E}[\Delta_{\mathrm{SRR,Test}}\mid\mathrm{fail}]$ & -0.018 \\
+$P(\Delta_{\mathrm{SRR,Test}}{>}0\mid\mathrm{pass})$ (wrong-pass SRR) & 0.500 \\
+$\mathrm{Corr}(\bar D_{\mathrm{Cert}},\Delta_{\mathrm{SRR,Test}})$ & 0.333 \\
+Mean NLL ref / SRR / stacking & 0.587 / 0.570 / 0.540 \\
 \bottomrule
 \end{tabular}
 \end{table}

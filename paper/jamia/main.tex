@@ -1,0 +1,269 @@
+% JAMIA Research and Applications — submission draft
+% Compile: cd paper/jamia && tectonic main.tex
+% Portal: ScholarOne (Oxford Academic). Upload Word export for final submit.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage{setspace}
+\doublespacing
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xspace}
+
+\newcommand{\SRR}{\textsc{SRR}\xspace}
+\newcommand{\CRR}{\textsc{CRR}\xspace}
+\newcommand{\NLL}{\mathrm{NLL}\xspace}
+
+\input{../canonical_snippets.tex}
+
+\title{When Should We Replace a Recurrence Risk Model?\\
+A Recoverability Audit for Gated Selective Prediction\\
+in Breast Cancer Cohorts}
+
+% --- Title page (remove author block for double-blind if required) ---
+\author{%
+Rubing Zhang\\
+Vanier College, Montreal, Quebec, Canada\\
+\href{mailto:rubing.zhang@example.com}{rubing.zhang@example.com}%
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Keywords:} breast neoplasms; decision support systems;
+predictive modeling; reproducibility of results; machine learning
+
+\begin{abstract}
+\noindent\textbf{Objective:}
+Multimodal recurrence stacks are often deployed without asking whether held-out
+evidence justifies replacing an incumbent model. We developed and evaluated a
+\emph{recoverability audit} that separates hindsight opportunity from
+hard-routable, combination-favored, and irreducible components before any switch.
+
+\noindent\textbf{Materials and Methods:}
+We applied a four-split protocol (Train/Cal/Cert/Test) to METABRIC
+($N{=}2185$), TCGA-BRCA, I-SPY1, and a synthetic stress cohort. A
+bootstrap upper-confidence bound on Cert-layer regret
+($U_{\mathrm{Boot}}{<}{-}\gamma$, $\gamma{=}0.01$) gates deployment; a parallel
+soft-mixture gate tests combination value. We calibrated O3 hindsight gaps
+against same-architecture seed nulls across $K\in\{2,3,5,10\}$, audited repeated
+METABRIC splits ($N_{\mathrm{seeds}}{=}40$), and measured finite-sample action
+recovery on a matched simulator.
+
+\noindent\textbf{Results:}
+On every clinical cohort the primary \textbf{hard} gate \emph{refused} to replace
+the reference (METABRIC GBM Test NLL$=0.600$; TCGA LR $=0.532$). Population
+ceiling proxies exceeded the reference at clinical $N$, so residual opportunity
+was \textbf{unidentified}. Cert means were tail-dominated on METABRIC
+($\max|d_i|{>}|\sum d_i|$). The METABRIC O3 gap was largely reproducible by
+same-architecture seed multiplicity (83\% on the canonical split; median
+$\approx$58\% at $K{=}3$ across 20 independent seed groups, rising with $K$).
+Hard-gate pass enriched ungated routing on only 10\% of splits without reliable
+discrimination ($P(\Delta{<}0\mid\mathrm{pass}){=}0.50$). The \textbf{soft}
+gate showed preliminary enrichment ($P(\mathrm{pass}){=}0.20$;
+$P(\Delta{<}{-}\gamma\mid\mathrm{pass}){=}0.88$ vs.\ $0.59$ among fails).
+Simulator action recovery was strong for refusal and routing but weak for
+COMBINE (operational recall $\approx$0.60 at $n_{\mathrm{Cert}}{=}327$).
+
+\noindent\textbf{Discussion:}
+The informatics contribution is a deployable audit framework---not a new
+architecture---that makes \emph{when not to switch} a first-class outcome.
+Refusal is often the correct clinical action when recoverability is
+unidentified, Cert $n$ is small, or gains are tail-sensitive.
+
+\noindent\textbf{Conclusion:}
+Before replacing a breast-cancer recurrence model, teams should audit whether
+residual opportunity is real, hard-selectable or combination-favored, learnable at
+available $N$, and strong enough to justify changing the incumbent. Our dual-gate
+protocol supports that decision; conservative refusal was the dominant
+clinical outcome.
+\end{abstract}
+
+%==============================================================================
+\section{Background and Significance}
+%==============================================================================
+Breast cancer recurrence prediction increasingly combines clinical covariates,
+genomic signatures, and imaging descriptors.\cite{gneiting2007strictly,van2019calibration}
+Health informatics workflows nonetheless rarely document \emph{when} a multimodal
+stack should \textbf{refuse} to override a deployed reference model.
+Routing without a held-out safety screen risks chasing spurious hindsight
+diversity or unstable tail patients.
+
+We frame recurrence modeling as a \textbf{recoverability audit} with an explicit
+safety--power frontier. The informatics artifact is a reproducible four-split
+pipeline, dual hard/soft gates, O3 multiplicity calibration, and repeated-split
+diagnostics---all synchronized to locked canonical outputs (manifest in
+Supplementary Material).
+
+%==============================================================================
+\section{Materials and Methods}
+%==============================================================================
+\subsection{Cohorts and splits}
+METABRIC, TCGA-BRCA, and I-SPY1 use public, de-identified tables; no new
+patient contact occurred (ethics waiver; Section~\ref{sec:statements}). Each
+cohort uses patient-level Train/Cal/Cert/Test splits with isotonic calibration
+on Cal. Cert is never used for model fitting; only for the audit statistic.
+
+\subsection{Recoverability ladder and dual gates}
+Let $L_{\mathrm{ref}}$ be reference Test $\mathrm{NLL}$, $L_{\mathrm{O3}}$ hindsight
+min-loss over candidate models, and $L_{\mathrm{RIC}^\star}$ a population
+routing ceiling. We decompose
+$\Delta_{\mathrm{hind}}=L_{\mathrm{ref}}-L_{\mathrm{O3}}$ into hard-routable,
+combination, and irreducible parts (population layer; Supplement). Deployable
+router features $Z$ include calibrated base probabilities and Error Opportunity
+Map (EOM) screens computed without Test labels.
+
+\textbf{Hard gate (CRR-Boot):} on Cert, compute paired loss differences
+$d_i=\ell_{\pi(i)}-\ell_{\mathrm{ref},i}$ and bootstrap one-sided UCB
+$U_{\mathrm{Boot}}$ on $\mu=\mathbb{E}[d]$. Deploy routed predictions only if
+$U_{\mathrm{Boot}}{<}{-}\gamma$ with primary $\gamma{=}0.01$; otherwise keep
+the reference. \textbf{Soft gate:} same test on mixture-NLL vs.\ reference.
+CRR-Formal is reported separately; we reserve ``certified'' for Formal bounds.
+
+\subsection{Evaluation design}
+\textbf{Clinical headline:} pass/refuse of the hard gate at $\gamma{=}0.01$.
+\textbf{Mechanism:} tail diagnostics on Cert $d_i$; O3 seed-null fractions
+(Table~\ref{tab:o3_null}); $K$-sensitivity with 20 independent seed-triplet
+groups (Supplementary Table~S2). \textbf{Gate utility:} 40 repeated METABRIC
+splits; gate pass is explanatory, Test $\Delta$ is never gated
+(Table~\ref{tab:metabric_repeats}, Supplementary). \textbf{Simulator:} matched hard/soft oracle with
+population ($\varepsilon_{\mathrm{vis}}{=}0.005$) and operational
+($\gamma{=}0.01$) action labels (Table~\ref{tab:action_recovery}).
+
+Code, configs, and canonical tables:
+\url{https://github.com/PLACEHOLDER/recoverability-audit} (to be finalized at
+acceptance).
+
+%==============================================================================
+\section{Results}
+%==============================================================================
+\subsection{Clinical cohorts: primary outcome is refusal}
+Table~\ref{tab:clinical_main} summarizes Test NLL. On METABRIC and TCGA the
+hard gate refused; deployed \CRR\ equals the reference. Uncapped \SRR\ worsened
+Test NLL relative to the incumbent (METABRIC $+0.006$; TCGA $+0.070$).
+$\widehat{\mathrm{RIC}}^\star$ exceeded the reference on Test, so
+$\widehat{\Delta}_{\mathrm{pop}}$ is \textbf{unidentified}---an estimator failure
+at clinical Cert sizes ($n_{\mathrm{Cert}}{\approx}39$--$327$), not evidence
+that routing is impossible in principle.
+
+\input{../tables/clinical_main}
+
+\subsection{Tail-dominated Cert evidence}
+On METABRIC, mean Cert $\bar D=-0.031$ suggested router benefit, yet
+$\sum_i d_i=-10.1$ while $\max|d_i|=12.4$; Brier $\bar D$ was positive. Refusal
+therefore reflects a fragile, tail-sensitive mean---not mere conservatism
+(Supplementary diagnostics).
+
+\subsection{O3 gap and predictive multiplicity}
+Table~\ref{tab:o3_null} contrasts heterogeneous O3 (LR/GBM/MLP) with
+same-architecture seed nulls. On METABRIC,
+$\Delta_{\mathrm{hind}}^{\mathrm{obs}}{=}0.141$ and
+$\Delta_{\mathrm{hind}}^{\mathrm{seed}}{=}0.117$; the seed-null fraction is
+0.827 (bootstrap-refit null $\approx$0.53). Across $K$, median reproduced
+fraction rises ($K{=}2$: 0.39; $K{=}3$: 0.58; $K{=}10$: 0.95), consistent with a
+max-of-$K$ selection law rather than case-wise complementarity
+(Supplementary Table~S2).
+
+\input{../tables/o3_null}
+
+\subsection{Repeated-split gate audit}
+Hard gate pass rate was 10\%; conditional Test improvement given pass did not
+exceed the fail arm (50\% vs.\ 64\%; Supplementary Table~S1). The soft gate
+(Table~\ref{tab:metabric_soft_repeats}) showed \emph{promising} margin-aligned enrichment
+on only eight pass splits---not a validated COMBINE policy.
+
+\input{../tables/metabric_soft_repeats}
+
+\subsection{Simulator action recovery}
+Table~\ref{tab:action_recovery} reports population- vs.\ operational-ground-truth
+recovery. At $n_{\mathrm{Cert}}{=}327$, operational accuracy was 0.88 with
+COMBINE recall 0.60---certifiability limits combination regimes even under oracle
+candidate losses (upper bound, not an implemented-router guarantee).
+
+\input{../tables/action_recovery}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{../figures/loss_ladder.png}
+\caption{Recoverability ladder on synthetic weak-reference cohort (Test NLL).
+Primary $\gamma{=}0.01$ gate refuses; uncapped \SRR\ is ablation only.}
+\label{fig:ladder}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\linewidth]{../figures/action_recovery.png}
+\caption{Operational action recovery heatmap ($n_{\mathrm{Cert}}{=}327$).}
+\label{fig:action}
+\end{figure}
+
+%==============================================================================
+\section{Discussion}
+%==============================================================================
+\textbf{Informatics contribution.} We provide a reproducible audit protocol that
+turns ``should we deploy the stack?'' into an estimand with explicit refusal
+semantics---aligned with selective prediction and learning-to-defer
+literature\citep{geifman2017selective,mozannar2020learning} but specialized to
+survival NLL and multimodal breast-cancer cohorts.
+
+\textbf{Clinical interpretation.} Negative results are informative: when Cert $n$
+is small and ceilings fail, keeping the incumbent is rational. METABRIC is
+\emph{combination-favored} relative to hard routing in repeated splits, but
+evidence remains preliminary (low pass count, single public cohort).
+
+\textbf{Limitations.} Implemented \SRR\ lacks finite-sample routing guarantees;
+theory ingredients are classical (Hoeffding/EB; Supplement). Imaging was not
+retrained in this study; I-SPY1 is a small-$n$ stress test only. Generalization
+beyond breast cancer requires external validation.
+
+%==============================================================================
+\section{Conclusion}
+%==============================================================================
+Recoverability auditing should precede router deployment in clinical informatics
+pipelines. Our evaluation shows that conservative refusal is often the correct
+action; gates that pass rarely discriminate benefit, while soft combination
+warrants further study under margin-aligned outcomes.
+
+%==============================================================================
+\section*{Required statements}
+\label{sec:statements}
+%==============================================================================
+
+\noindent\textbf{Ethics approval and consent to participate.}
+This study used publicly available, de-identified cohorts (METABRIC, TCGA-BRCA,
+TCIA I-SPY1). No institutional review board approval was required.
+
+\noindent\textbf{Consent for publication.}
+Not applicable (no individual patient data).
+
+\noindent\textbf{Availability of data and materials.}
+METABRIC and TCGA-BRCA are available via cBioPortal; I-SPY1 via TCIA. Analysis
+code, configuration files, and canonical output manifest are provided in the
+project repository (URL to be added at publication).
+
+\noindent\textbf{Competing interests.}
+The author declares no competing interests.
+
+\noindent\textbf{Funding.}
+None declared.
+
+\noindent\textbf{Authors' contributions (CRediT).}
+Rubing Zhang: conceptualization, methodology, software, validation, formal
+analysis, investigation, data curation, writing---original draft, writing---review
+\& editing, visualization, project administration.
+
+\noindent\textbf{Acknowledgments.}
+I-SPY1 tables are used under TCIA CC~BY~3.0.
+
+\noindent\textbf{Generative AI.}
+Large language models assisted with code scaffolding and copy-editing; all claims
+were verified by the author.
+
+\bibliographystyle{plainnat}
+\bibliography{../references}
+
+\end{document}

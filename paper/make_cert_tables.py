@@ -183,50 +183,7 @@ def main():
 
     lines += [r"\bottomrule", r"\end{tabular}}", r"\end{table}", ""]
     (OUT / "clinical_cert.tex").write_text("\n".join(lines))
-
-    dlines = [
-        r"\begin{table}[t]",
-        r"\centering",
-        r"\caption{$d_i$ diagnostics on Cert (clipped NLL $\varepsilon{=}10^{-6}$, "
-        r"$B{=}{-}\log\varepsilon{\approx}13.8$). "
-        r"Holdout: patient-level Cert sample. "
-        r"I-SPY1: across-fold aggregates---$\bar D$ $=$ mean of fold-level "
-        r"Cert $\bar D$; $U_{\mathrm{Boot}}$/$U_{\mathrm{Formal}}$ $=$ median of "
-        r"fold-level UCBs (same rule as Table~\ref{tab:clinical_cert} / "
-        r"Table~\ref{tab:clipping_sens} at $\varepsilon{=}10^{-6}$; "
-        r"mean fold $U$ is \emph{not} reported here); "
-        r"$n$ $=$ per-fold Cert size; $\max|d_i|$ $=$ max over folds.}",
-        r"\label{tab:d_diagnostics}",
-        r"\begin{tabular}{lcccccc}",
-        r"\toprule",
-        r"Cohort & $n$ & $\bar D$ & $\max|d_i|$ & Formal radius & "
-        r"$U_{\mathrm{Boot}}$ & $U_{\mathrm{Formal}}$ \\",
-        r"\midrule",
-    ]
-    for name, d, pl in [
-        (n, (cohorts[n] or {}).get("d_diagnostics") or {}, cohorts[n])
-        for n in ("Synthetic", "METABRIC", "TCGA-BRCA", "I-SPY1")
-        if cohorts[n] is not None
-    ]:
-        boot = pl.get("certification") or {}
-        formal = pl.get("certification_formal") or {}
-        mean_d, _ = mean_d_for_display(pl)
-        Ub = pl.get("U_boot", boot.get("median_U", boot.get("U")))
-        Uf = pl.get("U_formal", formal.get("median_U", formal.get("U")))
-        n = d.get("n", pl.get("n_cert", "---"))
-        n_s = str(n) if name != "I-SPY1" else f"{n}" + r"$^{\dagger}$"
-        label = name if name != "I-SPY1" else r"I-SPY1 (across folds)"
-        dlines.append(
-            f"{label} & {n_s} & {fmt(mean_d)} & {fmt(d.get('max_abs'))} & "
-            f"{fmt(d.get('hoeffding_radius'))} & {fmt(Ub)} & {fmt(Uf)} \\\\"
-        )
-    dlines.append(
-        r"\multicolumn{7}{l}{\scriptsize $^{\dagger}$I-SPY1 $n$: per-fold Cert size "
-        r"(median across folds), not pooled.} \\"
-    )
-    dlines += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
-    (OUT / "d_diagnostics.tex").write_text("\n".join(dlines))
-
+    # d_diagnostics.tex is owned by paper/sync_canonical_tables.py (single writer).
     # ε-clipping sensitivity of U_Boot (and U_Formal)
     clines = [
         r"\begin{table}[t]",
@@ -241,10 +198,10 @@ def main():
         r"I-SPY1: $U_{\mathrm{Boot}}$/$U_{\mathrm{Formal}}$ $=$ "
         r"\emph{median} of fold-level UCBs at each $\varepsilon$ "
         r"(unified with Tables~\ref{tab:clinical_cert}--\ref{tab:d_diagnostics}; "
-        r"at $\varepsilon{=}10^{-6}$ this yields $U_{\mathrm{Boot}}{=}0$, "
+        r"at $\varepsilon{=}10^{-6}$ median fold $U_{\mathrm{Boot}}{=}0.021$, "
         r"$U_{\mathrm{Formal}}{=}6.280$---not the mean-fold values "
-        r"$-0.021$/$6.003$). Boot column: fraction of folds with "
-        r"$U_{\mathrm{Boot}}{<}{-}\gamma$.}",
+        r"$-0.021$/$6.003$). Boot column for I-SPY1: fraction of folds with "
+        r"$U_{\mathrm{Boot}}{<}{-}\gamma$ (0.00 $=$ 0/10 pass at that $\varepsilon$).}",
         r"\label{tab:clipping_sens}",
         r"\resizebox{\linewidth}{!}{%",
         r"\begin{tabular}{llcccccc}",
@@ -304,7 +261,7 @@ def main():
         clines.pop()
     clines += [r"\bottomrule", r"\end{tabular}}", r"\end{table}", ""]
     (OUT / "clipping_sens.tex").write_text("\n".join(clines))
-    print("Wrote", OUT / "clinical_cert.tex", OUT / "d_diagnostics.tex", OUT / "clipping_sens.tex")
+    print("Wrote", OUT / "clinical_cert.tex", OUT / "clipping_sens.tex")
 
 
 if __name__ == "__main__":

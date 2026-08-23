@@ -383,3 +383,146 @@ def gap_closed_against(l_ref: float, l_method: float, l_ceiling: float) -> float
     if denom <= 1e-12:
         return float("nan")
     return float((l_ref - l_method) / denom)
+
+
+def o3_hindsight_from_probs(
+    y: np.ndarray,
+    probs: Dict[str, np.ndarray],
+    *,
+    names: List[str] | None = None,
+    mask: np.ndarray | None = None,
+    metric: str = "nll",
+) -> dict:
+    """Label-peeking min-loss over a pool of probability vectors.
+
+    Used for the standard O3 ladder and for null calibration with K perturbed
+    copies of the same architecture (true diversity = 0).
+    """
+    if mask is None:
+        mask = np.ones(len(y), dtype=bool)
+    pool = names or sorted(probs)
+    pool = [n for n in pool if n in probs]
+    if not pool:
+        raise ValueError("o3_hindsight_from_probs: empty probability pool")
+    mat = np.column_stack([probs[n] for n in pool])
+    losses = np.column_stack([case_losses(y, mat[:, j]) for j in range(mat.shape[1])])
+    pick = losses.argmin(axis=1)
+    p_hind = mat[np.arange(len(y)), pick]
+    sm = summarize(y[mask], p_hind[mask])
+    return {
+        "names": pool,
+        "metric": metric,
+        "loss": float(sm[metric]),
+        "pick_freq": {n: float((pick[mask] == j).mean()) for j, n in enumerate(pool)},
+        "p": p_hind,
+        "pick": pick,
+    }
+
+
+def _loss_matrix_from_probs(
+    y: np.ndarray,
+    probs: Dict[str, np.ndarray],
+    *,
+    names: List[str] | None = None,
+    metric: str = "nll",
+) -> tuple[np.ndarray, List[str]]:
+    pool = names or sorted(probs)
+    pool = [n for n in pool if n in probs]
+    if not pool:
+        raise ValueError("_loss_matrix_from_probs: empty probability pool")
+    mat = np.column_stack([probs[n] for n in pool])
+    losses = np.column_stack([case_losses(y, mat[:, j]) for j in range(mat.shape[1])])
+    return losses, pool
+
+
+def o3_complementarity_permutation_null(
+    y: np.ndarray,
+    probs: Dict[str, np.ndarray],
+    *,
+    names: List[str] | None = None,
+    n_perm: int = 500,
+    seed: int = 0,
+    mask: np.ndarray | None = None,
+) -> dict:
+    """Null that preserves each model's marginal loss histogram but breaks pairing.
+
+    For each model column, independently permute per-case losses across patients.
+    Recompute label-peeking min-loss; median over ``n_perm`` draws.
+    """
+    if mask is None:
+        mask = np.ones(len(y), dtype=bool)
+    losses, pool = _loss_matrix_from_probs(y, probs, names=names)
+    idx = np.where(mask)[0]
+    sub = losses[idx]
+    n = sub.shape[0]
+    obs_pick = sub.argmin(axis=1)
+    obs_loss = float(sub[np.arange(n), obs_pick].mean())
+
+    rng = np.random.default_rng(seed)
+    null_losses: list[float] = []
+    for _ in range(n_perm):
+        perm = sub.copy()
+        for j in range(perm.shape[1]):
+            perm[:, j] = rng.permutation(perm[:, j])
+        pick = perm.argmin(axis=1)
+        null_losses.append(float(perm[np.arange(n), pick].mean()))
+    null_arr = np.asarray(null_losses, dtype=float)
+    return {
+        "names": pool,
+        "loss_obs": obs_loss,
+        "loss_null_median": float(np.median(null_arr)),
+        "loss_null_q25": float(np.quantile(null_arr, 0.25)),
+        "loss_null_q75": float(np.quantile(null_arr, 0.75)),
+        "n_perm": int(n_perm),
+    }
+
+
+def finite_partition_hard_oracle(
+    y: np.ndarray,
+    probs: Dict[str, np.ndarray],
+    z: np.ndarray,
+    *,
+    names: List[str] | None = None,
+    n_cells: int = 8,
+    fit_mask: np.ndarray | None = None,
+    eval_mask: np.ndarray | None = None,
+) -> dict:
+    """Cell-restricted hard argmin (finite-partition plug-in; Prop.~7/8 style).
+
+    Partition ``z`` into ``n_cells`` quantile bins fit on ``fit_mask``, estimate
+    per-cell mean loss per model on the fit sample, apply cell-wise argmin on
+    ``eval_mask``.
+    """
+    if fit_mask is None:
+        fit_mask = np.ones(len(y), dtype=bool)
+    if eval_mask is None:
+        eval_mask = np.ones(len(y), dtype=bool)
+    losses, pool = _loss_matrix_from_probs(y, probs, names=names)
+    z = np.asarray(z, dtype=float).ravel()
+    z_fit = z[fit_mask]
+    edges = np.quantile(z_fit, np.linspace(0.0, 1.0, n_cells + 1))
+    edges = np.unique(edges)
+    if len(edges) < 2:
+        edges = np.array([z_fit.min() - 1e-9, z_fit.max() + 1e-9])
+    cells = np.clip(np.digitize(z, edges[1:-1], right=False), 0, len(edges) - 2)
+    n_c = int(cells.max()) + 1
+    policy = np.zeros(n_c, dtype=int)
+    for c in range(n_c):
+        idx = np.where((cells == c) & fit_mask)[0]
+        if len(idx) == 0:
+            policy[c] = 0
+            continue
+        policy[c] = int(losses[idx].mean(axis=0).argmin())
+    eval_idx = np.where(eval_mask)[0]
+    picks = policy[cells[eval_idx]]
+    mat = np.column_stack([probs[n] for n in pool])
+    p_sel = mat[eval_idx, picks]
+    sm = summarize(y[eval_idx], p_sel)
+    return {
+        "names": pool,
+        "n_cells": n_c,
+        "loss": float(sm["nll"]),
+        "brier": float(sm["brier"]),
+        "pick_freq": {pool[j]: float((picks == j).mean()) for j in range(len(pool))},
+        "z_feature": "quantile_partition",
+    }

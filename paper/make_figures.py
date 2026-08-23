@@ -20,11 +20,13 @@ def main():
     pl = summary["patient_level"]
     metrics = pl["metrics"]
     opp = pl.get("opportunity") or {}
+    crr_certified = bool(pl.get("crr_certified"))
+    crr_label = "CRR (Boot pass)" if crr_certified else "CRR (Boot refuse → ref)"
 
     order = [
         ("ref", f"Ref ({pl['ref_name']})"),
         ("stacking", "Stacking"),
-        ("crr", "CRR (Boot pass)"),
+        ("crr", crr_label),
         ("srr", "SRR uncapped"),
         ("O_RIC", "RIC (finite-sample)"),
         ("O_RIC_star", "RIC* proxy (finite Test)"),
@@ -54,6 +56,16 @@ def main():
         )
         ax.text(0.01, -0.18, note, transform=ax.transAxes, fontsize=8, color="#555")
     fig.tight_layout()
+    meta = {
+        "source": str(OUT / "summary.json"),
+        "crr_nll": float(metrics["crr"]["nll"]),
+        "ref_nll": float(metrics["ref"]["nll"]),
+        "stacking_nll": float(metrics["stacking"]["nll"]),
+        "U_boot": float(pl.get("U_boot", float("nan"))),
+        "crr_certified": crr_certified,
+        "crr_label": crr_label,
+    }
+    (FIG / "loss_ladder.json").write_text(json.dumps(meta, indent=2))
     fig.savefig(FIG / "loss_ladder.png", dpi=160, bbox_inches="tight")
     plt.close()
 
@@ -74,19 +86,15 @@ def main():
         fig.savefig(FIG / "eom_subgroups.png", dpi=160)
         plt.close()
 
+    leak = summary.get("admission_level_leaky") or {}
+    pat_close = float(pl.get("o3_gap_closed_srr") or 0.0)
+    leak_close = float(leak.get("o3_gap_closed_srr") or 0.0)
     fig, ax = plt.subplots(figsize=(5.5, 3.4))
     xs = ["Patient-level", "Admission-level\n(leaky)"]
-    ys = [
-        float(summary["patient_level"].get("o3_gap_closed_crr")
-              or summary["patient_level"].get("o3_gap_closed_srr")
-              or 0),
-        float(summary["admission_level_leaky"].get("o3_gap_closed_crr")
-              or summary["admission_level_leaky"].get("o3_gap_closed_srr")
-              or 0),
-    ]
+    ys = [pat_close, leak_close]
     ax.bar(xs, ys, color=["#A3BE8C", "#D08770"])
-    ax.set_ylabel("Fraction of RIC gap closed by CRR")
-    ax.set_title("Leakage negative control")
+    ax.set_ylabel("Fraction of RIC gap closed (uncapped SRR)")
+    ax.set_title("Leakage negative control (mechanism ablation)")
     ymax = max(0.2, max(ys) * 1.25) if ys else 1.0
     ax.set_ylim(min(0, min(ys) - 0.05), ymax)
     for i, v in enumerate(ys):

@@ -1,0 +1,13 @@
+\begin{table}[t]
+\centering
+\caption{Leakage negative control on synthetic data ($N{=}10{,}000$ patients; each patient has $r{\in}\{1,2\}$ correlated admissions). $\Delta_{\mathrm{fs}}$ is the apparent finite-sample budget. ``RIC gap closed'' uses \emph{uncapped \SRR} (mechanism ablation); primary $\gamma{=}0.01$ \CRR\ closure is 0\% on both protocols. Absolute recovered loss $\approx0.018\times32\%\approx0.006$ vs.\ $\approx0.025\times17\%\approx0.004$.}
+\label{tab:leakage}
+\begin{tabular}{lcc}
+\toprule
+Split protocol & Finite-sample $\Delta_{\mathrm{fs}}$ NLL & RIC gap closed (uncapped \SRR) \\
+\midrule
+Patient-level (correct) & 0.018 & 32\% \\
+Admission-level (leaky) & 0.025 & 17\% \\
+\bottomrule
+\end{tabular}
+\end{table}

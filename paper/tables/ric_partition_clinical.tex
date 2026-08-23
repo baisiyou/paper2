@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Finite-partition plug-in selector on clinical Test ($J{=}8$ quantile bins on router feature $u_{\mathrm{entropy}}$; cell-wise argmin fit on Train$+$Cal). $\widehat{\Delta}_{\mathrm{pop}}^{\mathrm{part}}{=}L_{\mathrm{ref}}{-}L_{\mathrm{part}}$ on Test (positive $=$ plug-in beats ref). Contrasts with GBM-regression $\widehat{\mathrm{RIC}}^\star$ proxy in Table~\ref{tab:clinical_delta} when the proxy fails dominance.}
+\label{tab:ric_partition_clinical}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Cohort & Ref & $L_{\mathrm{ref}}$ & $L_{\mathrm{part}}$ & $\widehat{\Delta}_{\mathrm{pop}}^{\mathrm{part}}$ & $L_{\widehat{\mathrm{RIC}}^\star}$ & Dominates ref? \\
+\midrule
+metabric & gbm & 0.600 & 0.600 & 0.000 & 0.671 & yes \\
+tcga\_brca & lr & 0.532 & 0.702 & -0.170 & 1.029 & no \\
+\bottomrule
+\end{tabular}}
+\end{table}

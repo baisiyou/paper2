@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Bootstrap UCB variant power at $\mu{=}{-}0.01$, $\gamma{=}0$, $n{=}300$, gaussian null family (200 seeds). Studentized and BCa can be slightly sharper than percentile at large $n$; all variants remain power-starved at $n{\sim}30$--$40$.}
+\label{tab:boot_variants_power}
+\begin{tabular}{lc}
+\toprule
+Variant & $P(\mathrm{pass})$ at $n{=}300$ \\
+\midrule
+Percentile & 0.970 \\
+Studentized & 0.970 \\
+BCa & 0.975 \\
+One-sided $t$ & 0.970 \\
+Median boot. & 0.880 \\
+Wilcoxon & 0.970 \\
+\bottomrule
+\end{tabular}
+\end{table}

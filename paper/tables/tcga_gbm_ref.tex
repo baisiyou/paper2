@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{TCGA-BRCA reference sensitivity. Primary audit uses the config-fixed LR incumbent (\texttt{ref\_name=lr}); fixed-GBM matches the symmetric weak-reference stress on synthetic. Cal-argmin on this split selects MLP (Test NLL $0.973$; Table~\ref{tab:clinical_main}), not the deployed incumbent.}
+\label{tab:tcga_gbm_ref}
+\begin{tabular}{lcccccc}
+\toprule
+Ref rule & Ref & $U_{\mathrm{Boot}}$ & Pass $\gamma{=}0.01$ & NLL ref & NLL CRR & NLL SRR \\
+\midrule
+Fixed LR incumbent & lr & 0.0127 & no & 0.532 & 0.532 & 0.602 \\
+Fixed GBM & gbm & 0.0089 & no & 0.707 & 0.707 & 0.581 \\
+\bottomrule
+\end{tabular}
+\end{table}

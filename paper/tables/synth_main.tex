@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Synthetic recoverability ladder (4-way patient split; $N{=}10{,}000$; ref$=$LR; certify $\gamma{=}0.01$ in \texttt{configs/default.yaml}). Cert is virgin; \CRR\ is selected iff $U_{\mathrm{Boot}}<-\gamma$ ($U_{\mathrm{Boot}}\approx-0.0054$; action{=}Boot refuse).}
+\label{tab:synth_main}
+\begin{tabular}{lcccc}
+\toprule
+Method & NLL$\downarrow$ & Brier & AUROC & note \\
+\midrule
+LR (ref) & 0.601 & 0.213 & 0.671 & --- \\
+GBM / MLP & 0.591 / 0.622 & --- & --- & --- \\
+Stacking / MoE & 0.594 / 0.590 & --- & --- & soft \\
+\textbf{\CRR} & \textbf{0.601} & 0.213 & 0.671 & Boot refuse \\
+RIC / RIC$^*$ & 0.583 / 0.586 & --- & --- & --- \\
+O3 hindsight & 0.485 & 0.160 & 0.936 & diagnostic \\
+\bottomrule
+\end{tabular}
+\end{table}

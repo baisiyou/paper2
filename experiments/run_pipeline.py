@@ -15,7 +15,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from srr.baselines import calibrate_predictions, fit_baselines, predict_proba_bundle
+from srr.baselines import calibrate_predictions, fit_baselines, predict_proba_bundle, with_ref_calibration
 from srr.cohort_io import load_cohort_from_config
 from srr.data import (
     admission_level_split,
@@ -99,6 +99,9 @@ def run_once(splits, cohort, cfg, tag: str) -> dict:
     ref, ref_rule = select_reference(
         probs_cal_p, y_cal, configured=cfg.get("ref_name")
     )
+    ref_calibrated = bool(cfg.get("ref_calibrated", True))
+    if not ref_calibrated:
+        ref_rule = f"{ref_rule},uncalibrated"
     bundle.ref_name = ref
 
     probs_tr = predict_proba_bundle(bundle, X_tr, calibrated=True)
@@ -107,6 +110,18 @@ def run_once(splits, cohort, cfg, tag: str) -> dict:
     probs_tr_p = {k: probs_tr[k] for k in PRIMARY}
     probs_cert_p = {k: probs_cert[k] for k in PRIMARY}
     probs_te_p = {k: probs_te[k] for k in PRIMARY}
+    probs_cal_p = with_ref_calibration(
+        bundle, probs_cal_p, X_cal, ref, ref_calibrated=ref_calibrated
+    )
+    probs_tr_p = with_ref_calibration(
+        bundle, probs_tr_p, X_tr, ref, ref_calibrated=ref_calibrated
+    )
+    probs_cert_p = with_ref_calibration(
+        bundle, probs_cert_p, X_cert, ref, ref_calibrated=ref_calibrated
+    )
+    probs_te_p = with_ref_calibration(
+        bundle, probs_te_p, X_te, ref, ref_calibrated=ref_calibrated
+    )
 
     pids_tr = frame.loc[splits["train"], "patient_id"].to_numpy()
     probs_oof_tr, eom_oof_tr = build_calibrated_oof_features(
@@ -468,6 +483,11 @@ def run_once(splits, cohort, cfg, tag: str) -> dict:
     def _closed(method_key):
         return gap_closed_learnable(l_ref, rows[method_key]["nll"], l_ric)
 
+    cert_d = case_losses(y_cert, srr_cert["p"]) - case_losses(y_cert, probs_cert_p[ref])
+    cert_d_brier = case_losses(y_cert, srr_cert["p"], kind="brier") - case_losses(
+        y_cert, probs_cert_p[ref], kind="brier"
+    )
+
     return {
         "tag": tag,
         "ref_name": ref,
@@ -539,6 +559,14 @@ def run_once(splits, cohort, cfg, tag: str) -> dict:
         "n_features": int(len(feats)),
         "n_img_features": int(len(cohort.img_cols)),
         "n_ehr_features": int(len(cohort.ehr_cols)),
+        "cert_d": cert_d.tolist(),
+        "cert_d_brier": cert_d_brier.tolist(),
+        "cert_patient_ids": pids_cert.tolist(),
+        "n_cert_events": int(np.sum(y_cert >= 0.5)),
+        "test_y": y_te.tolist(),
+        "test_p_ref": probs_te_p[ref].tolist(),
+        "test_p_srr": srr_te["p"].tolist(),
+        "test_p_crr": crr["p"].tolist(),
     }
 
 

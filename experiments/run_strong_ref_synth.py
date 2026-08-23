@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "experiments"))
 
 from run_pipeline import run_once  # noqa: E402
+from srr.canonical_io import SUMMARY_PATHS, load_patient_level  # noqa: E402
 from srr.cohort_io import load_cohort_from_config  # noqa: E402
 from srr.data import assert_patient_level, patient_level_split  # noqa: E402
 
@@ -132,12 +133,19 @@ def main():
     paper.mkdir(parents=True, exist_ok=True)
 
     modes = {
-        "weak_lr": {"ref_name": "lr"},
-        "best_single": {"ref_name": None},  # Cal argmin
+        "weak_lr": {"ref_name": "lr", "from_canonical": True},
+        "best_single": {"ref_name": None, "from_canonical": False},  # Cal argmin
     }
     rows = []
     payloads = {}
     for mode, override in modes.items():
+        if override.get("from_canonical"):
+            print(f"=== strong-ref mode={mode} (canonical Synthetic summary) ===")
+            pl = load_patient_level("Synthetic")
+            row = _row(mode, pl)
+            rows.append(row)
+            payloads[mode] = {"patient_level": pl, "row": row, "source": str(SUMMARY_PATHS["Synthetic"])}
+            continue
         cfg = copy.deepcopy(base)
         if override["ref_name"] is None:
             cfg.pop("ref_name", None)

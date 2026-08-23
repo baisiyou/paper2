@@ -52,10 +52,9 @@ def _make_models(seed: int = 7) -> Dict[str, object]:
                     "clf",
                     MLPClassifier(
                         hidden_layer_sizes=(64, 32),
-                        max_iter=200,
+                        max_iter=500,
                         random_state=seed,
-                        early_stopping=True,
-                        validation_fraction=0.15,
+                        early_stopping=False,
                     ),
                 ),
             ]
@@ -90,6 +89,23 @@ def predict_proba_bundle(bundle: BaselineBundle, X: np.ndarray, calibrated: bool
         else:
             # CalibratedClassifierCV wraps estimator
             out[name] = model.predict_proba(X)[:, 1]
+    return out
+
+
+def with_ref_calibration(
+    bundle: BaselineBundle,
+    probs: Dict[str, np.ndarray],
+    X: np.ndarray,
+    ref_name: str,
+    *,
+    ref_calibrated: bool = True,
+) -> Dict[str, np.ndarray]:
+    """Return a copy of ``probs``; optionally use the raw ref model (no isotonic)."""
+    if ref_calibrated or ref_name not in bundle.models:
+        return probs
+    raw = predict_proba_bundle(bundle, X, calibrated=False)
+    out = dict(probs)
+    out[ref_name] = raw[ref_name]
     return out
 
 

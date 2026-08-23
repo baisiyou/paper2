@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{CRR-Boot margin sensitivity (synchronized with Table~\ref{tab:clinical_cert}). Pass iff $U_{\mathrm{Boot}}{<}{-}\gamma$. $\gamma^\ast{=}\max(0,-U_{\mathrm{Boot}})$ is the largest margin that still passes (when $U_{\mathrm{Boot}}{<}0$). I-SPY1 uses median fold-level $U_{\mathrm{Boot}}$.}
+\label{tab:gamma_star}
+\begin{tabular}{lccccc}
+\toprule
+Cohort & $U_{\mathrm{Boot}}$ & $\gamma^\ast$ & Pass $\gamma{=}0$ & Pass $\gamma{=}0.01$ & Ref \\
+\midrule
+METABRIC & 0.0213 & --- & no & no & GBM \\
+TCGA-BRCA & 0.0127 & --- & no & no & LR \\
+I-SPY1 & 0.0210 & --- & no & no & GBM \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,33 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Bootstrap UCB variant comparison (200 seeds, $\alpha{=}0.05$, $\gamma{=}0$; laws in Appendix~\ref{app:boot_families}). \textbf{(a)} Skewed-null Type~I at $\mu{=}0$. \textbf{(b)} Gaussian power at $\mu{=}{-}0.01$, $n{=}300$. Percentile is the implemented CRR-Boot gate.}
+\label{tab:boot_variants_calibration}
+\textbf{(a) Type~I (skewed null).}\par\smallskip
+\begin{tabular}{lccc}
+\toprule
+Variant & $n{=}30$ skewed & $n{=}40$ skewed & $n{=}100$ skewed \\
+\midrule
+Percentile & 0.090 & 0.120 & 0.070 \\
+Studentized & 0.090 & 0.120 & 0.070 \\
+BCa & 0.080 & 0.100 & 0.050 \\
+One-sided $t$ & 0.090 & 0.120 & 0.080 \\
+Median boot. & 0.450 & 0.580 & 0.830 \\
+Wilcoxon & 0.195 & 0.320 & 0.545 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textbf{(b) Power ($n{=}300$).}\par\smallskip
+\begin{tabular}{lc}
+\toprule
+Variant & $P(\mathrm{pass})$ at $n{=}300$ \\
+\midrule
+Percentile & 0.970 \\
+Studentized & 0.970 \\
+BCa & 0.975 \\
+One-sided $t$ & 0.970 \\
+Median boot. & 0.880 \\
+Wilcoxon & 0.970 \\
+\bottomrule
+\end{tabular}
+\end{table}

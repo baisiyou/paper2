@@ -63,12 +63,20 @@ def difference_diagnostics(
     qs = [0.01, 0.05, 0.5, 0.95, 0.99]
     qvals = np.quantile(d, qs)
     abs_d = np.abs(d)
+    m = float(np.mean(d))
+    s = float(np.std(d, ddof=1)) if len(d) > 1 else 0.0
+    skew = float(np.mean(((d - m) / s) ** 3)) if s > 1e-15 else 0.0
+    kurt_ex = (
+        float(np.mean(((d - m) / s) ** 4) - 3.0) if s > 1e-15 and len(d) > 3 else 0.0
+    )
     return {
         "n": int(len(d)),
         "eps": eps,
         "B_clip": B,
-        "mean": float(np.mean(d)),
-        "std": float(np.std(d, ddof=1)) if len(d) > 1 else 0.0,
+        "mean": m,
+        "std": s,
+        "skew": skew,
+        "kurtosis_excess": kurt_ex,
         "min": float(np.min(d)),
         "max": float(np.max(d)),
         "max_abs": float(np.max(abs_d)),
@@ -197,6 +205,88 @@ def bernstein_ucb(d: np.ndarray, alpha: float, bound: float) -> float:
     R = 2.0 * bound
     rad = math.sqrt(2.0 * v * log2a / n) + (7.0 * R * log2a) / (3.0 * (n - 1))
     return mu + rad
+
+
+def clt_ucb(d: np.ndarray, alpha: float = 0.05) -> float:
+    """One-sided CLT UCB (diagnostic; not a finite-sample guarantee)."""
+    d = np.asarray(d, dtype=float)
+    n = len(d)
+    if n <= 1:
+        return float(np.mean(d))
+    import math
+
+    z = 1.645  # one-sided 5%
+    return float(np.mean(d) + z * np.std(d, ddof=1) / math.sqrt(n))
+
+
+def betting_ucb(
+    d: np.ndarray,
+    alpha: float = 0.05,
+    bound: float | None = None,
+    *,
+    n_mu: int = 240,
+    n_lam: int = 160,
+) -> float:
+    """One-sided betting upper bound on the mean (Waudby--Smith--Ramdas style).
+
+    Grid mixture over stake parameters; returns the upper endpoint of the
+    level-(1-alpha) betting confidence set for d_i in [-B, B].
+    """
+    d = np.asarray(d, dtype=float)
+    n = len(d)
+    if n == 0:
+        return float("nan")
+    B = float(bound if bound is not None else max(float(np.max(np.abs(d))), 1e-9))
+    threshold = 1.0 / alpha
+    mus = np.linspace(-B, B, n_mu)
+    lams = np.linspace(-0.95 / B, 0.95 / B, n_lam)
+    in_cs: list[float] = []
+    for mu in mus:
+        x = d - mu
+        best = 0.0
+        for lam in lams:
+            factors = 1.0 + lam * x
+            if np.any(factors <= 0.0):
+                continue
+            w = float(np.exp(np.sum(np.log(factors))))
+            best = max(best, w)
+        if best < threshold:
+            in_cs.append(float(mu))
+    if not in_cs:
+        return B
+    return float(max(in_cs))
+
+
+def boot_harm_control(
+    d: np.ndarray,
+    *,
+    gamma_harm: float,
+    alpha: float = 0.05,
+    n_boot: int = 400,
+    seed: int = 7,
+    bound: float | None = None,
+    eps: float = 1e-6,
+) -> dict:
+    """Empirical Boot harm control: pass iff $U_{Boot} < gamma_harm$."""
+    B = float(difference_loss_bound(eps) if bound is None else bound)
+    cert = certify_from_differences(
+        d,
+        alpha=alpha,
+        n_boot=n_boot,
+        seed=seed,
+        method="bootstrap",
+        bound=B,
+        margin_gamma=0.0,
+    )
+    passes = bool(cert.U < gamma_harm)
+    return {
+        "passes": passes,
+        "U_boot": float(cert.U),
+        "mean_D": float(cert.mean_D),
+        "gamma_harm": float(gamma_harm),
+        "gate": "Boot-NI",
+        "rule": f"U_Boot < {gamma_harm}",
+    }
 
 
 def certify_from_differences(
@@ -374,6 +464,137 @@ def certify_recovery_bounded(
     return certify_recovery(
         y, p_candidate, p_ref, alpha=alpha, method="hoeffding", eps=eps, n_boot=0
     )
+
+
+def formal_eb_noninferiority(
+    d: np.ndarray,
+    *,
+    gamma_harm: float,
+    alpha: float = 0.05,
+    bound: float | None = None,
+    eps: float = 1e-6,
+) -> dict:
+    """Formal-EB harm control: pass iff U_EB < gamma_harm."""
+    d = np.asarray(d, dtype=float)
+    n = int(len(d))
+    B = float(difference_loss_bound(eps) if bound is None else bound)
+    if n == 0:
+        return {
+            "passes": False,
+            "U": float("nan"),
+            "mean_D": float("nan"),
+            "gamma_harm": float(gamma_harm),
+            "alpha": float(alpha),
+            "n": 0,
+            "B_cert_harm": 0.0,
+            "gate": "Formal-EB",
+        }
+    mean_d = float(np.mean(d))
+    u = bernstein_ucb(d, alpha, B)
+    passes = bool(u < gamma_harm)
+    return {
+        "passes": passes,
+        "U": float(u),
+        "mean_D": mean_d,
+        "gamma_harm": float(gamma_harm),
+        "alpha": float(alpha),
+        "n": n,
+        "B_cert_harm": float(max(0.0, u - gamma_harm)),
+        "loss_bound": B,
+        "gate": "Formal-EB",
+        "rule": f"U_EB < {gamma_harm}",
+    }
+
+
+def formal_superiority(
+    d: np.ndarray,
+    *,
+    gamma: float,
+    alpha: float = 0.05,
+    bound: float | None = None,
+    eps: float = 1e-6,
+    gate: str = "hoeffding",
+) -> dict:
+    """Finite-sample superiority: pass iff U < -gamma (improvement margin)."""
+    d = np.asarray(d, dtype=float)
+    n = int(len(d))
+    B = float(difference_loss_bound(eps) if bound is None else bound)
+    if n == 0:
+        return {
+            "passes": False,
+            "U": float("nan"),
+            "mean_D": float("nan"),
+            "gamma": float(gamma),
+            "gate": gate,
+        }
+    mean_d = float(np.mean(d))
+    if gate == "eb":
+        u = bernstein_ucb(d, alpha, B)
+        gname = "Formal-EB"
+    else:
+        u = hoeffding_ucb(mean_d, n, alpha, B)
+        gname = "Formal"
+    passes = bool(u < -gamma)
+    return {
+        "passes": passes,
+        "U": float(u),
+        "mean_D": mean_d,
+        "gamma": float(gamma),
+        "alpha": float(alpha),
+        "n": n,
+        "B_cert": float(max(0.0, -u - gamma)) if passes else 0.0,
+        "loss_bound": B,
+        "gate": gname,
+        "rule": f"U < -{gamma}",
+    }
+
+
+def formal_noninferiority(
+    d: np.ndarray,
+    *,
+    gamma_harm: float,
+    alpha: float = 0.05,
+    eps: float = 1e-6,
+    bound: float | None = None,
+) -> dict:
+    """Finite-sample non-inferiority / harm control on paired loss differences.
+
+  Interpret ``d_i = L_candidate - L_ref`` (positive = candidate worse).
+  Certify ``mu < gamma_harm`` iff the one-sided Hoeffding UCB satisfies
+  ``U_Formal < gamma_harm`` (equivalently, reject ``H0: mu >= gamma_harm``).
+  Aligned with a refuse-to-change stance: we do not claim improvement, only
+  that harm is below a pre-specified NLL tolerance when the radius is tight
+  enough.
+    """
+    d = np.asarray(d, dtype=float)
+    n = int(len(d))
+    B = float(difference_loss_bound(eps) if bound is None else bound)
+    if n == 0:
+        return {
+            "passes": False,
+            "U": float("nan"),
+            "mean_D": float("nan"),
+            "gamma_harm": float(gamma_harm),
+            "alpha": float(alpha),
+            "n": 0,
+            "B_cert_harm": 0.0,
+        }
+    mean_d = float(np.mean(d))
+    u = hoeffding_ucb(mean_d, n, alpha, B)
+    passes = bool(u < gamma_harm)
+    # Certified harm budget: largest delta such that mu < gamma_harm is supported.
+    b_harm = float(max(0.0, u - gamma_harm))
+    return {
+        "passes": passes,
+        "U": float(u),
+        "mean_D": mean_d,
+        "gamma_harm": float(gamma_harm),
+        "alpha": float(alpha),
+        "n": n,
+        "B_cert_harm": b_harm,
+        "loss_bound": B,
+        "rule": f"U_Formal < {gamma_harm}",
+    }
 
 
 def apply_certification(

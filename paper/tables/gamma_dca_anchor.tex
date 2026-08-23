@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Operational margin $\gamma{=}0.01$ NLL anchored to the reference Test scale and decision-curve headroom (canonical run). $\gamma/L_{\mathrm{ref}}$ is the pre-fixed margin as a fraction of ref NLL; $\max\Delta\mathrm{NB}$ is the largest Test net-benefit gain of uncapped \SRR\ or CRR deploy over ref across $p_t\in[0.01,0.50]$. $\gamma$ is \emph{not} chosen from these curves (fixed before Cert).}
+\label{tab:gamma_dca_anchor}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Cohort & $L_{\mathrm{ref}}$ & $\gamma/L_{\mathrm{ref}}$ & $U_{\mathrm{Boot}}$ & $\max\Delta\mathrm{NB}_{\mathrm{SRR}}$ & $p_t^\ast$ & $\max\Delta\mathrm{NB}_{\mathrm{CRR}}$ & $\Delta\mathrm{NB}$ @ $p_t{=}0.10$ \\
+\midrule
+METABRIC & 0.600 & 0.017 & 0.0213 & 0.0019 & 0.28 & 0.0000 & -0.0024 \\
+TCGA-BRCA & 0.532 & 0.019 & 0.0127 & 0.0000 & 0.16 & 0.0000 & -0.0108 \\
+\bottomrule
+\end{tabular}}
+\end{table}

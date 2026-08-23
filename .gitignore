@@ -16,7 +16,13 @@ data/imaging/bus/
 paper/main.pdf
 paper/jbi/main.pdf
 paper/jbi/supplement.pdf
-paper/jbi/*.aux
+paper/jamia/main.pdf
+paper/jamia/supplement.pdf
+paper/jamia/*.aux
+paper/jamia/*.log
+paper/jamia/*.out
+paper/jamia/*.blg
+paper/jamia/*.bbl
 paper/jbi/*.log
 paper/jbi/*.out
 paper/jbi/*.blg

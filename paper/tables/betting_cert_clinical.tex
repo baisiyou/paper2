@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Betting-based vs.\ CLT vs.\ Hoeffding/EB on canonical Cert $d_i$ (Brier rows; $\gamma_{\mathrm{harm}}{=}0.01$ NI). Betting UCB follows Waudby--Smith--Ramdas; CLT is diagnostic only.}
+\label{tab:betting_cert_clinical}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+Cohort & Loss & $\bar D$ & $U_{\mathrm{Hoeff}}$ & $U_{\mathrm{EB}}$ & $U_{\mathrm{Bet}}$ & $U_{\mathrm{CLT}}$ & NI Hoeff & NI Bet. \\
+\midrule
+METABRIC & nll & -0.031 & 1.839 & 0.808 & 0.058 & 0.035 & N & N \\
+METABRIC & brier & 0.003 & 0.139 & 0.070 & 0.013 & 0.012 & N & N \\
+TCGA-BRCA & nll & -0.295 & 5.120 & 6.784 & 0.867 & 0.202 & N & N \\
+TCGA-BRCA & brier & -0.005 & 0.387 & 0.465 & 0.079 & 0.005 & N & N \\
+\bottomrule
+\end{tabular}}
+\end{table}

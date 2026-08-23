@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Formal certificate sample-size requirements at $\alpha{=}0.05$ (Hoeffding / Formal-EB linear term). NI pass needs radius${<}\gamma_{\mathrm{harm}}$ at $\mu{=}0$; superiority at $\mu{=}{-}0.02$ needs radius${<}0.01$. Clinical Cert $n{\in}\{39,327\}$ is orders of magnitude below NLL requirements.}
+\label{tab:formal_required_n}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Loss bound $B$ & $n_{\mathrm{NI}}$ ($\gamma_{\mathrm{harm}}{=}0.01$) & $n_{\mathrm{sup}}$ ($\mu{=}{-}0.02$, $\gamma{=}0.01$) & $n_{\mathrm{EB,lin}}$ ($\gamma_{\mathrm{harm}}{=}0.01$) \\
+\midrule
+Clipped NLL ($13.82$) & $11,435,809$ & $11,435,809$ & $23,785$ \\
+Brier ($1.00$) & $59,915$ & $59,915$ & $1,723$ \\
+\bottomrule
+\end{tabular}}
+\end{table}

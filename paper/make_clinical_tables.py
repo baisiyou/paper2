@@ -25,7 +25,7 @@ METHODS = [
     ("lr", "LR"),
     ("gbm", "GBM"),
     ("mlp", "MLP"),
-    ("val_best", "Cal-best"),
+    ("val_best", "Cal argmin"),
     ("stacking", "Stacking"),
     ("weighted_ensemble", "Mixture-NLL ens."),
     ("moe_gate", "MoE gate"),
@@ -282,10 +282,13 @@ def main():
     lines = [
         r"\begin{table*}[t]",
         r"\centering",
-        r"\caption{Full clinical results (patient-level). METABRIC: 60m RFS, $N{=}2185$, ref$=$GBM. "
-        r"TCGA-BRCA: 60m DFS, $N{=}264$, ref$=$LR. I-SPY1: 3y RFS radiomics stress set, "
-        r"$N{=}145$, 5$\times$2-fold mean, \textbf{ref$=$GBM fixed by config} on every fold "
-        r"(GBM re-fit per fold; not Cal argmin). "
+        r"\caption{Full clinical results (patient-level). METABRIC: 60m RFS, $N{=}2185$, "
+        r"ref$=$GBM (\texttt{ref\_name} fixed). TCGA-BRCA: 60m DFS, $N{=}264$, "
+        r"ref$=$LR (\texttt{ref\_name} fixed incumbent). "
+        r"\emph{Cal argmin} row: Test NLL of the Cal-NLL argmin among \{LR,GBM,MLP\} "
+        r"(diagnostic; may differ from deployed ref when config fixes the incumbent). "
+        r"I-SPY1: 3y RFS radiomics stress set, $N{=}145$, 5$\times$2-fold mean, "
+        r"\textbf{ref$=$GBM fixed by config} on every fold (GBM re-fit per fold; not Cal argmin). "
         r"\textbf{CRR-Boot (primary $\gamma{=}0.01$)}: held-out selection under the operational "
         r"margin (refuse $\Rightarrow$ metrics equal ref). "
         r"\textbf{CRR-Boot ($\gamma{=}0$ sensitivity)}: zero-margin gate for comparison "

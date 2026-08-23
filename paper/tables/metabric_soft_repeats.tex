@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{METABRIC repeated splits: \textbf{soft} mixture-NLL gate (same $N_{\mathrm{seeds}}{=}40$ splits as Table~\ref{tab:metabric_repeats}). Gate: $U_{\mathrm{Boot}}^{\mathrm{soft}}{<}{-}\gamma$ ($\gamma{=}0.01$). Outcomes (never gated): $\Delta_{\mathrm{mix,Test}}{=}L_{\mathrm{mix}}{-}L_{\mathrm{ref}}$; margin-aligned success is $\Delta_{\mathrm{mix,Test}}{<}{-}\gamma$. Only $n{=}8$ pass splits---treat pass-conditional rates as preliminary.}
+\label{tab:metabric_soft_repeats}
+\begin{tabular}{lc}
+\toprule
+Quantity & Estimate \\
+\midrule
+$P(\mathrm{soft\ pass})$ & 0.200 \\
+$P(\Delta_{\mathrm{mix,Test}}{<}0)$ & 0.850 \\
+$P(\Delta_{\mathrm{mix,Test}}{<}{-}\gamma)$ & 0.650 \\
+$P(\Delta_{\mathrm{mix,Test}}{<}0\mid\mathrm{pass})$ & 1.000 [0.676, 1.000] \\
+$P(\Delta_{\mathrm{mix,Test}}{<}{-}\gamma\mid\mathrm{pass})$ & 0.875 [0.529, 0.978] \\
+$P(\Delta_{\mathrm{mix,Test}}{<}0\mid\mathrm{fail})$ & 0.812 [0.647, 0.911] \\
+$P(\Delta_{\mathrm{mix,Test}}{<}{-}\gamma\mid\mathrm{fail})$ & 0.594 [0.423, 0.745] \\
+$\mathbb{E}[\Delta_{\mathrm{mix,Test}}\mid\mathrm{pass}]$ & -0.065 \\
+$\mathbb{E}[\Delta_{\mathrm{mix,Test}}\mid\mathrm{fail}]$ & -0.030 \\
+$\mathrm{Corr}(\bar D_{\mathrm{Cert}}^{\mathrm{soft}},\Delta_{\mathrm{mix,Test}})$ & 0.440 \\
+Mean NLL ref / mixture & 0.587 / 0.551 \\
+\bottomrule
+\end{tabular}
+\end{table}

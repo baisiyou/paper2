@@ -1,0 +1,20 @@
+Dear Editor,
+
+Please consider the attached manuscript entitled "When Should We Replace a Recurrence Risk Model? A Recoverability Audit for Gated Selective Prediction in Breast Cancer Cohorts" for publication as a Research and Applications article in the Journal of the American Medical Informatics Association.
+
+INFORMATICS CONTRIBUTION
+Multimodal prediction stacks are increasingly deployed in oncology informatics pipelines, yet workflows rarely document when a new stack should refuse to replace an incumbent model. We contribute a reproducible recoverability audit framework—not a new predictive architecture—that (i) decomposes hindsight opportunity into hard-routable, combination-favored, and irreducible components; (ii) applies a held-out bootstrap gate (CRR-Boot) with explicit refusal semantics before any model switch; and (iii) pairs hard and soft gates with O3 multiplicity calibration and repeated-split diagnostics. All tables in the main text are synchronized to a locked canonical run manifest (Supplementary Material).
+
+EVALUATION RIGOR
+We evaluate on METABRIC (N=2185), TCGA-BRCA, I-SPY1, and a synthetic stress cohort using a fixed Train/Cal/Cert/Test protocol. Baselines include the deployed reference, uncapped routing (SRR), stacking/mixture ensembles, and hindsight oracles. Primary clinical outcome: whether the γ=0.01 hard gate authorizes switching. Secondary analyses include 40 repeated METABRIC splits, K-sensitivity of O3 seed-null fractions, tail diagnostics on Cert regret, and simulator action-recovery with per-class recall. The headline clinical finding is principled refusal on every cohort—not performance gains from routing.
+
+WHY JAMIA
+This work addresses a core informatics decision: when to change the deployed model in a clinical prediction workflow. The negative and mechanism results (unidentified population ceilings at clinical N, tail-dominated Cert means, max-of-K multiplicity) are directly relevant to safe deployment of AI-assisted recurrence tools. We believe JAMIA readers will value the explicit refusal semantics and reproducible audit protocol over incremental AUC gains.
+
+The manuscript has not been published elsewhere and is not under consideration by another journal. All authors have approved the submission. There are no conflicts of interest. Data are public; code and canonical outputs will be released upon acceptance.
+
+Thank you for your consideration.
+
+Sincerely,
+Rubing Zhang
+Vanier College, Montreal, Quebec, Canada

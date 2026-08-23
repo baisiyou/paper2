@@ -1,7 +1,0 @@
-Highlights (max 85 characters each, including spaces)
-
-- Recoverability audit: route, combine, or keep a clinical reference model.
-- Hard/soft gap split: selection vs combination vs residual under current Z.
-- Primary γ=0.01 Boot gate refuses hard routing on METABRIC, TCGA, I-SPY1.
-- Soft γ=0.01 gate enriches Test gain; 1/21 harmful; ~40% of always-mix captured.
-- Formal certificates control Type I but remain power-starved at clinical Cert n.

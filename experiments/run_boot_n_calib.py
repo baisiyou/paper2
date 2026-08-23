@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from srr.certify import certify_from_differences, difference_loss_bound  # noqa: E402
+from srr.canonical_io import load_cert_d  # noqa: E402
 
 NS = (30, 40, 100, 300, 500)
 FAMILIES = ("gaussian_clip", "skewed", "heavy_tail", "rare_outlier")
@@ -74,6 +75,126 @@ def sample_d(
     raise ValueError(family)
 
 
+def run_empirical_resample(
+    *,
+    n_seeds: int = 400,
+    n_boot: int = 600,
+    alpha: float = 0.05,
+    eps: float = 1e-6,
+    out_dir: Path,
+) -> list[dict]:
+    """Resample locked clinical cert_d vectors (boundary null = centered draws)."""
+    if load_cert_d is None:
+        raise RuntimeError("srr.canonical_io unavailable")
+    B = difference_loss_bound(eps)
+    cohorts = {
+        "METABRIC": load_cert_d("METABRIC"),
+        "TCGA-BRCA": load_cert_d("TCGA-BRCA"),
+    }
+    rows = []
+    empirical_ns = (39, 100, 327, 500)
+    for label, d_full in cohorts.items():
+        if d_full is None or len(d_full) < 10:
+            continue
+        d_full = np.asarray(d_full, dtype=float)
+        d_null = d_full - float(np.mean(d_full))  # boundary null μ≈0
+        for i in range(n_seeds):
+            seed = 90_000 + 37 * i
+            rng = np.random.default_rng(seed)
+            for n in empirical_ns:
+                for role, pool in (("null", d_null), ("alt", d_full)):
+                    idx = rng.integers(0, len(pool), size=n)
+                    d = pool[idx]
+                    cert = certify_from_differences(
+                        d,
+                        alpha=alpha,
+                        n_boot=n_boot,
+                        seed=seed + n,
+                        method="bootstrap",
+                        bound=B,
+                        margin_gamma=0.0,
+                    )
+                    rows.append(
+                        {
+                            "cohort": label,
+                            "role": role,
+                            "seed": seed,
+                            "n": n,
+                            "n_draw": int(len(d)),
+                            "emp_mean": cert.mean_D,
+                            "U_boot": cert.U,
+                            "passes": int(cert.certified),
+                        }
+                    )
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with (out_dir / "empirical_resample.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+
+    summary = []
+    for label in cohorts:
+        if cohorts[label] is None:
+            continue
+        for role in ("null", "alt"):
+            for n in empirical_ns:
+                sub = [
+                    r
+                    for r in rows
+                    if r["cohort"] == label and r["role"] == role and r["n"] == n
+                ]
+                if not sub:
+                    continue
+                summary.append(
+                    {
+                        "cohort": label,
+                        "role": role,
+                        "n": n,
+                        "P_pass": float(np.mean([r["passes"] for r in sub])),
+                        "mean_U": float(np.mean([r["U_boot"] for r in sub])),
+                    }
+                )
+    if not summary:
+        raise RuntimeError("empirical resample produced no rows; check canonical cert_d")
+    paper_tab = ROOT / "paper" / "tables"
+    cap_emp = (
+        r"\caption{Empirical $d_i$ resampling null: draw $n$ Cert losses with replacement "
+        r"from locked clinical \texttt{cert\_d} (METABRIC/TCGA). "
+        r"Null pool centers the vector ($\mu{\approx}0$); alt pool uses the raw vector. "
+        rf"Percentile Boot, $\alpha={alpha}$, $n_{{\mathrm{{boot}}}}={n_boot}$, "
+        rf"{n_seeds} seeds. Complements parametric families in "
+        r"Table~\ref{tab:boot_n_typeI}.}"
+    )
+    lines = [
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\scriptsize",
+        cap_emp,
+        r"\label{tab:boot_empirical_resample}",
+        r"\resizebox{\linewidth}{!}{%",
+        r"\begin{tabular}{ll" + "c" * len(empirical_ns) + "}",
+        r"\toprule",
+        r"Cohort & Role & " + " & ".join(rf"$n{{=}}{n}$" for n in empirical_ns) + r" \\",
+        r"\midrule",
+    ]
+    for label in cohorts:
+        if cohorts[label] is None:
+            continue
+        for role in ("null", "alt"):
+            cells = [label, role]
+            for n in empirical_ns:
+                hits = [
+                    s for s in summary if s["cohort"] == label and s["role"] == role and s["n"] == n
+                ]
+                cells.append(f"{hits[0]['P_pass']:.3f}" if hits else "---")
+            lines.append(" & ".join(cells) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}}", r"\end{table}", ""]
+    (out_dir / "boot_empirical_resample.tex").write_text("\n".join(lines))
+    paper_tab.mkdir(parents=True, exist_ok=True)
+    (paper_tab / "boot_empirical_resample.tex").write_text("\n".join(lines))
+    return summary
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-seeds", type=int, default=500)
@@ -82,11 +203,32 @@ def main():
     ap.add_argument("--eps", type=float, default=1e-6)
     ap.add_argument("--sigma", type=float, default=0.05)
     ap.add_argument("--out-dir", default="outputs/boot_n_calib")
+    ap.add_argument(
+        "--empirical",
+        action="store_true",
+        help="Also run cert_d resampling null from canonical METABRIC/TCGA summaries",
+    )
+    ap.add_argument(
+        "--empirical-only",
+        action="store_true",
+        help="Only run empirical cert_d resampling (skip parametric families)",
+    )
     args = ap.parse_args()
 
     B = difference_loss_bound(args.eps)
     out = ROOT / args.out_dir
     out.mkdir(parents=True, exist_ok=True)
+
+    if args.empirical_only:
+        emp = run_empirical_resample(
+            n_seeds=args.n_seeds,
+            n_boot=args.n_boot,
+            alpha=args.alpha,
+            eps=args.eps,
+            out_dir=out,
+        )
+        print("Empirical resample summary:", emp)
+        return
 
     rows = []
     total = args.n_seeds * len(NS) * len(FAMILIES) * (len(MUS_NULL) + len(MUS_ALT))
@@ -282,6 +424,16 @@ def main():
         g = next(s for s in summary if s["n"] == n and s["family"] == "gaussian_clip" and s["true_mu"] == 0)
         h = next(s for s in summary if s["n"] == n and s["family"] == "heavy_tail" and s["true_mu"] == 0)
         print(f"n={n} gaussian TypeI={g['P_pass']:.3f} heavy={h['P_pass']:.3f}")
+
+    if args.empirical:
+        emp = run_empirical_resample(
+            n_seeds=min(args.n_seeds, 400),
+            n_boot=args.n_boot,
+            alpha=args.alpha,
+            eps=args.eps,
+            out_dir=out,
+        )
+        print("Empirical resample summary:", emp[:4], "...")
 
 
 if __name__ == "__main__":
