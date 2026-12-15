@@ -31,12 +31,13 @@
 \textit{Journal of Clinical Epidemiology}.
 \textbf{Tables} and \textbf{figures} use an S prefix (Table~S1, Figure~S1, \ldots).
 \textbf{Sections} use letters (Section~A, Section~B, \ldots) so they are not
-confused with table numbers. The only pre-locked keep/replace claim in the main text is: under the locked
-LR/GBM rule, \textbf{GBM was the incumbent}, and the certificate gate refused
-the \textbf{challenger stack} ($U_{\mathrm{Boot}}{=}{-}0.001$; no-\texttt{COHORT}
-re-lock). Whole-model NPI$\leftrightarrow$GBM REPLACE and related tables here
-are post hoc or diagnostic. Some archived diagnostic tables still quote the
-prior COHORT-era $U{=}0.021$; they do not change the locked refuse.
+confused with table numbers. The primary keep/replace claim in the main text is:
+under the LR/GBM rule, \textbf{GBM was the incumbent}, and the certificate gate
+refused the \textbf{challenger stack} after a post hoc drop of
+\texttt{COHORT} ($U_{\mathrm{Boot}}{=}{-}0.001$, $\bar d{=}{-}0.084$). The
+prior COHORT-era lock also refused ($U{=}0.021$). Whole-model
+NPI$\leftrightarrow$GBM REPLACE and related tables here are post hoc or
+diagnostic; some archived tables still quote COHORT-era scalars.
 
 \section{Protocol amendments (moved from main text)}
 Table~\ref{tab:protocol_amendments} lists post hoc changes after the locked GBM
@@ -80,7 +81,7 @@ Event counts / basic performance & Tables~\ref{tab:event_counts},~\ref{tab:basic
 NPI recalibrate path / REPLACE Bonferroni grid & Tables~\ref{tab:npi_recal},~\ref{tab:replace_gate} \\
 Full locked NB / re-splits / switching / EVSI A--D & Tables~\ref{tab:nb_prespec}--\ref{tab:evsi} \\
 GBSG IPCW / recalibration / flow detail & Section~\ref{sec:external_gbsg}; Table~\ref{tab:external_gbsg_supp} \\
-Gate simulation OC / reuse / closed testing / Riley $n$ & Section~\ref{sec:gate_sim}; Tables~\ref{tab:gate_sim_oc}--\ref{tab:riley_n} \\
+Gate simulation OC / closed testing / Riley $n$ & Section~\ref{sec:gate_sim}; Tables~\ref{tab:gate_sim_oc}--\ref{tab:riley_n} \\
 Slope-$\varepsilon$ (Wald vs bootstrap) / $\varepsilon$-gate & Tables~\ref{tab:slope_eps_sens},~\ref{tab:eps_gate_sens} \\
 NPI$^+$ / treatment NB sensitivities & Tables~\ref{tab:treatment_nb_sens},~\ref{tab:npi_plus_sens} \\
 Formal Cert sample-size bounds (Hoeffding/EB) & Table~\ref{tab:formal_required_n} \\
@@ -114,12 +115,15 @@ Cohort descriptors (incl.\ Rotterdam/GBSG) & Table~\ref{tab:cohort_characteristi
 \section{Certificate-gate simulation, closed testing, and Riley $n$}
 \label{sec:gate_sim}
 Paired-regret Monte Carlo ($d_i\sim\mathcal{N}(\mu,0.30^2)$; $600$ replicates;
-bootstrap $B{=}300$) for authorize rates vs.\ Eq.~(1); same-certificate reuse
-under a Bernoulli($0.05$) slope trigger; Vergouwe-style closed testing on the
-locked METABRIC split; and an illustrative Riley-style calibration-slope
-precision $n$.\cite{vergouwe2017closed,riley2021external,steyerberg2016splitting}
+bootstrap $B{=}300$) for authorize rates vs.\ Eq.~(1). Authorize rates at
+$\mu{=}{-}\gamma$ are Type~I boundary checks for superiority by at least
+$\gamma$; rates at $\mu{=}0$ are reported separately. A former
+same-certificate ``reuse'' table that re-tested the same $d$ without
+recalibration is \emph{withdrawn} and is not used for claims. Vergouwe-style
+closed testing and Riley-style calibration-slope precision $n$ follow; closed
+testing was not regenerated under the no-\texttt{COHORT}
+re-lock.\cite{vergouwe2017closed,riley2021external,steyerberg2016splitting}
 \input{../tables/gate_sim_oc}
-\input{../tables/gate_sim_reuse}
 \input{../tables/closed_vs_gate}
 \input{../tables/riley_n}
 \FloatBarrier

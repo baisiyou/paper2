@@ -1,7 +1,7 @@
 Highlights
 
-- Pre-locked NLL gate refused recurrence-model replacement on METABRIC.
-- Isotonic clipping inflated slope alarms; Platt recalibration often came first.
-- 15% holdouts lack power for ~0.012 NLL gains at margin gamma=0.01.
-- Switching models and collecting more labels are separate decisions.
-- Rotterdam-to-GBSG refusal mirrored underpowered METABRIC effects.
+- NLL certificate gate refused router replacement of GBM after dropping site COHORT.
+- Mean certificate regret favored the router; refuse was margin/upper-bound driven.
+- Observed NPI–GBM gap (~0.007) is below gamma=0.01; larger n alone cannot authorize.
+- Recalibrate-vs-replace and IPCW external transport are reported as distinct checks.
+- Model switching and collecting more labels are separate decisions.

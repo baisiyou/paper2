@@ -21,7 +21,7 @@
     "U_boot": -0.0010786516153257287,
     "ref_name": "gbm",
     "router_kind": "conditional_regret_oof_calibrated",
-    "path": "/Users/zrb/\u4e73\u817a\u764c/outputs/metabric/summary.json"
+    "path": "<redacted>"
   },
   "locked_replace": {
     "U": 0.05952059984824198,
