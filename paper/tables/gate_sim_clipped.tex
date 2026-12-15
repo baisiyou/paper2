@@ -1,0 +1,31 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Post hoc gate operating-characteristic sensitivity to rare
+clipped extremes (the METABRIC failure mode). Authorize iff
+$U_{\mathrm{Boot}}{<}{-}\gamma$ with $\gamma{=}0.01$, $n{=}330$,
+$B{=}300$, $400$ Monte Carlo replicates. Spike magnitude
+$B_{\mathrm{clip}}{=}{-}\log\varepsilon\approx13.8$ at rate
+${\approx}2/327$. Normal $\sigma{=}0.367$ matches Table~\ref{tab:n_plan};
+$\sigma{=}0.30$ is the rounded main-text planning value. These laws are not
+fitted to METABRIC $d_i$.}
+\label{tab:gate_sim_clipped}
+\begin{tabular}{lrr}
+\toprule
+Law / $\mu$ & $P$(authorize) & median $U$ \\
+\midrule
+Normal $\sigma{=}0.30$; $\mu{=}0$ & 0.015 & $+0.027$ \\
+Normal $\sigma{=}0.367$; $\mu{=}0$ & 0.022 & $+0.033$ \\
+Normal $\sigma{=}0.367$ $+$ rare $\pm$spikes; $\mu{=}0$ & 0.040 & $+0.123$ \\
+Normal $\sigma{=}0.30$; $\mu{=}{-}0.010$ & 0.050 & $+0.017$ \\
+Normal $\sigma{=}0.367$; $\mu{=}{-}0.010$ & 0.050 & $+0.023$ \\
+Normal $\sigma{=}0.367$ $+$ rare $\pm$spikes; $\mu{=}{-}0.010$ & 0.055 & $+0.113$ \\
+Normal $\sigma{=}0.30$; $\mu{=}{-}0.012$ & 0.070 & $+0.015$ \\
+Normal $\sigma{=}0.367$; $\mu{=}{-}0.012$ & 0.068 & $+0.021$ \\
+Normal $\sigma{=}0.367$ $+$ rare $\pm$spikes; $\mu{=}{-}0.012$ & 0.060 & $+0.111$ \\
+Normal $\sigma{=}0.30$; $\mu{=}{-}0.084$ & 0.990 & $-0.057$ \\
+Normal $\sigma{=}0.367$; $\mu{=}{-}0.084$ & 0.968 & $-0.051$ \\
+Normal $\sigma{=}0.367$ $+$ rare $\pm$spikes; $\mu{=}{-}0.084$ & 0.275 & $+0.039$ \\
+\bottomrule
+\end{tabular}
+\end{table}

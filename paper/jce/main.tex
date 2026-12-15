@@ -44,7 +44,9 @@ net benefit; validation
 \noindent\textbf{Introduction/Background:}
 A newer recurrence model can look better than the score a site already uses
 and still be the wrong one to deploy. We use METABRIC as a methods case study
-of how the same small certificate can yield challenger-specific gate calls.
+of how the same small certificate can yield challenger-specific gate calls
+when the locked incumbent is a fragile isotonic GBM (test NLL $0.600$ vs
+$0.565$ after Platt).
 
 \noindent\textbf{Methods:}
 We applied a negative log-likelihood (NLL) gate ($\gamma{=}0.01$) with a 15\%
@@ -54,22 +56,23 @@ weighted ensemble and MoE were pre-fixed report-only soft audits on the same
 certificate. After an initial lock that included a study-site field, we
 \emph{post hoc} dropped \texttt{COHORT} and re-ran (both locks reported). A
 post hoc sensitivity replaced the incumbent with GBM-Platt. Exploratory NPI
-contrasts, net benefit, EVSI, simulations and Rotterdam-to-GBSG IPCW transport
-followed (TRIPOD+AI).
+contrasts, net benefit, EVSI, Normal and clipped-extreme gate simulations, and
+Rotterdam-to-GBSG IPCW transport followed (TRIPOD+AI).
 
 \noindent\textbf{Results:}
 Without \texttt{COHORT}, the gate refused the router ($U{=}{-}0.001$) while the
 three soft models \emph{passed the gate (report-only)} against isotonic GBM
 ($U\in[-0.035,-0.025]$). On test, NLL was $0.608$ for the router and $0.600$
-for isotonic GBM. Those soft certificate passes largely reflect smoothing of
-isotonic extremes ($9$ cert / $7$ test probabilities near $0$/$1$) and did
-\emph{not} meet the same $U{<}{-}\gamma$ standard on test; versus GBM-Platt
-(test NLL $0.565$) soft gains were only ${\approx}0.001$--$0.005$ and the post
-hoc certificate gate failed for all three. Router certificate
+for isotonic GBM. Soft test NLL was $0.560$--$0.564$ (point gain
+${\approx}0.04$), but test bootstrap upper bounds were
+$U{=}{+}0.005$/$-0.003$/$+0.007$ and did not meet $U{<}{-}\gamma$; versus
+GBM-Platt (test NLL $0.565$) soft gains were only ${\approx}0.001$--$0.005$ and
+the post hoc certificate gate failed for all three. Router certificate
 $\bar d{=}{-}0.084$ was driven by clipped extremes; after symmetric deletion of
 two cases at each end it no longer fell below $-\gamma$. Prespecified pooled
 $\Delta$NB was $-0.004$/$+0.003$/$-0.018$ at $0.10$/$0.20$/$0.30$. On GBSG,
-IPCW REPLACE was refused (pooled $\Delta$NLL $-0.010$ [$-0.049$, $+0.025$]).
+IPCW REPLACE was refused (pooled $\Delta$NLL $-0.010$ [$-0.049$, $+0.025$],
+point estimate favoring NPI).
 
 \noindent\textbf{Discussion:}
 Soft ``pass'' against a miscalibrated isotonic incumbent is not evidence to
@@ -84,9 +87,9 @@ Feature exclusion of \texttt{COHORT} and NPI analyses are post hoc.
 and let soft ensembles pass a report-only gate against isotonic GBM; soft
 passes failed the same rule on test and against GBM-Platt.
 \item \textbf{What this adds.} Soft gains over isotonic GBM largely disappear
-after Platt recalibration of the incumbent; also same-incumbent
-recalibrate-vs-replace contrasts, IPCW external transport, closed-testing
-comparison, and Riley-style $n$ as a distinct estimand from REPLACE power.
+after Platt recalibration of the incumbent, and the gate is checked against
+same-incumbent recalibrate-vs-replace, IPCW external transport, closed testing,
+and Riley-style $n$ as a distinct estimand from REPLACE power.
 \item \textbf{Implications.} Distinguish report-only gate passes from
 deployment authorization; recalibrate before interpreting soft-combination
 gains over isotonic ML incumbents.
@@ -287,17 +290,22 @@ certificate summaries (seed~$7$, $B{=}1000$ when recomputed).
 
 \subsection{Gate simulation, closed testing, and Riley sample size}
 To separate the METABRIC case study from the gate's operating characteristics,
-we simulated paired regrets $d_i\sim\mathcal{N}(\mu,\sigma^2)$ with
-$\sigma{=}0.30$, varying $n$, $\mu$ and $\gamma$, and compared Monte Carlo
-authorize rates with the Normal approximation in Eq.~(1). Under this one-sided
-bootstrap gate, $\mu{=}0$ is the null of no mean advantage and
-$\mu{=}{-}\gamma$ is the Type~I boundary for superiority by at least $\gamma$
-(authorize rates near the nominal $5\%$ are expected). We do \emph{not} use a
-same-certificate ``reuse'' simulation that re-tests the same $d$ without
-recalibration as evidence of multiplicity control. On the locked METABRIC split
-we also ran a Vergouwe-style closed testing update within the NPI and GBM
-classes and contrasted it with certificate REPLACE of NPI by
-GBM.\cite{vergouwe2017closed}
+we simulated paired regrets $d_i\sim\mathcal{N}(\mu,\sigma^2)$ with a rounded
+planning scale $\sigma{=}0.30$, varying $n$, $\mu$ and $\gamma$, and compared
+Monte Carlo authorize rates with the Normal approximation in Eq.~(1).
+Table~\ref{tab:n_plan} instead uses the empirical locked-certificate scale
+$\sigma{=}0.367$ ($d_i{=}\ell_{\mathrm{GBM\text{-}Platt}}-\ell_{\mathrm{NPI\text{-}Platt}}$).
+The Normal law does \emph{not} generate the paper's isotonic clipping extremes
+(min $d{\approx}{-}13$ at $\varepsilon{=}10^{-6}$); a post hoc Supplement
+sensitivity therefore contaminates Normal draws with rare $\pm B_{\mathrm{clip}}$
+spikes at rate ${\approx}2/327$. Under this one-sided bootstrap gate,
+$\mu{=}0$ is the null of no mean advantage and $\mu{=}{-}\gamma$ is the Type~I
+boundary for superiority by at least $\gamma$ (authorize rates near the nominal
+$5\%$ are expected). We do \emph{not} use a same-certificate ``reuse''
+simulation that re-tests the same $d$ without recalibration as evidence of
+multiplicity control. On the locked METABRIC split we also ran a Vergouwe-style
+closed testing update within the NPI and GBM classes and contrasted it with
+certificate REPLACE of NPI by GBM.\cite{vergouwe2017closed}
 Finally we computed an illustrative Riley-style $n$ targeting a calibration-slope
 CI width of $0.2$ at METABRIC prevalence and $C{\approx}0.70$, to show that
 validation-\emph{precision} sample size is a different estimand from certificate
@@ -329,17 +337,23 @@ $9$ certificate and $7$ test cases (of which $2$ and $1$ were wrong); soft
 gains largely smooth those extremes. On the test split the router showed no
 advantage: $\bar d{=}{+}0.008$ (95\% CI $-0.017$ to $+0.035$), with NLL $0.608$
 versus $0.600$ for isotonic GBM; the interval does not exclude a gain larger
-than $\gamma$. On test, none of the soft models met $U{<}{-}\gamma$ against
-isotonic GBM. A post hoc re-gate with \textbf{GBM-Platt} as incumbent (test NLL
-$0.565$) failed for all three soft models on the certificate, and soft--Platt
-test NLL gaps were only ${\approx}0.001$--$0.005{<}\gamma$. Soft certificate
-passes vs isotonic GBM did remain at $\varepsilon{\in}\{0.01,0.02\}$. Router
-certificate $\bar d{=}{-}0.084$ was carried by clipped extremes (minimum
-$d{=}{-}13.0$); symmetric deletion of two extremes on each side left a mean
-that was no longer below $-\gamma$ (post hoc). The earlier COHORT-era archive
-also refused the router ($U{=}0.021$). The locked claim is therefore: refuse
-router replacement of isotonic GBM; soft report-only passes against that
-incumbent should not be read as deployment authorization. One Platt recalibration of GBM followed by a
+than $\gamma$. Soft models' test point gains were large
+(${\approx}0.036$--$0.040$), but the \emph{gate} is the upper bound: test
+$U{=}{+}0.005$, $-0.003$, $+0.007$ (stacking/weighted/MoE), so none met
+$U{<}{-}\gamma$ against isotonic GBM. Under the $K{=}4$ Bonferroni quantile,
+stacking and weighted ensemble still cleared $-\gamma$ on the certificate
+($U_{\mathrm{Bonf}}{=}{-}0.023$, $-0.019$) while MoE did not
+($U_{\mathrm{Bonf}}{=}{-}0.008$). A post hoc re-gate with \textbf{GBM-Platt} as
+incumbent (test NLL $0.565$) failed for all three soft models on the
+certificate, and soft--Platt test NLL gaps were only
+${\approx}0.001$--$0.005{<}\gamma$. Soft certificate passes vs isotonic GBM
+did remain at $\varepsilon{\in}\{0.01,0.02\}$. Router certificate
+$\bar d{=}{-}0.084$ was carried by clipped extremes (minimum $d{=}{-}13.0$);
+symmetric deletion of two extremes on each side left a mean that was no longer
+below $-\gamma$ (post hoc). The earlier COHORT-era archive also refused the
+router ($U{=}0.021$). The locked claim is therefore: refuse router replacement
+of isotonic GBM; soft report-only passes against that incumbent should not be
+read as deployment authorization. One Platt recalibration of GBM followed by a
 same-certificate re-audit still kept GBM as incumbent. Complete-case test
 prevalence was $30.6\%$.
 
@@ -349,13 +363,17 @@ bootstrap gate still refused at every clipping level examined
 (Supplement).\cite{niculescu2005predicting,platt1999probabilistic,zadrozny2002transforming}
 Table~\ref{tab:recal_vs_replace} compares recalibrate and replace from the
 \emph{same} starting incumbent (features exclude \texttt{COHORT}). From
-GBM-isotonic, Platt recalibration improved test NLL by $0.035$
-[$-0.006,0.107$] and replacing with NPI-Platt by $0.030$ [$-0.036,0.120$];
-recalibration beat NPI-replacement in $74\%$ of 200 re-splits (advantage about
-$0.005$ on the locked split). MLP-Platt is reported only as a sensitivity.
-From NPI-isotonic (exploratory), recalibration changed test NLL by $-0.005$ and
-GBM-Platt replacement by about $0$. ``Recalibrate before replace'' is therefore
-not a universal ranking---it is most relevant when the ML incumbent is poorly
+GBM-isotonic, Platt recalibration changed locked test NLL by $+0.035$
+(bootstrap 95\% CI $[-0.006,+0.107]$; the interval includes no gain) and
+replacing with NPI-Platt by $+0.030$ [$-0.036,+0.120$]. Across $200$ overlapping
+re-splits the recalibrate-minus-NPI-replace contrast was positive in $74\%$ of
+draws (descriptive split-stability only, not a confirmatory test); the locked
+advantage was about $0.005$. MLP-Platt is reported only as a sensitivity.
+From NPI-isotonic (exploratory), locked recalibration and GBM-Platt replacement
+were near zero ($-0.005$ and $-0.000$), whereas re-split medians were
+$+0.033$ and $+0.044$: the locked split is not representative of the re-split
+distribution under that start. ``Recalibrate before replace'' is therefore not
+a universal ranking---it is most relevant when the ML incumbent is poorly
 calibrated and the clinical challenger is the relevant alternative.\cite{niculescu2005predicting,vancalster2019calibration}
 
 \input{../tables/recal_vs_replace}
@@ -374,27 +392,33 @@ METABRIC certificates would unlock the observed $0.007$ gap.
 \input{../tables/replace_resplit}
 
 \subsection{Simulation, closed testing, and Riley contrast}
-Figure~\ref{fig:gate_sim} (grids in the Supplement) calibrates Eq.~(1): at
-$\gamma{=}0.01$ and $\sigma{=}0.30$, $n{=}330$ and $\mu{=}{-}0.012$ authorize in
-about $6\%$ of draws (power for a gap larger than the observed NPI--GBM
-median). At $\mu{=}{-}\gamma$, authorize rates are about $5$--$7\%$ across $n$:
-that boundary is the Type~I setting for ``superior by at least $\gamma$'' under
-a one-sided $\alpha{=}0.05$ gate, and the Monte Carlo rate is close to the
-nominal level. Rates under $\mu{=}0$ (no mean advantage) are smaller and are
-reported separately. Closed testing answers keep/recalibrate/revise within a
-model class; the certificate gate answers whether a router may replace
-GBM.\cite{vergouwe2017closed}
+Figure~\ref{fig:gate_sim} (grids in the Supplement) calibrates Eq.~(1) under
+the Normal planning law: at $\gamma{=}0.01$ and $\sigma{=}0.30$, $n{=}330$ and
+$\mu{=}{-}0.012$ authorize in about $6\%$ of draws (power for a gap larger than
+the observed NPI--GBM median). At $\mu{=}{-}\gamma$, authorize rates are about
+$5$--$7\%$ across $n$: that boundary is the Type~I setting for ``superior by at
+least $\gamma$'' under a one-sided $\alpha{=}0.05$ gate, and the Monte Carlo rate
+is close to the nominal level. Rates under $\mu{=}0$ (no mean advantage) are
+smaller and are reported separately. That Normal grid does not reproduce
+isotonic clipping: when rare $\pm B_{\mathrm{clip}}$ spikes are mixed in at
+certificate-like rates, authorize probability at $\mu{=}{-}0.084$ falls from
+${\approx}0.97$ (Normal $\sigma{=}0.367$) to ${\approx}0.28$ (Supplement
+Table~\ref{tab:gate_sim_clipped}). Closed testing answers
+keep/recalibrate/revise within a model class; the certificate gate answers
+whether a router may replace GBM.\cite{vergouwe2017closed}
 Riley-style slope-precision $n$ (${\sim}4{,}000$ here) is not the REPLACE-power
 estimand.\cite{riley2021external}
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.98\linewidth]{../figures/gate_sim_oc.png}
-\caption{Certificate-gate operating characteristics from paired-regret
-simulation ($\sigma{=}0.30$). Left: authorize probability vs.\ $n$ with Normal
+\caption{Certificate-gate operating characteristics from Normal paired-regret
+simulation (planning $\sigma{=}0.30$; Table~\ref{tab:n_plan} uses empirical
+$\sigma{=}0.367$). Left: authorize probability vs.\ $n$ with Normal
 approximation overlays. Right: authorize rate under $\mu{=}0$ by $\gamma$
 (null of no mean advantage). Authorize rates at the Type~I boundary
 $\mu{=}{-}\gamma$ are in the Supplement (${\approx}5$--$7\%$ at
-$\gamma{=}0.01$). Vertical dotted line: $n{=}330$.}
+$\gamma{=}0.01$). Vertical dotted line: $n{=}330$. Clipped-extreme contamination
+is a separate Supplement table.}
 \label{fig:gate_sim}
 \end{figure}
 
@@ -434,9 +458,9 @@ Table~\ref{tab:external_gbsg} summarizes Rotterdam$\to$GBSG with
 complete-case rate of $0.70$; we therefore split the full GBSG cohort
 ($n{=}343/343$) and gate on IPCW. The IPCW gate refused ($U{=}0.077$). The
 pooled $\Delta$NLL (NPI$-$GBM) was $-0.010$ [$-0.049$, $+0.025$]: the point
-estimate does not favor GBM, but the interval includes both meaningful GBM
-gains and NPI gains, so the refuse is compatible with a small or uncertain
-effect rather than a definitive negative finding. Alongside the METABRIC
+estimate favors NPI (negative under this sign convention), but the interval
+includes both meaningful GBM gains and NPI gains, so the refuse is compatible
+with a small or uncertain effect rather than a definitive negative finding. Alongside the METABRIC
 router-vs-soft contrast, it shows that keep/replace depends on the challenger
 and on how uncertainty is summarized. Intercept correction on the certificate
 half now uses IPCW weights in the fit (matched to evaluation); test NLL
@@ -465,6 +489,9 @@ Isotonic calibration on a small Cal split can look decisive on certificate
 slopes while the \emph{router} bootstrap gate still refuses; one recalibration
 cycle can still be useful for a miscalibrated ML
 incumbent.\cite{niculescu2005predicting,zadrozny2002transforming}
+Normal paired-regret simulations calibrate REPLACE power under light tails but
+do not by themselves justify gate calls when clipping creates $d{\approx}{-}13$
+extremes.
 Against NPI-Platt as the replace challenger, however, the locked-split advantage
 of GBM recalibration over replacement is only about $0.005$ and is not a large,
 stable margin.
