@@ -43,55 +43,50 @@ net benefit; validation
 \begin{abstract}
 \noindent\textbf{Introduction/Background:}
 A newer recurrence model can look better than the score a site already uses
-and still be the wrong one to deploy. We asked how a site could refuse a switch
-under an NLL certificate gate with an explicit superiority margin.
+and still be the wrong one to deploy. We use METABRIC as a methods case study
+of how small-certificate keep/replace decisions are driven by margins,
+clipping tails, and split instability.
 
 \noindent\textbf{Methods:}
-On METABRIC we used a negative log-likelihood (NLL) gate
-($\gamma{=}0.01$) with a 15\% certificate holdout. The incumbent was gradient
-boosting (GBM); the challenger was a selective case-level router among
-specialists---not a whole-model NPI swap. After an initial lock that included a
-study-site field, we \emph{post hoc} dropped \texttt{COHORT} from model inputs
-and re-ran the pipeline; both locks are reported. Exploratory NPI contrasts, net
-benefit, certificate planning, validation EVSI, paired-regret simulations, and
-Rotterdam-to-GBSG transport under IPCW followed. Reporting follows TRIPOD+AI.
+We applied a negative log-likelihood (NLL) gate ($\gamma{=}0.01$) with a 15\%
+certificate holdout ($n{=}327$). The incumbent was gradient boosting (GBM); the
+primary challenger was a selective case-level router among specialists. After an
+initial lock that included a study-site field, we \emph{post hoc} dropped
+\texttt{COHORT} and re-ran the pipeline (both locks reported). Exploratory NPI
+contrasts, net benefit, certificate planning, validation EVSI, paired-regret
+simulations, and Rotterdam-to-GBSG transport under IPCW followed
+(TRIPOD+AI).
 
 \noindent\textbf{Results:}
-Without \texttt{COHORT}, the gate refused router replacement of GBM
-($U{=}{-}0.001{>}-\gamma$) even though mean certificate regret favored the
-router ($\bar d{=}{-}0.084$); at $\gamma{=}0$ that $U$ would authorize. The
-earlier COHORT-era lock also refused ($U{=}0.021$). A separate post hoc
-NPI-vs-GBM REPLACE contrast authorized in only $6/200$ re-splits (median test
-$\Delta$NLL ${\approx}0.007{<}\gamma$), so no finite certificate $n$ authorizes
-REPLACE at the observed effect. From the same GBM-isotonic start, Platt
-recalibration improved test NLL by $0.035$ and NPI-Platt replacement by $0.030$.
-On GBSG, IPCW was primary (KM event rate $0.51$ vs complete-case $0.70$);
-REPLACE was refused with pooled $\Delta$NLL $-0.010$ [$-0.049$, $+0.025$].
-Simulations at $\mu{=}{-}\gamma$ give authorize rates of about $5$--$7\%$
-(Type~I boundary for a one-sided $\alpha{=}0.05$ gate).
+Without \texttt{COHORT}, the gate refused router replacement
+($U{=}{-}0.001{>}-\gamma$). Certificate mean regret was $\bar d{=}{-}0.084$, but
+that mean was driven by a few clipped extremes (minimum $d{=}{-}13.0$; dropping
+the top two router-favoring cases left $\bar d{=}{-}0.006$, which no longer
+clears $-\gamma$). On test, $\bar d{=}{+}0.008$ [$-0.017$, $+0.035$] and NLL
+favored GBM ($0.600$ vs $0.608$). The earlier COHORT-era lock also refused
+($U{=}0.021$). Post hoc NPI-vs-GBM REPLACE authorized in only $6/200$ re-splits
+(median test $\Delta$NLL ${\approx}0.007{<}\gamma$). On GBSG, IPCW REPLACE was
+refused with pooled $\Delta$NLL $-0.010$ [$-0.049$, $+0.025$].
 
 \noindent\textbf{Discussion:}
-A certificate refuse can mean the effect is smaller than the margin, the upper
-bound is too wide despite a favorable mean, or that recalibration should come
-first; these must be distinguished. Certificate size should be planned against
-the margin, and switching kept apart from collecting more labels. Feature
-exclusion of \texttt{COHORT} and NPI/REPLACE contrasts are post hoc revisions.
+In this small-certificate setting, ``keep'' can reflect tail-dominated
+certificate means that fail to replicate on test, an effect below the margin, or
+a non-positive external contrast---not a validated claim that the incumbent is
+best. Feature exclusion of \texttt{COHORT} and NPI/REPLACE analyses are post hoc.
 \end{abstract}
 
 \noindent\textbf{What is new?}
 \begin{itemize}
-\item \textbf{Key findings.} After dropping the non-deployable site field, the
-NLL gate still refused router replacement of GBM ($U{=}{-}0.001$) despite a
-favorable mean certificate regret; the observed NPI--GBM gap
-(${\approx}0.007$) is below $\gamma{=}0.01$, so larger certificates alone do
-not authorize REPLACE at that effect ($6/200$ re-split passes).
+\item \textbf{Key findings.} A small-certificate NLL gate refused router
+replacement of GBM after dropping site \texttt{COHORT}; the certificate mean
+favoring the router was tail/clipping-driven and did not replicate on test.
 \item \textbf{What this adds.} Same-incumbent recalibrate-vs-replace contrasts,
 IPCW external transport, closed-testing comparison, and Riley-style $n$ as a
 distinct estimand from REPLACE power.
-\item \textbf{Implications.} Interpret ``keep'' against the margin and the
-mean--bound gap; recalibrate first when the ML incumbent is miscalibrated;
-exclude site labels from deployable features and declare that change as
-post hoc when it is.
+\item \textbf{Implications.} Before interpreting ``keep,'' check whether
+certificate gains are carried by a few clipped cases and whether test (or
+external) contrasts agree; size certificates against $\gamma$, not against a
+fragile mean.
 \end{itemize}
 
 %==============================================================================
@@ -119,25 +114,25 @@ certificate, for when a challenger may not replace a pre-specified incumbent,
 together with checks on isotonic probability clipping and on how often a small
 holdout can authorize replacement at a locked margin.
 
-This paper is a methodology case study of such a rule
-(Figure~\ref{fig:governance}). It is not a new patient-level risk tool. The
-actions are keep, recalibrate, or replace under a certificate NLL gate with a
-locked core. We report clipping and slope diagnostics, a one-cycle
-recalibrate-then-reaudit rule, certificate sample-size planning, net benefit
-with re-split checks, validation EVSI, an exploratory Rotterdam$\to$GBSG
-transport, and a contrast between the scoring-rule gate and a decision-analytic
-gate. Reporting follows
+This paper is a methodology case study of how those factors play out on a public
+cohort with a $n{=}327$ certificate
+(Figure~\ref{fig:governance}). It is not a new patient-level risk tool and not a
+claim that the gate is prospectively validated. The actions are keep,
+recalibrate, or replace under a certificate NLL gate. We report clipping and
+slope diagnostics, a one-cycle recalibrate-then-reaudit rule, certificate
+sample-size planning, net benefit with re-split checks, validation EVSI, an
+exploratory Rotterdam$\to$GBSG transport, and a contrast between the scoring-rule
+gate and a decision-analytic gate. Reporting follows
 TRIPOD+AI.\cite{collins2024tripod,moons2025probast,moons2019tripod}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.98\linewidth]{../figures/governance_workflow.png}
-\caption{Audit workflow: keep, recalibrate, or replace. After recalibration the
-model returns once to the certificate gate before the deployed score changes.
-For the original GBM core, the test split was intended as reporting-only; later
-NPI, replacement, net-benefit analyses, and the no-\texttt{COHORT} re-lock used
-certificate and test output (protocol amendments: Supplement). Selective
-routing is in the Supplement.}
+\caption{Certificate-gated update audit: keep, recalibrate, or replace. The
+primary challenger is a selective case-level router; after one recalibration
+cycle the model returns once to the certificate gate. Protocol amendments after
+the first certificate/test look (including dropping \texttt{COHORT}) are in
+Supplement Table~\ref{tab:protocol_amendments}.}
 \label{fig:governance}
 \end{figure}
 
@@ -167,10 +162,10 @@ trains, not independent experiments. The LR/GBM incumbent-selection rule,
 $\gamma{=}0.01$ and $\varepsilon{=}10^{-6}$ were chosen for the original GBM
 pipeline before that pipeline's first certificate inspection (Supplement lock
 note); the public repository history cannot by itself prove that timing. The
-study was not prospectively registered. After reviewing certificate and test
-output we (i)~added NPI as a clinical incumbent and replacement gates and
-(ii)~excluded \texttt{COHORT} from model features and re-ran the locked
-pipeline---both are post hoc revisions, and we report the COHORT-era
+study was not prospectively registered. Post hoc amendments after the first
+certificate/test look (Supplement Table~\ref{tab:protocol_amendments}) were:
+(i)~add NPI as an exploratory clinical incumbent and REPLACE gates; (ii)~drop
+\texttt{COHORT} from model features and re-run. We report the COHORT-era
 $U{=}0.021$ beside the revised $U{=}{-}0.001$.
 
 METABRIC was primary: source $n{=}2509$, horizon-evaluable $N{=}2185$ with
@@ -217,13 +212,13 @@ gradient boosting (GBM),\cite{friedman2001greedy}
 with an MLP allowed only as a specialist. The incumbent was the lowest
 calibration-split NLL among \{LR, GBM\} after isotonic
 calibration.\cite{zadrozny2002transforming}
-Locked runs selected GBM for METABRIC. After seeing locked metrics, we promoted
-an isotonic NPI-only logistic model to incumbent for clinical face
-validity;\cite{haybittle1982npi}
-the GBM-vs-router certificate refusal is the primary keep/replace claim (revised
-no-\texttt{COHORT} lock, with the COHORT-era lock reported for transparency). An
-NPI$^+$ sensitivity adds ER, HER2 and subtype. Specialists used the full feature
-set, so the comparison with three-variable NPI is uneven.
+Locked runs selected GBM for METABRIC. An isotonic NPI-only logistic model was
+added later as an exploratory clinical incumbent (Supplement
+Table~\ref{tab:protocol_amendments}).\cite{haybittle1982npi}
+The GBM-vs-router certificate refusal under the revised no-\texttt{COHORT}
+feature policy is the primary keep/replace claim (COHORT-era lock reported for
+transparency). An NPI$^+$ sensitivity adds ER, HER2 and subtype. Specialists
+used the full feature set, so the comparison with three-variable NPI is uneven.
 
 The certificate split was never used for fitting or
 calibration.\cite{kaufman2012leakage}
@@ -235,8 +230,9 @@ inspection; this margin was not derived from net benefit.
 
 Main-text actions (Figure~\ref{fig:governance}):
 \begin{itemize}
-\item \textbf{Replace} if $U_{\mathrm{Boot}}{<}{-}\gamma$ (Bonferroni for $K$
-challengers).
+\item \textbf{Replace} if $U_{\mathrm{Boot}}{<}{-}\gamma$. When $K{>}1$
+challengers are tested on the same certificate, we use a Bonferroni quantile
+at level $\alpha/K$ (primary METABRIC router audit uses $K{=}1$).
 \item \textbf{Recalibrate} if replace is refused and the Wald 95\% CI for the
 certificate calibration slope excludes 1; Platt\cite{platt1999probabilistic} or
 isotonic recalibration on Cal, then one re-audit on the same certificate
@@ -304,26 +300,28 @@ size for REPLACE.\cite{riley2021external}
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.92\linewidth]{../figures/metabric_flow.png}
-\caption{METABRIC participant flow into the locked train/cal/certificate/test
-split (ratios $0.55/0.15/0.15/0.15$).}
+\caption{METABRIC participant flow: exclusions for pre-horizon censoring precede
+the locked train/cal/certificate/test split (ratios $0.55/0.15/0.15/0.15$).}
 \label{fig:metabric_flow}
 \end{figure}
 
 \subsection{Locked core and recalibrate-then-reaudit}
 Under the LR/GBM rule, \textbf{GBM was the incumbent} (Cal-NLL best of
-\{LR, GBM\} after isotonic calibration). The challenger was a
+\{LR, GBM\} after isotonic calibration). The primary challenger was a
 \textbf{selective router} that assigns some certificate cases to specialist
 models (case-level routing), not a uniform NPI replacement. After dropping
 \texttt{COHORT}, the certificate gate refused that router
-($U{=}{-}0.001{>}-\gamma$ in \texttt{outputs/metabric/summary.json}) even though
-mean paired regret on the certificate favored the router
-($\bar d{=}{-}0.084$): the refuse is a \emph{margin/upper-bound} decision, not
-a claim that the point estimate favored GBM. At $\gamma{=}0$, the same $U$ would
-authorize. The earlier COHORT-era archive refused with $U{=}0.021$ (and an older
-synth tag reported $U{=}{-}0.005$); all refuse at $\gamma{=}0.01$. The primary
-claim is ``do not replace GBM decisions with the router'' under the revised
-feature policy, reported beside the COHORT-era $U$, and is not the post hoc
-NPI-vs-GBM contrast. One Platt recalibration of the GBM incumbent followed by a
+($U{=}{-}0.001{>}-\gamma$). Certificate mean regret was
+$\bar d{=}{-}0.084$, but that mean was carried by a few clipped extremes
+(minimum $d{=}{-}13.0$; ${\approx}0.6\%$ of cases near the NLL clip bound).
+Dropping the single most router-favoring case left $\bar d{=}{-}0.044$; dropping
+two left $\bar d{=}{-}0.006$, which no longer clears $-\gamma$. On the test
+split the advantage did not replicate:
+$\bar d{=}{+}0.008$ [$-0.017$, $+0.035$], with test NLL $0.608$ (router) vs
+$0.600$ (GBM). The earlier COHORT-era archive also refused ($U{=}0.021$). The
+primary claim is therefore ``do not replace GBM with the router under this
+small-certificate rule,'' not that the certificate mean proved router
+superiority. One Platt recalibration of the GBM incumbent followed by a
 same-certificate re-audit still kept GBM. Complete-case test prevalence was
 $30.6\%$.
 
@@ -392,7 +390,8 @@ $4{,}000$ further labels still has EVSI about $28$--$34$ net true positives
 per $10{,}000$ decisions under pooled current information
 (Figure~\ref{fig:evsi}; Table~\ref{tab:nb_evsi_compact}). On the same split,
 closed testing kept NPI and recalibrated GBM, while certificate REPLACE of
-NPI by GBM remained keep ($U{=}0.007$; Supplement). Switch if expected
+NPI by GBM remained keep ($U{=}0.060$; same $d_i=\ell_{\mathrm{GBM}}-\ell_{\mathrm{NPI}}$
+contrast as the 200-split script; Supplement). Switch if expected
 net-benefit gain exceeds switching cost; collect more labels only if that EVSI
 exceeds labeling cost.
 
@@ -400,10 +399,12 @@ exceeds labeling cost.
 \centering
 \includegraphics[width=0.98\linewidth]{../figures/evsi_curve.png}
 \caption{Validation EVSI (net true positives per $10{,}000$ decisions) vs.\
-future sample size $N$. \textbf{A:} none / NPI / treat-all (beta-binomial;
-current $=$ test). \textbf{B:} none / NPI / GBM / treat-all (Bayesian bootstrap;
-current $=$ test). Dashed lines are EVPI. Pooled-current panels are in
-Table~\ref{tab:nb_evsi_compact} and the Supplement.}
+future sample size $N$ under no-\texttt{COHORT} Platt fits.
+\textbf{A:} none / NPI / treat-all (beta-binomial; current $=$ test).
+\textbf{B:} none / NPI / GBM / treat-all (Bayesian bootstrap; current $=$ test;
+at $N{=}4{,}000$, EVSI$/10^{4}$ ${\approx}3$, $20$, $21$ for
+$p_t{=}0.10$, $0.15$, $0.20$). Dashed lines are EVPI. Pooled-current panels are
+in Table~\ref{tab:nb_evsi_compact} and the Supplement.}
 \label{fig:evsi}
 \end{figure}
 
@@ -415,27 +416,30 @@ Table~\ref{tab:external_gbsg} summarizes Rotterdam$\to$GBSG with
 complete-case rate of $0.70$; we therefore split the full GBSG cohort
 ($n{=}343/343$) and gate on IPCW. The IPCW gate refused ($U{=}0.077$). The
 pooled $\Delta$NLL (NPI$-$GBM) was $-0.010$ [$-0.049$, $+0.025$]: the point
-estimate does \emph{not} favor GBM, so this refuse should not be narrated as
-``underpowered for a positive METABRIC-sized effect.'' Intercept correction on
-the certificate half now uses IPCW weights in the fit (matched to evaluation);
-test NLL improves slightly ($0.634{\to}0.617$ for NPI; $0.623{\to}0.613$ for
-GBM). Complete-case sensitivity still refused but inflated prevalence to
-${\approx}0.70$.
+estimate does \emph{not} favor GBM. Together with the METABRIC finding that
+certificate router gains were tail-dominated and absent on test, this refuse is
+another illustration that small-sample keep/replace calls can rest on
+non-replicated or non-positive contrasts---not on underpowering for a known
+positive gap. Intercept correction on the certificate half now uses IPCW weights
+in the fit (matched to evaluation); test NLL improves slightly
+($0.634{\to}0.617$ for NPI; $0.623{\to}0.613$ for GBM). Complete-case
+sensitivity still refused but inflated prevalence to ${\approx}0.70$.
 
 \input{../tables/external_gbsg}
 
 \section{Discussion}
 %==============================================================================
 A site with a recurrence score in the chart is offered a richer model and must
-decide whether to switch. We used $\gamma{=}0.01$ on the NLL scale for a
-GBM-vs-router certificate gate and, after seeing held-out output, revised the
-feature policy to drop the site field \texttt{COHORT}. Under that revised lock,
-``keep'' is not underpowering for a large positive gap: mean certificate regret
-favored the router, but $U{=}{-}0.001$ did not clear $-\gamma$, and the
-post hoc NPI--GBM median gap (${\approx}0.007$) sits below the margin so that
-no finite $n$ authorizes REPLACE at that effect (Table~\ref{tab:n_plan}). On
-GBSG under IPCW, the point estimate itself does not favor the challenger. None
-of these refuses prove the incumbent is clinically best.
+decide whether to switch. This METABRIC case study shows how that decision can
+be dominated by a few clipped certificate cases, a margin larger than the
+replicated effect, or a non-positive external contrast. After a post hoc drop of
+\texttt{COHORT}, the gate refused the router ($U{=}{-}0.001$) while the
+certificate mean that appeared to favor the router collapsed after removing one
+or two extremes and did not reappear on test. The post hoc NPI--GBM median gap
+(${\approx}0.007$) sits below $\gamma$, so no finite $n$ authorizes REPLACE at
+that effect (Table~\ref{tab:n_plan}). On GBSG under IPCW, the point estimate
+itself does not favor the challenger. None of these refuses prove the incumbent
+is clinically best.
 
 Isotonic calibration on a small Cal split can look decisive on certificate
 slopes while the bootstrap gate still refuses; one recalibration cycle can still
@@ -446,9 +450,9 @@ of GBM recalibration over replacement is only about $0.005$ and is not a large,
 stable margin.
 
 On GBSG, IPCW removed the complete-case prevalence artefact, and the pooled
-point estimate did not favor GBM (Table~\ref{tab:external_gbsg}). That is a
-different reason to refuse than ``the upper bound missed $-\gamma$ despite a
-favorable mean.''
+point estimate did not favor GBM (Table~\ref{tab:external_gbsg}). That refuse
+joins the METABRIC pattern: the decision is not rescued by appealing to a
+certificate mean that fails leave-out or external checks.
 
 Closed testing controls family-wise error for keep/recalibrate/revise
 \emph{within} a model class;\cite{vergouwe2017closed}

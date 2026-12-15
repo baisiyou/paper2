@@ -4,7 +4,9 @@
 \caption{Same METABRIC locked split (no-\texttt{COHORT} features):
 Vergouwe-style closed testing within model class vs certificate
 REPLACE of NPI-Platt by GBM-Platt. Closed testing uses cal$+$test for
-LR updates; the gate uses the certificate only.}
+LR updates; the gate uses the certificate only. Gate $U$ uses
+$d_i=\ell_{\mathrm{GBM}}-\ell_{\mathrm{NPI}}$ with the same seed-7 bootstrap
+quantile as the 200-split REPLACE script.}
 \label{tab:closed_vs_gate}
 \begin{tabular}{llcc}
 \toprule
@@ -12,7 +14,7 @@ Procedure & Action & Test NLL keep/recal/revise & Detail \\
 \midrule
 Closed testing (NPI) & keep & 0.573/0.569/0.568 & $p_{01}=0.150$ \\
 Closed testing (GBM) & recalibrate & 0.578/0.572/0.540 & $p_{01}=0.011$ \\
-Certificate REPLACE (NPI$\to$GBM) & keep & --- & $U=0.007$ \\
+Certificate REPLACE (NPI$\to$GBM) & keep & --- & $U=0.060$ \\
 \bottomrule
 \end{tabular}
 \end{table}

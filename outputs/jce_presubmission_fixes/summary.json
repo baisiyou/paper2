@@ -1,0 +1,100 @@
+{
+  "evsi_B": [
+    {
+      "pt": 0.1,
+      "N": 1000,
+      "EVSI_per_10k": 1.6581868702753022,
+      "best": "all"
+    },
+    {
+      "pt": 0.1,
+      "N": 4000,
+      "EVSI_per_10k": 2.961100782682413,
+      "best": "all"
+    },
+    {
+      "pt": 0.15,
+      "N": 1000,
+      "EVSI_per_10k": 17.004160218414,
+      "best": "gbm"
+    },
+    {
+      "pt": 0.15,
+      "N": 4000,
+      "EVSI_per_10k": 20.18414410547259,
+      "best": "gbm"
+    },
+    {
+      "pt": 0.2,
+      "N": 1000,
+      "EVSI_per_10k": 15.524347105681514,
+      "best": "gbm"
+    },
+    {
+      "pt": 0.2,
+      "N": 4000,
+      "EVSI_per_10k": 20.66202162508385,
+      "best": "gbm"
+    }
+  ],
+  "closed": {
+    "npi_closed": {
+      "action": "keep",
+      "p_orig_vs_intercept": 0.15013631467583566,
+      "p_intercept_vs_revise": 0.09110521775288927,
+      "nll_test_orig": 0.572626649087531,
+      "nll_test_recal": 0.5690075126245607,
+      "nll_test_revise": 0.5680275790266519,
+      "a_hat": 0.129017526878887
+    },
+    "gbm_closed": {
+      "action": "recalibrate",
+      "p_orig_vs_intercept": 0.010811691592843786,
+      "p_intercept_vs_revise": 0.1299404694120212,
+      "nll_test_orig": 0.5777840536404342,
+      "nll_test_recal": 0.5715509925355149,
+      "nll_test_revise": 0.5398865077492,
+      "a_hat": 0.24608248574444358
+    },
+    "gate_npi_to_gbm": {
+      "U": 0.05952059984824198,
+      "action": "keep"
+    },
+    "agreement_note": "Closed testing updates within a model class; the certificate gate decides cross-model REPLACE. They answer different questions."
+  },
+  "router": {
+    "mean_D": -0.08417405226026109,
+    "U": -0.0010786516153257287,
+    "min_d": -13.042320669702036,
+    "drop_topk": {
+      "0": {
+        "mean": -0.08417405226026109,
+        "U": -0.0025096143777506965,
+        "n": 327
+      },
+      "1": {
+        "mean": -0.04442513625583847,
+        "U": 0.008512107652634859,
+        "n": 326
+      },
+      "2": {
+        "mean": -0.006050359524917185,
+        "U": 0.0153969205864854,
+        "n": 325
+      },
+      "5": {
+        "mean": 0.0057104961784252535,
+        "U": 0.022654858234392394,
+        "n": 322
+      }
+    },
+    "frac_near_clip": 0.0061162079510703364,
+    "test_mean_d": 0.008328604431509973,
+    "test_ci": [
+      -0.01641358601061542,
+      0.03609199172292238
+    ],
+    "test_nll_ref": 0.6000329359258916,
+    "test_nll_srr": 0.6083615403574015
+  }
+}

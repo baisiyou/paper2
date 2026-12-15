@@ -242,16 +242,21 @@ def run_closed_testing(frame, feats, splits):
 
     p_npi_pl = platt(npi.predict_proba(Xn[cal])[:, 1], y[cal], npi.predict_proba(Xn)[:, 1])
     p_gbm_pl = platt(gbm.predict_proba(X[cal])[:, 1], y[cal], gbm.predict_proba(X)[:, 1])
-    d = -(
+    # d = ell_GBM - ell_NPI; authorize GBM replace iff U < -gamma (same as REPLACE resplits)
+    nll_g = -(
         y[cert] * np.log(np.clip(p_gbm_pl[cert], 1e-6, 1 - 1e-6))
         + (1 - y[cert]) * np.log(np.clip(1 - p_gbm_pl[cert], 1e-6, 1 - 1e-6))
-    ) + (
+    )
+    nll_n = -(
         y[cert] * np.log(np.clip(p_npi_pl[cert], 1e-6, 1 - 1e-6))
         + (1 - y[cert]) * np.log(np.clip(1 - p_npi_pl[cert], 1e-6, 1 - 1e-6))
     )
-    # d = ell_npi - ell_gbm; authorize GBM replace if mean(ell_gbm-ell_npi)= -d  has U<-gamma
-    d_gate = -d  # ell_gbm - ell_npi
-    ok, U = authorize(d_gate, GAMMA0, n_boot=1000, rng=np.random.default_rng(SEED))
+    d_gate = nll_g - nll_n
+    # Match resplit script: fixed seed-7 bootstrap quantile (not nested RNG reseeds)
+    rng = np.random.default_rng(SEED)
+    idx = rng.integers(0, len(d_gate), size=(1000, len(d_gate)))
+    U = float(np.quantile(d_gate[idx].mean(axis=1), 0.95))
+    ok = U < -GAMMA0
     gate_action = "replace" if ok else "keep"
 
     return {

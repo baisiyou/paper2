@@ -1,21 +1,17 @@
-\begin{table}[!ht]
+\begin{table}[t]
 \centering
 \scriptsize
-\caption{Protocol amendments relative to the locked GBM certificate gate.
-Post hoc items followed review of locked GBM certificate and test outputs; the
-pre-locked GBM refuse remains the locked core.}
+\caption{Protocol amendments after the first GBM certificate/test look.
+The GBM-vs-router refuse under the revised feature policy is the primary
+keep/replace claim; NPI contrasts remain exploratory.}
 \label{tab:protocol_amendments}
-\begin{tabular}{p{3.6cm}p{2.6cm}p{7.2cm}}
+\begin{tabular}{p{2.4cm}p{5.2cm}p{5.2cm}}
 \toprule
-Item & Status & Notes \\
+Amendment & Change & Implication \\
 \midrule
-ECE Recalibrate threshold $0.05$ & Post hoc (after locked-output review) & Replaced circular default tied to observed METABRIC test ECE $0.08$; threshold is illustrative, not locked. \\
-NPI as primary METABRIC incumbent & Post hoc (after locked-output review) & Original locked rule was Cal-NLL argmin among \{LR,GBM\} (GBM). NPI promoted for clinical face validity after GBM results. \\
-Brier paired-regret gate & Post hoc sensitivity & Added after inspecting clipped-NLL tails; not a co-primary locked estimand. \\
-Prefer slope/logistic when $n_{\mathrm{cal}}{<}100$ & Post hoc guidance & Motivated by TCGA isotonic failure; exploratory cohorts were not re-fit under this rule. \\
-Recalibrate trigger on certificate split & Post hoc protocol correction & After initial analysis of locked outputs, test-triggered actions were corrected to certificate triggers. \\
-Whole-model REPLACE gate & Post hoc addition & Added so ``replace'' is tested as uniform challenger vs incumbent, not only routing. \\
-Train/Cal/Cert/Test splits; $\gamma{=}0.01$ NLL; $\varepsilon{=}10^{-6}$; LR/GBM incumbent family & Pre-locked & Fixed in configs/version control before certificate/test evaluation of the GBM pipeline. \\
+NPI incumbent & Added isotonic/Platt NPI as clinical face-validity incumbent & Exploratory; test no longer reporting-only \\
+REPLACE gates & Added whole-model NPI$\leftrightarrow$GBM certificate REPLACE & Post hoc; not the locked router claim \\
+Feature policy & Dropped study-site \texttt{COHORT} from model inputs and re-ran & Post hoc revision; report prior $U{=}0.021$ beside revised $U{=}{-}0.001$ \\
 \bottomrule
 \end{tabular}
 \end{table}
