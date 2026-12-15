@@ -1,11 +1,12 @@
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{Validation EVSI.\cite{sadatsafavi2025evsi}
+\caption{Validation EVSI (no-\texttt{COHORT} Platt fits).\cite{sadatsafavi2025evsi}
 \textbf{A--B:} current $=$ locked test ($n{=}330$).
-\textbf{C--D:} current $=$ certificate$+$test ($n{=}657$), Bayesian bootstrap with MC SE from 6 batches of $M{=}500$.
-Panel~C includes treat-all; at $p_t{=}0.15$ GBM ($0.163$) nearly ties treat-all ($0.162$), inflating EVPI.
-Panel~D drops treat-all. At $p_t{=}0.20$, Panels~C and~D agree (${\approx}23$--$34$ net TP per $10{,}000$): certificate favors NPI ($-0.016$) and test favors GBM ($+0.021$), so pooled uncertainty is real.
+\textbf{C--D:} current $=$ certificate$+$test ($n{=}657$), Bayesian bootstrap with MC SE from 6 batches of $M{=}300$.
+Panel~C includes treat-all; at $p_t{=}0.15$ treat-all is competitive and inflates Panel~C relative to Panel~D.
+Panel~D drops treat-all. At $p_t{=}0.20$, Panels~C and~D agree (${\approx}28$--$34$ net TP per $10{,}000$):
+certificate favors NPI ($-0.010$) and test favors GBM ($+0.015$), so pooled uncertainty is real.
 At $p_t{=}0.15$, Panel~D EVSI is small---treat-all drove Panel~C there.}
 \label{tab:evsi}
 \resizebox{\linewidth}{!}{%
@@ -14,36 +15,36 @@ At $p_t{=}0.15$, Panel~D EVSI is small---treat-all drove Panel~C there.}
 Set & $p_t$ & $N$ & Best now & EVPI & EVSI & rEVSI & EVSI$/10^{4}$ \\
 \midrule
 \multicolumn{8}{l}{\emph{A. \{none, NPI, all\}; current $=$ test}} \\
-A & 0.10 & 1{,}000 & all & $8.1{\times}10^{-5}$ & $2.2{\times}10^{-5}$ & 0.27 & 0.22 \\
-A & 0.10 & 4{,}000 & all & $8.7{\times}10^{-5}$ & $6.6{\times}10^{-5}$ & 0.75 & 0.66 \\
-A & 0.15 & 1{,}000 & all & $1.0{\times}10^{-4}$ & $2.8{\times}10^{-5}$ & 0.28 & 0.28 \\
-A & 0.15 & 4{,}000 & all & $1.0{\times}10^{-4}$ & $7.6{\times}10^{-5}$ & 0.75 & 0.76 \\
+A & 0.10 & 1{,}000 & all & $8.3{\times}10^{-5}$ & $2.3{\times}10^{-5}$ & 0.28 & 0.23 \\
+A & 0.10 & 4{,}000 & all & $8.2{\times}10^{-5}$ & $6.1{\times}10^{-5}$ & 0.74 & 0.61 \\
+A & 0.15 & 1{,}000 & all & $9.9{\times}10^{-5}$ & $2.9{\times}10^{-5}$ & 0.29 & 0.29 \\
+A & 0.15 & 4{,}000 & all & $1.1{\times}10^{-4}$ & $7.9{\times}10^{-5}$ & 0.75 & 0.79 \\
 A & 0.20 & 1{,}000 & all & 0.0051 & 0.0042 & 0.83 & 42 \\
 A & 0.20 & 4{,}000 & all & 0.0051 & 0.0048 & 0.95 & 48 \\
 \midrule
 \multicolumn{8}{l}{\emph{B. \{none, NPI, GBM, all\}; current $=$ test}} \\
-B & 0.10 & 1{,}000 & all & 0.0016 & 0.0013 & 0.82 & 13 \\
-B & 0.10 & 4{,}000 & all & 0.0017 & 0.0016 & 0.95 & 16 \\
-B & 0.15 & 1{,}000 & gbm & $1.7{\times}10^{-4}$ & $8.1{\times}10^{-5}$ & 0.47 & 0.81 \\
-B & 0.15 & 4{,}000 & gbm & $1.5{\times}10^{-4}$ & $1.2{\times}10^{-4}$ & 0.82 & 1.2 \\
-B & 0.20 & 1{,}000 & gbm & 0.0014 & 0.0008 & 0.58 & 8.0 \\
-B & 0.20 & 4{,}000 & gbm & 0.0014 & 0.0012 & 0.86 & 12 \\
+B & 0.10 & 1{,}000 & all & $3.6{\times}10^{-4}$ & $1.7{\times}10^{-4}$ & 0.48 & 1.7 \\
+B & 0.10 & 4{,}000 & all & $3.4{\times}10^{-4}$ & $2.8{\times}10^{-4}$ & 0.82 & 2.8 \\
+B & 0.15 & 1{,}000 & gbm & 0.0021 & 0.0016 & 0.77 & 16 \\
+B & 0.15 & 4{,}000 & gbm & 0.0022 & 0.002 & 0.94 & 20 \\
+B & 0.20 & 1{,}000 & gbm & 0.0025 & 0.0017 & 0.66 & 17 \\
+B & 0.20 & 4{,}000 & gbm & 0.0024 & 0.0022 & 0.90 & 22 \\
 \midrule
 \multicolumn{8}{l}{\emph{C. \{none, NPI, GBM, all\}; current $=$ cert$+$test}} \\
-C & 0.10 & 1{,}000 & gbm & $5.2{\times}10^{-4}$\,(SE $3{\times}10^{-5}$) & $1.3{\times}10^{-4}$\,(SE $4{\times}10^{-5}$) & 0.25 & 1.3 \\
-C & 0.10 & 4{,}000 & gbm & $5.1{\times}10^{-4}$\,(SE $5{\times}10^{-5}$) & $4.3{\times}10^{-4}$\,(SE $5{\times}10^{-5}$) & 0.84 & 4.3 \\
-C & 0.15 & 1{,}000 & gbm & 0.0024\,(SE $9{\times}10^{-5}$) & 0.0013\,(SE $1{\times}10^{-4}$) & 0.55 & 13 \\
-C & 0.15 & 4{,}000 & gbm & 0.0024\,(SE $9{\times}10^{-5}$) & 0.0021\,(SE $1{\times}10^{-4}$) & 0.88 & 21 \\
-C & 0.20 & 1{,}000 & gbm & 0.0037\,(SE $1{\times}10^{-4}$) & 0.0024\,(SE $1{\times}10^{-4}$) & 0.64 & 24 \\
-C & 0.20 & 4{,}000 & gbm & 0.0038\,(SE $9{\times}10^{-5}$) & 0.0034\,(SE $9{\times}10^{-5}$) & 0.89 & 34 \\
+C & 0.10 & 1{,}000 & all & $3{\times}10^{-4}$\,(SE $1{\times}10^{-5}$) & ${\approx}0$ & 0.16 & 0.39 \\
+C & 0.10 & 4{,}000 & all & $3{\times}10^{-4}$\,(SE $1{\times}10^{-5}$) & $2{\times}10^{-4}$\,(SE $1{\times}10^{-5}$) & 0.73 & 1.9 \\
+C & 0.15 & 1{,}000 & all & 0.0031\,(SE $6{\times}10^{-5}$) & 0.0023\,(SE $9{\times}10^{-5}$) & 0.74 & 23 \\
+C & 0.15 & 4{,}000 & all & 0.0031\,(SE $6{\times}10^{-5}$) & 0.0028\,(SE $5{\times}10^{-5}$) & 0.91 & 28 \\
+C & 0.20 & 1{,}000 & gbm & 0.0037\,(SE $1{\times}10^{-4}$) & 0.0025\,(SE $1{\times}10^{-4}$) & 0.67 & 25 \\
+C & 0.20 & 4{,}000 & gbm & 0.0037\,(SE $1{\times}10^{-4}$) & 0.0034\,(SE $1{\times}10^{-4}$) & 0.90 & 34 \\
 \midrule
 \multicolumn{8}{l}{\emph{D. \{none, NPI, GBM\} only; current $=$ cert$+$test}} \\
-D & 0.10 & 1{,}000 & gbm & $1.5{\times}10^{-4}$\,(SE $2{\times}10^{-5}$) & ${\approx}0$\,(SE $2{\times}10^{-5}$) & --- & ${\approx}0$ \\
-D & 0.10 & 4{,}000 & gbm & $1.2{\times}10^{-4}$\,(SE $1{\times}10^{-5}$) & $6.8{\times}10^{-5}$\,(SE $1{\times}10^{-5}$) & 0.56 & 0.7 \\
-D & 0.15 & 1{,}000 & gbm & $5.6{\times}10^{-4}$\,(SE $4{\times}10^{-5}$) & ${\approx}0$\,(SE $4{\times}10^{-5}$) & --- & ${\approx}0$ \\
-D & 0.15 & 4{,}000 & gbm & $4.9{\times}10^{-4}$\,(SE $2{\times}10^{-5}$) & $3.7{\times}10^{-4}$\,(SE $3{\times}10^{-5}$) & 0.75 & 3.7 \\
-D & 0.20 & 1{,}000 & gbm & 0.0033\,(SE $1{\times}10^{-4}$) & 0.0023\,(SE $2{\times}10^{-4}$) & 0.70 & 23 \\
-D & 0.20 & 4{,}000 & gbm & 0.0034\,(SE $8{\times}10^{-5}$) & 0.0031\,(SE $9{\times}10^{-5}$) & 0.90 & 31 \\
+D & 0.10 & 1{,}000 & npi & $9{\times}10^{-4}$\,(SE $5{\times}10^{-5}$) & $5{\times}10^{-4}$\,(SE $4{\times}10^{-5}$) & 0.57 & 5.1 \\
+D & 0.10 & 4{,}000 & npi & $9{\times}10^{-4}$\,(SE $5{\times}10^{-5}$) & $8{\times}10^{-4}$\,(SE $5{\times}10^{-5}$) & 0.87 & 7.8 \\
+D & 0.15 & 1{,}000 & gbm & $6{\times}10^{-4}$\,(SE $4{\times}10^{-5}$) & $2{\times}10^{-4}$\,(SE $3{\times}10^{-5}$) & 0.41 & 2.4 \\
+D & 0.15 & 4{,}000 & gbm & $6{\times}10^{-4}$\,(SE $4{\times}10^{-5}$) & $5{\times}10^{-4}$\,(SE $4{\times}10^{-5}$) & 0.78 & 4.6 \\
+D & 0.20 & 1{,}000 & gbm & 0.0031\,(SE $2{\times}10^{-4}$) & 0.0021\,(SE $2{\times}10^{-4}$) & 0.69 & 21 \\
+D & 0.20 & 4{,}000 & gbm & 0.0031\,(SE $2{\times}10^{-4}$) & 0.0028\,(SE $2{\times}10^{-4}$) & 0.91 & 28 \\
 \bottomrule
 \end{tabular}}
 \end{table}

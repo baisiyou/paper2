@@ -1,28 +1,23 @@
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{Same-statistic net benefit on locked METABRIC \emph{certificate} ($n{=}327$; prevalence $26.9\%$), \emph{test} ($n{=}330$; $30.6\%$), and pooled cert$+$test ($n{=}657$; $28.8\%$).
-$\Delta_{\mathrm{GBM-NPI}}$ with percentile bootstrap 95\% CIs ($B{=}2000$) where shown.
-Prespecified anchors $0.10$/$0.20$/$0.30$ are reported on certificate and test; $0.15$ and $0.35$--$0.40$ are extended-grid.
-At exploratory $p_t{=}0.15$, certificate NB favors NPI; test favors GBM; pooled shrinks toward zero.}
+\caption{Same-statistic net benefit on locked METABRIC \emph{certificate} ($n{=}327$; prevalence $26.9\%$), \emph{test} ($n{=}330$; $30.6\%$), and pooled cert$+$test ($n{=}657$; $28.8\%$), no-\texttt{COHORT} features. $\Delta_{\mathrm{GBM-NPI}}$ with percentile bootstrap 95\% CIs ($B{=}2000$) where shown.}
 \label{tab:nb_cert}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{llrrrrr}
 \toprule
 Split & $p_t$ & NB$_{\mathrm{all}}$ & NB$_{\mathrm{NPI}}$ & NB$_{\mathrm{GBM}}$ & $\Delta_{\mathrm{GBM-NPI}}$ [95\% CI] \\
 \midrule
-Certificate & 0.10 & 0.188 & 0.187 & 0.192 & $+0.005$ [$-0.006$, $+0.018$] \\
-Certificate & 0.15 & 0.140 & 0.144 & 0.127 & $-0.017$ [$-0.043$, $+0.010$] \\
-Certificate & 0.20 & 0.086 & 0.104 & 0.088 & $-0.016$ [$-0.046$, $+0.014$] \\
-Certificate & 0.30 & $-0.044$ & 0.059 & 0.032 & $-0.027$ \\
-Test & 0.10 & 0.229 & 0.221 & 0.229 & $+0.008$ [$-0.006$, $+0.022$] \\
-Test & 0.15 & 0.184 & 0.158 & 0.199 & $+0.041$ [$+0.014$, $+0.071$] \\
-Test & 0.20 & 0.133 & 0.132 & 0.153 & $+0.021$ [$-0.012$, $+0.055$] \\
-Test & 0.30 & 0.009 & 0.094 & 0.095 & $+0.000$ [$-0.039$, $+0.040$] \\
-Pooled & 0.15 & 0.162 & 0.151 & 0.163 & $+0.012$ [$-0.007$, $+0.032$] \\
-Pooled & 0.20 & 0.110 & 0.118 & 0.121 & $+0.003$ [$-0.020$, $+0.024$] \\
-Test & 0.35 & $-0.068$ & 0.078 & 0.074 & $-0.004$ \\
-Test & 0.40 & $-0.157$ & 0.073 & 0.047 & $-0.025$ \\
+Certificate & 0.10 & 0.188 & 0.187 & 0.180 & $-0.006$ [$-0.025$, $+0.011$] \\
+Certificate & 0.15 & 0.140 & 0.144 & 0.135 & $-0.009$ [$-0.036$, $+0.018$] \\
+Certificate & 0.20 & 0.086 & 0.104 & 0.094 & $-0.010$ [$-0.041$, $+0.021$] \\
+Certificate & 0.30 & -0.044 & 0.059 & 0.043 & $-0.016$ \\
+Test & 0.10 & 0.229 & 0.221 & 0.220 & $-0.001$ [$-0.015$, $+0.013$] \\
+Test & 0.15 & 0.184 & 0.158 & 0.188 & $+0.030$ [$+0.005$, $+0.058$] \\
+Test & 0.20 & 0.133 & 0.132 & 0.147 & $+0.015$ [$-0.013$, $+0.046$] \\
+Test & 0.30 & 0.009 & 0.094 & 0.074 & $-0.020$ [$-0.058$, $+0.019$] \\
+Pooled & 0.15 & 0.162 & 0.151 & 0.162 & $+0.011$ [$-0.007$, $+0.028$] \\
+Pooled & 0.20 & 0.110 & 0.118 & 0.121 & $+0.003$ [$-0.018$, $+0.023$] \\
 \bottomrule
 \end{tabular}}
 \end{table}

@@ -370,10 +370,6 @@ model class; the certificate gate answers whether a router may replace
 GBM.\cite{vergouwe2017closed}
 Riley-style slope-precision $n$ (${\sim}4{,}000$ here) is not the REPLACE-power
 estimand.\cite{riley2021external}
-Net-benefit/EVSI and closed-testing displays that were not regenerated under the
-no-\texttt{COHORT} re-lock are treated as sensitivity snapshots in the
-Supplement.
-
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.98\linewidth]{../figures/gate_sim_oc.png}
@@ -388,13 +384,17 @@ $\gamma{=}0.01$). Vertical dotted line: $n{=}330$.}
 
 \subsection{Net benefit, EVSI, and external transport}
 Prespecified net-benefit anchors were $0.10$, $0.20$, and $0.30$; $0.15$ is
-exploratory. At threshold $0.15$, pooled $\Delta\mathrm{NB}$ is $+0.012$
-[$-0.007$, $+0.032$], with certificate and test disagreeing in sign. At
-$0.20$, the pooled estimate is $+0.003$ [$-0.020$, $+0.024$], near zero even
-though collecting $4{,}000$ further labels still has a small positive expected
-value under pooled current information (Figure~\ref{fig:evsi};
-Table~\ref{tab:nb_evsi_compact}). Switch if expected net-benefit gain exceeds
-switching cost; collect more labels only if that EVSI exceeds labeling cost.
+exploratory. Under the no-\texttt{COHORT} Platt fits, at threshold $0.15$
+pooled $\Delta\mathrm{NB}$ is $+0.011$ [$-0.007$, $+0.028$], with certificate
+and test disagreeing in sign ($-0.009$ vs $+0.030$). At $0.20$, the pooled
+estimate is $+0.003$ [$-0.018$, $+0.023$], near zero, while collecting
+$4{,}000$ further labels still has EVSI about $28$--$34$ net true positives
+per $10{,}000$ decisions under pooled current information
+(Figure~\ref{fig:evsi}; Table~\ref{tab:nb_evsi_compact}). On the same split,
+closed testing kept NPI and recalibrated GBM, while certificate REPLACE of
+NPI by GBM remained keep ($U{=}0.007$; Supplement). Switch if expected
+net-benefit gain exceeds switching cost; collect more labels only if that EVSI
+exceeds labeling cost.
 
 \begin{figure}[t]
 \centering
@@ -466,11 +466,9 @@ NPI, added REPLACE contrasts, and dropped \texttt{COHORT}---those steps are
 post hoc. The margin has no net-benefit anchor. Random four-way splits are a
 design compromise; a site field exists but was deliberately excluded from
 deployable features and from IEV splitting.\cite{steyerberg2016splitting}
-Some Supplement tables (including closed testing and net-benefit/EVSI displays)
-were not fully regenerated under the no-\texttt{COHORT} re-lock. GBSG still
-lacks a local Cal split. TCGA and I-SPY1 were too small. Treatment fields may
-encode indication. A prospectively registered audit on a contemporary adjuvant
-cohort is the natural next test.
+GBSG still lacks a local Cal split. TCGA and I-SPY1 were too small. Treatment
+fields may encode indication. A prospectively registered audit on a
+contemporary adjuvant cohort is the natural next test.
 
 With only a few hundred certificate patients and an effect smaller than the
 margin, a strict scoring-rule gate will often refuse replacement of a
