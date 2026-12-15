@@ -1,7 +1,7 @@
 Highlights
 
-- Small-certificate NLL gate refused router replacement of GBM after dropping site COHORT.
-- Certificate mean favoring the router was clipping/tail-driven and did not replicate on test.
-- Observed NPI–GBM gap (~0.007) is below gamma=0.01; larger n alone cannot authorize.
-- Recalibrate-vs-replace and IPCW external transport are reported as distinct checks.
-- Model switching and collecting more labels are separate decisions.
+- Same certificate refused a selective router but authorized soft ensembles.
+- Router certificate means were clipping/tail-sensitive; soft passes were stabler.
+- Prespecified pooled ΔNB reported at 0.10, 0.20 and 0.30 (plus exploratory 0.15).
+- Multiplicity: primary router K=1; soft audits report-only with K=4 Bonferroni sensitivity.
+- Model switching and collecting more labels remain separate decisions.

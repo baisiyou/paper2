@@ -535,12 +535,39 @@ def run_once(splits, cohort, cfg, tag: str) -> dict:
                 "p_ref": probs_te_p[ref],
                 "p_srr": srr_te["p"],
                 "p_crr": crr["p"],
+                **{
+                    f"p_{name}": ens_te[name]
+                    for name in ("stacking", "weighted_ensemble", "moe_gate")
+                    if name in ens_te
+                },
             },
             "cert": {
                 "y": y_cert,
                 "p_ref": probs_cert_p[ref],
                 "p_srr": srr_cert["p"],
+                **{
+                    f"p_{name}": ens_cert[name]
+                    for name in ("stacking", "weighted_ensemble", "moe_gate")
+                    if name in ens_cert
+                },
             },
+        },
+        "cert_d_soft": {
+            name: (
+                np.asarray(
+                    -(
+                        y_cert * np.log(np.clip(ens_cert[name], 1e-6, 1 - 1e-6))
+                        + (1.0 - y_cert) * np.log(np.clip(1.0 - ens_cert[name], 1e-6, 1 - 1e-6))
+                    )
+                    + (
+                        y_cert * np.log(np.clip(probs_cert_p[ref], 1e-6, 1 - 1e-6))
+                        + (1.0 - y_cert) * np.log(np.clip(1.0 - probs_cert_p[ref], 1e-6, 1 - 1e-6))
+                    ),
+                    dtype=float,
+                )
+            ).tolist()
+            for name in ("stacking", "weighted_ensemble", "moe_gate")
+            if name in ens_cert
         },
         "ric_star_gap_closed_crr": gap_closed_learnable(l_ref, l_crr, l_ric_star)
         if l_ric_star == l_ric_star

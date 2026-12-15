@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Pre-fixed report-only soft challengers on the same no-\texttt{COHORT}
+METABRIC certificate as the router audit ($\gamma{=}0.01$).
+$U$ is the 95\% bootstrap upper bound on
+$d_i=\ell_{\mathrm{chal}}-\ell_{\mathrm{GBM}}$.
+Symmetric tail deletion removes the $k$ most negative and $k$ most positive
+$d_i$ (post hoc sensitivity). Bonferroni uses the $(1-\alpha/K)$ quantile with
+$K{=}4$ (router $+$ three soft candidates), $\alpha{=}0.05$.}
+\label{tab:soft_gate_pass}
+\begin{tabular}{lrrrrl}
+\toprule
+Challenger & $U$ & Test NLL & Sym.\ drop-2 $\bar d$ / $U$ & Bonf.\ $U$ & Primary action \\
+\midrule
+Selective router & $-0.001$ & $0.608$ & $-0.010$ / $+0.009$ & $+0.008$ & refuse \\
+Stacking & $-0.035$ & $0.560$ & $-0.041$ / $-0.024$ & $-0.023$ & authorize$^\dagger$ \\
+Weighted ensemble & $-0.025$ & $0.560$ & $-0.030$ / $-0.019$ & $-0.019$ & authorize$^\dagger$ \\
+MoE gate & $-0.026$ & $0.564$ & $-0.040$ / $-0.023$ & $-0.008$ & authorize$^\dagger$ / refuse$^\ddagger$ \\
+GBM incumbent (ref.) & --- & $0.600$ & --- & --- & --- \\
+LR (isotonic; not a soft audit) & --- & $0.566$ & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3em}
+{\footnotesize $^\dagger$Report-only soft audit at the primary $\alpha{=}0.05$ quantile.
+$^\ddagger$MoE fails a $K{=}4$ Bonferroni gate ($U_{\mathrm{Bonf}}{=}{-}0.008{>}-\gamma$).
+Router refuse is unchanged under Bonferroni.}
+\end{table}

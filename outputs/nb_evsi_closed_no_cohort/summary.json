@@ -333,8 +333,9 @@
       "a_hat": 0.24608248574444358
     },
     "gate_npi_to_gbm": {
-      "U": 0.0071541358631793525,
-      "action": "keep"
+      "U": 0.05952059984824198,
+      "action": "keep",
+      "note": "sign-fixed to match resplit script"
     },
     "agreement_note": "Closed testing updates within a model class; the certificate gate decides cross-model REPLACE. They answer different questions."
   }

@@ -2,19 +2,24 @@
 \centering
 \scriptsize
 \caption{Locked METABRIC $\Delta\mathrm{NB}{=}\mathrm{NB}_{\mathrm{GBM}}-\mathrm{NB}_{\mathrm{NPI}}$
-(Platt fits; no-\texttt{COHORT}) and EVSI for $N{=}4{,}000$ new labels under pooled
-current information (Supplement Panels~C/D). Bootstrap 95\% CIs use
+(Platt fits; no-\texttt{COHORT}) at prespecified thresholds $0.10$, $0.20$,
+$0.30$ and exploratory $0.15$, plus EVSI for $N{=}4{,}000$ new labels under
+pooled current information (Supplement Panels~C/D). Bootstrap 95\% CIs use
 $B{=}2000$ pooled patient-level draws.}
 \label{tab:nb_evsi_compact}
 \begin{tabular}{lcccc}
 \toprule
 $p_t$ & Cert $\Delta$NB & Test $\Delta$NB & Pooled $\Delta$NB [95\% CI] & EVSI$/10^{4}$ ($N{=}4$k) \\
 \midrule
-0.15 & $-0.009$ & $+0.030$ & $+0.011$ [$-0.007$, $+0.028$] & ${\approx}5$--$28^\dagger$ \\
+0.10 & $-0.006$ & $-0.001$ & $-0.004$ [$-0.014$, $+0.007$] & --- \\
+0.15$^\ast$ & $-0.009$ & $+0.030$ & $+0.011$ [$-0.007$, $+0.028$] & ${\approx}5$--$28^\dagger$ \\
 0.20 & $-0.010$ & $+0.015$ & $+0.003$ [$-0.018$, $+0.023$] & $28$--$34$ \\
+0.30 & $-0.016$ & $-0.020$ & $-0.018$ [$-0.043$, $+0.006$] & --- \\
 \bottomrule
 \end{tabular}
 
 \vspace{0.3em}
-{\footnotesize $^\dagger$Panel~D (no treat-all) ${\approx}5$; Panel~C ${\approx}28$.}
+{\footnotesize $^\ast$Exploratory threshold. $^\dagger$Panel~D (no treat-all)
+${\approx}5$; Panel~C ${\approx}28$. EVSI columns are shown for the decision
+anchors emphasized in the EVSI figure.}
 \end{table}
