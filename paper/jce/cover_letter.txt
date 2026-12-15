@@ -21,7 +21,6 @@ DECLARATIONS
 - Funding: none (author funded; independence retained).
 - Data/code: public cohorts; analysis code at https://github.com/baisiyou/paper2.
 - Ethics: secondary analysis of de-identified public data; IRB not required.
-- Generative AI: used for code scaffolding and copy-editing only; all claims and numbers were verified by the author against locked outputs (stated in the manuscript).
 
 Suggested keywords: prognostic models; model updating; calibration; breast cancer; sample size; decision curve analysis.
 
