@@ -1,7 +1,7 @@
 Highlights
 
-- Same certificate refused a selective router but authorized soft ensembles.
-- Router certificate means were clipping/tail-sensitive; soft passes were stabler.
+- Same certificate refused a selective router; soft ensembles passed vs isotonic GBM only (report-only).
+- Soft passes failed the same gate on test and against a GBM-Platt incumbent (post hoc).
+- Router certificate means were clipping/tail-sensitive; soft–isotonic gaps largely smooth extremes.
 - Prespecified pooled ΔNB reported at 0.10, 0.20 and 0.30 (plus exploratory 0.15).
 - Multiplicity: primary router K=1; soft audits report-only with K=4 Bonferroni sensitivity.
-- Model switching and collecting more labels remain separate decisions.

@@ -1,7 +1,12 @@
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{METABRIC calibration-method sensitivity (locked splits, seed~7). Isotonic is the canonical pipeline; sigmoid $=$ Platt scaling; slope $=$ logistic recalibration on $\mathrm{logit}(\hat p)$. Gate: bootstrap $U_{\mathrm{Boot}}{<}{-}0.01$ on clipped-NLL paired regret.}
+\caption{\textbf{COHORT-era archive} ($U{=}0.021$ under isotonic).
+METABRIC calibration-method sensitivity (earlier locked splits, seed~7).
+Isotonic is the canonical pipeline; sigmoid $=$ Platt scaling; slope $=$ logistic
+recalibration on $\mathrm{logit}(\hat p)$. Gate: bootstrap
+$U_{\mathrm{Boot}}{<}{-}0.01$ on clipped-NLL paired regret. Not the
+no-\texttt{COHORT} primary lock.}
 \label{tab:cal_method_sens}
 \begin{tabular}{lrrrrrrr}
 \toprule

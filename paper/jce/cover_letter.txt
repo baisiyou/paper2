@@ -9,7 +9,7 @@ RELATION TO PRIOR SUBMISSIONS
 The manuscript is not under consideration elsewhere. Earlier versions received scope desk rejects at JAMIA (amiajnl-2026-020594) and Medical Decision Making (MDM-26-1069). Those decisions concerned journal fit, not a peer-review finding on the analyses. We have retargeted the framing to clinical-epidemiology methods for model updating.
 
 CORE RESULT
-This is a methods case study of small-certificate keep/replace decisions, not a prospectively validated gate. On the same no-COHORT METABRIC certificate, a γ=0.01 NLL gate refused a selective router (U≈−0.001) but authorized pre-fixed soft ensembles (stacking/weighted/MoE; test NLL ≈0.560–0.564 vs GBM 0.600). Router certificate means were clipping/tail-sensitive; soft authorizations were more stable (MoE fails a K=4 Bonferroni check). Prespecified pooled ΔNB is reported at 0.10/0.20/0.30. We treat model switching and collecting further labels as separate decisions.
+This is a methods case study of small-certificate keep/replace decisions, not a prospectively validated gate. On the same no-COHORT METABRIC certificate, a γ=0.01 NLL gate refused a selective router (U≈−0.001) while pre-fixed soft ensembles (stacking/weighted/MoE) passed the gate (report-only) against isotonic GBM. That soft pass did not meet the same standard on test, and a post hoc re-gate with GBM-Platt as incumbent failed for all three soft models (test NLL gains ≈0.001–0.005 vs Platt). Router certificate means were clipping/tail-sensitive. Prespecified pooled ΔNB is reported at 0.10/0.20/0.30. We treat model switching and collecting further labels as separate decisions.
 
 FEES
 We request standard subscription publication (no APC / no gold OA).

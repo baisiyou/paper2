@@ -32,17 +32,18 @@
 \textbf{Tables} and \textbf{figures} use an S prefix (Table~S1, Figure~S1, \ldots).
 \textbf{Sections} use letters (Section~A, Section~B, \ldots) so they are not
 confused with table numbers. The primary keep/replace claim in the main text is:
-under the LR/GBM rule, \textbf{GBM was the incumbent}; after dropping
+under the LR/GBM rule, \textbf{isotonic GBM was the incumbent}; after dropping
 \texttt{COHORT} the certificate gate refused the \textbf{selective router}
-($U_{\mathrm{Boot}}{=}{-}0.001$) but authorized pre-fixed soft ensembles
-(Table~\ref{tab:soft_gate_pass}). The prior COHORT-era router lock also refused
-($U{=}0.021$).
+($U_{\mathrm{Boot}}{=}{-}0.001$) while soft ensembles \emph{passed the gate
+(report-only)} against that incumbent but not on test and not against
+GBM-Platt (Table~\ref{tab:soft_gate_pass}). The prior COHORT-era router lock
+also refused ($U{=}0.021$).
 
 \noindent\textbf{Versioning note.} Tables regenerated under the no-\texttt{COHORT}
 re-lock are marked as such in their captions (protocol amendments, soft-gate
 pass, Brier sensitivity, NB/EVSI, closed testing, REPLACE resplits, GBSG).
-Other diagnostic/integrity tables may still reflect the earlier COHORT-era
-lock and are retained only as archival sensitivities.
+Tables whose captions say \textbf{COHORT-era archive} still quote the earlier
+lock (e.g.\ $U{=}0.021$) and must not be read as current primary evidence.
 
 \section{Protocol amendments (moved from main text)}
 Table~\ref{tab:protocol_amendments} (Table~S1) lists post hoc changes after the
@@ -53,7 +54,8 @@ policy.
 
 \section{Soft ensemble certificate audits}
 Table~\ref{tab:soft_gate_pass} reports the pre-fixed report-only soft
-challengers on the same virgin certificate as the router.
+challengers on the same locked certificate as the router, including a post hoc
+GBM-Platt incumbent sensitivity.
 
 \input{../tables/soft_gate_pass}
 
@@ -266,8 +268,12 @@ repeated CV; IPCW NLL is not reported for that design.
 \FloatBarrier
 
 \section{Integrity diagnostics (clipping, Brier, top-$k$)}
-Archived diagnostics from the locked pipeline; glossary terms above apply where
-older routing language appears in captions.
+\textbf{COHORT-era archive:} tables in this section (and
+Table~\ref{tab:clipping_sens} / Table~\ref{tab:eps_gate_sens}) still quote the
+pre no-\texttt{COHORT} lock (e.g.\ $U{=}0.021$). They illustrate clipping /
+tail sensitivity of the \emph{router} gate under that earlier feature set and
+are not current primary evidence. Glossary terms above apply where older
+routing language appears in captions.
 \input{../tables/npi_diagnostics}
 \input{../tables/cert_test_slopes}
 \input{../tables/brier_anchor}

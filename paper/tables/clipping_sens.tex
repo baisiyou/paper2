@@ -1,7 +1,19 @@
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{$\varepsilon$-clipping sensitivity of the \emph{gates} ($\varepsilon$ pre-fixed at $10^{-6}$ in configs; never chosen from Cert). For each $\varepsilon$, recompute $d_i$ and report $U_{\mathrm{Boot}}$ (4 decimals) with PASS/FAIL under $U_{\mathrm{Boot}}{<}{-}\gamma$ (default $\gamma{=}0$), plus $B_{\mathrm{Boot}}$ and Formal counterparts. I-SPY1: $U_{\mathrm{Boot}}$/$U_{\mathrm{Formal}}$ $=$ \emph{median} of fold-level UCBs at each $\varepsilon$ (unified with Tables~\ref{tab:clinical_cert}--\ref{tab:d_diagnostics}; at $\varepsilon{=}10^{-6}$ median fold $U_{\mathrm{Boot}}{=}0.021$, $U_{\mathrm{Formal}}{=}6.280$---not the mean-fold values $-0.021$/$6.003$). Boot column for I-SPY1: fraction of folds with $U_{\mathrm{Boot}}{<}{-}\gamma$ (0.00 $=$ 0/10 pass at that $\varepsilon$).}
+\caption{\textbf{COHORT-era archive} for METABRIC rows ($U{=}0.021$).
+$\varepsilon$-clipping sensitivity of the \emph{gates} ($\varepsilon$ pre-fixed
+at $10^{-6}$ in configs; never chosen from Cert). For each $\varepsilon$,
+recompute $d_i$ and report $U_{\mathrm{Boot}}$ (4 decimals) with PASS/FAIL under
+$U_{\mathrm{Boot}}{<}{-}\gamma$ (default $\gamma{=}0$), plus $B_{\mathrm{Boot}}$
+and Formal counterparts. I-SPY1: $U_{\mathrm{Boot}}$/$U_{\mathrm{Formal}}$ $=$
+\emph{median} of fold-level UCBs at each $\varepsilon$ (unified with
+Tables~\ref{tab:clinical_cert}--\ref{tab:d_diagnostics}; at
+$\varepsilon{=}10^{-6}$ median fold $U_{\mathrm{Boot}}{=}0.021$,
+$U_{\mathrm{Formal}}{=}6.280$---not the mean-fold values $-0.021$/$6.003$). Boot
+column for I-SPY1: fraction of folds with $U_{\mathrm{Boot}}{<}{-}\gamma$
+($0.00$ $=$ $0/10$ pass at that $\varepsilon$). METABRIC figures here are not
+the no-\texttt{COHORT} primary lock.}
 \label{tab:clipping_sens}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{llcccccc}

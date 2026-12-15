@@ -10,7 +10,7 @@ claim; soft ensembles were pre-fixed report-only audits on the same certificate.
 \toprule
 Item & Status & Notes \\
 \midrule
-Train/Cal/Cert/Test splits; $\gamma{=}0.01$ NLL; $\varepsilon{=}10^{-6}$; LR/GBM incumbent family; soft audits (stacking / weighted / MoE) as report-only & Pre-fixed & Soft candidates share the virgin certificate but were not the primary deploy rule. \\
+Train/Cal/Cert/Test splits; $\gamma{=}0.01$ NLL; $\varepsilon{=}10^{-6}$; LR/GBM incumbent family; soft audits (stacking / weighted / MoE) as report-only & Pre-fixed & Soft candidates share the locked certificate but were not the primary deploy rule; report-only passes do not authorize deployment. \\
 Recalibrate trigger on certificate split & Post hoc protocol correction & After initial analysis of locked outputs, test-triggered actions were corrected to certificate triggers. \\
 ECE Recalibrate threshold $0.05$ & Post hoc & Replaced a circular default tied to observed test ECE; illustrative, not locked. \\
 Brier paired-regret gate & Post hoc sensitivity & Added after inspecting clipped-NLL tails; not a co-primary locked estimand. \\
