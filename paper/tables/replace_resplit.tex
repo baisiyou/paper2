@@ -2,19 +2,20 @@
 \centering
 \scriptsize
 \caption{REPLACE over 200 METABRIC re-splits (Platt-NPI vs.\ Platt-GBM;
-$\gamma{=}0.01$). Test $\Delta$NLL $=$ NPI$-$GBM (positive favors GBM).
+$\gamma{=}0.01$; features exclude \texttt{cat\_COHORT}).
+Test $\Delta$NLL $=$ NPI$-$GBM (positive favors GBM).
 Training sets overlap across re-splits.}
 \label{tab:replace_resplit}
 \begin{tabular}{lc}
 \toprule
 Quantity (REPLACE: NPI-Platt vs GBM-Platt) & Estimate \\
 \midrule
-Hard pass $U_{\mathrm{Boot}}{<}{-}\gamma$ & 13/200 (0.065) \\
-Normal-theory power at $\mu{=}{-}0.012$ & ${\approx}0.062$ \\
-Median test $\Delta$NLL (NPI$-$GBM) & $+0.012$ \\
-Splits with test $\Delta{>}0$ / ${>}\gamma$ & 160/200 / 109/200 \\
-Among fail: test $\Delta{>}0$ / ${>}\gamma$ (noise) & 151/187 / 102/187 \\
-Among pass: test $\Delta{<}0$ (noise) & 4/13 \\
+Hard pass $U_{\mathrm{Boot}}{<}{-}\gamma$ & 6/200 (0.030) \\
+Normal-theory power at $\mu{=}{-}0.007$ ($|\mu|{\le}\gamma$) & undefined \\
+Median test $\Delta$NLL (NPI$-$GBM) & $+0.007$ \\
+Splits with test $\Delta{>}0$ / ${>}\gamma$ & 147/200 / 83/200 \\
+Among fail: test $\Delta{>}0$ / ${>}\gamma$ (noise) & 141/194 / 81/194 \\
+Among pass: test $\Delta{<}0$ (noise) & 0/6 \\
 \bottomrule
 \end{tabular}
 \end{table}

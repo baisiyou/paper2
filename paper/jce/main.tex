@@ -56,8 +56,8 @@ certificate planning, validation EVSI, paired-regret simulations, and
 Rotterdam-to-GBSG transport under IPCW. Reporting follows TRIPOD+AI.
 
 \noindent\textbf{Results:}
-The locked gate refused router replacement of GBM ($U{=}0.021$). A separate,
-post hoc NPI-vs-GBM REPLACE contrast authorized in only $13/200$ re-splits.
+The locked gate refused router replacement of GBM ($U{=}{-}0.001$). A separate,
+post hoc NPI-vs-GBM REPLACE contrast authorized in only $6/200$ re-splits.
 From the same GBM-isotonic start, Platt recalibration improved test NLL by
 $0.035$ and replacing with NPI-Platt by $0.030$. On GBSG, IPCW was primary
 (KM event rate $0.51$ vs complete-case $0.70$); REPLACE was refused with pooled
@@ -294,10 +294,11 @@ Under the locked LR/GBM rule, \textbf{GBM was the incumbent} (Cal-NLL best of
 \{LR, GBM\} after isotonic calibration). The locked challenger was a
 \textbf{selective router} that assigns some certificate cases to specialist
 models (case-level routing), not a uniform NPI replacement. The certificate gate
-refused that router ($U{=}0.021{>}-\gamma$ in \texttt{outputs/metabric/summary.json}).
-An earlier archived tag in \texttt{outputs/summary.json} reported
-$U{=}{-}0.005$; both refuse at $\gamma{=}0.01$, and the manuscript uses the
-METABRIC locked file. The locked claim is ``do not replace GBM decisions with
+refused that router ($U{=}{-}0.001{>}-\gamma$ in \texttt{outputs/metabric/summary.json};
+no-\texttt{COHORT} re-lock). An earlier COHORT-era METABRIC archive reported
+$U{=}0.021$, and \texttt{outputs/summary.json} reported $U{=}{-}0.005$; all
+three refuse at $\gamma{=}0.01$, and the manuscript uses the current METABRIC
+locked file. The locked claim is ``do not replace GBM decisions with
 the router,'' not ``GBM failed as a challenger'' and not the post hoc NPI-vs-GBM
 contrast. One Platt recalibration of the GBM incumbent followed by a
 same-certificate re-audit still kept GBM. Complete-case test prevalence was
@@ -321,13 +322,14 @@ calibrated and the clinical challenger is the relevant alternative.\cite{nicules
 \input{../tables/recal_vs_replace}
 
 \subsection{Post hoc NPI--GBM REPLACE and sample-size planning}
-The $13/200$ re-split pass rate (Table~\ref{tab:replace_resplit}) is a
+The $6/200$ re-split pass rate (Table~\ref{tab:replace_resplit}) is a
 \textbf{post hoc} whole-model NPI-vs-GBM contrast, not the locked router audit.
-On that contrast, certificate and test signs can disagree at
-SE${\approx}0.018$. Table~\ref{tab:n_plan} translates a Normal paired-regret
-model into certificate size: effects near $0.012$--$0.015$ at $\gamma{=}0.01$
-need tens to hundreds of thousands of certificate patients for 80\% power. If
-the true gap is smaller than $\gamma$, no certificate size authorizes REPLACE.
+On that contrast, the median test $\Delta$NLL is only ${\approx}0.007{<}\gamma$,
+so Normal power at the observed effect is undefined. Table~\ref{tab:n_plan}
+translates a Normal paired-regret model into certificate size for
+\emph{hypothetical} gaps of $0.012$--$0.015$ at $\gamma{=}0.01$: those need
+tens to hundreds of thousands of certificate patients for 80\% power. If the
+true gap is smaller than $\gamma$, no certificate size authorizes REPLACE.
 
 \input{../tables/n_plan}
 \input{../tables/replace_resplit}

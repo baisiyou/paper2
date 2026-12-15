@@ -12,12 +12,12 @@
 |------|------|
 | 锁定 incumbent | Cal-NLL 在 \{LR, GBM\}+isotonic 中选出的 **GBM** |
 | 锁定拒绝对象 | **challenger / routing stack**（非整模 NPI→GBM） |
-| 锁定统计量 | 证书集配对 NLL regret 的 $U_{\mathrm{Boot}}{=}0.021$，未过 $\gamma{=}0.01$ → **拒绝用 challenger 替换 incumbent 决策** |
+| 锁定统计量 | 无 COHORT 重锁后 $U_{\mathrm{Boot}}{=}{-}0.001$，未过 $\gamma{=}0.01$ → **拒绝用 challenger 替换 incumbent 决策**（旧 COHORT 时代锁为 $+0.021$，同样 refuse） |
 | 随后动作 | 对 **GBM incumbent** 做 recalibrate-then-reaudit → Keep |
 
 **易混点：** 正文写 “METABRIC GBM was refused” 像是 GBM 自己被拒。应改为：
 
-> Under the locked rule, GBM was the incumbent; the certificate gate refused the challenger stack ($U{=}0.021$). After one Platt recalibration of that incumbent, the re-audit kept GBM.
+> Under the locked rule, GBM was the incumbent; the certificate gate refused the challenger stack ($U{=}{-}0.001$). After one Platt recalibration of that incumbent, the re-audit kept GBM.
 
 整模 REPLACE（NPI vs GBM）是 **post hoc**（见 `protocol_amendments`），不得写成锁定主结论。
 
@@ -113,7 +113,7 @@ Monte Carlo：$R\ge 2000$ / cell；bootstrap $B=1000$；种子固定可复现。
 
 ### 与 METABRIC 的衔接
 
-用锁定 $\hat\mu,\hat\sigma,n{=}327,\gamma{=}0.01$ 标出经验操作点，说明 “13/200 re-splits” 与模拟功率一致——个案是例证，模拟给范围。
+用锁定 $\hat\mu,\hat\sigma,n{=}327,\gamma{=}0.01$ 标出经验操作点，说明 “6/200 re-splits”（无 COHORT）与模拟功率量级一致——个案是例证，模拟给范围。
 
 ### 与 Riley / closed testing（#6）
 

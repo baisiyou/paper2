@@ -1,0 +1,71 @@
+{
+  "features": [
+    "AGE_AT_DIAGNOSIS",
+    "NPI",
+    "LYMPH_NODES_EXAMINED_POSITIVE",
+    "cat_CELLULARITY",
+    "cat_CHEMOTHERAPY",
+    "cat_ER_IHC",
+    "cat_HER2_SNP6",
+    "cat_HORMONE_THERAPY",
+    "cat_INFERRED_MENOPAUSAL_STATE",
+    "cat_CLAUDIN_SUBTYPE",
+    "cat_LATERALITY",
+    "cat_RADIO_THERAPY",
+    "cat_HISTOLOGICAL_SUBTYPE",
+    "cat_BREAST_SURGERY",
+    "cat_INTCLUST"
+  ],
+  "n_features": 15,
+  "locked_pipeline": {
+    "U_boot": -0.0010786516153257287,
+    "ref_name": "gbm",
+    "router_kind": "conditional_regret_oof_calibrated",
+    "path": "/Users/zrb/\u4e73\u817a\u764c/outputs/metabric/summary.json"
+  },
+  "locked_replace": {
+    "U": 0.05952059984824198,
+    "authorize": false,
+    "mean_d": 0.025274661716678703,
+    "sigma": 0.367194059850828,
+    "delta_te": 0.005089912579544054,
+    "n_cert": 327
+  },
+  "resplits": {
+    "n": 200,
+    "n_pass": 6,
+    "pass_rate": 0.03,
+    "median_delta_te": 0.007439840581358881,
+    "mean_delta_te": 0.007154336299996501,
+    "n_delta_gt0": 147,
+    "n_delta_gt_gamma": 83,
+    "among_fail_delta_gt0": 141,
+    "among_fail_delta_gt_gamma": 81,
+    "among_pass_delta_lt0": 0,
+    "normal_power_at_mu_plan": null,
+    "mu_plan": -0.007439840581358881,
+    "sigma_locked": 0.367194059850828
+  },
+  "n_plan": [
+    {
+      "mu": -0.05,
+      "n80": 522
+    },
+    {
+      "mu": -0.03,
+      "n80": 2085
+    },
+    {
+      "mu": -0.02,
+      "n80": 8337
+    },
+    {
+      "mu": -0.015,
+      "n80": 33345
+    },
+    {
+      "mu": -0.012,
+      "n80": 208401
+    }
+  ]
+}
