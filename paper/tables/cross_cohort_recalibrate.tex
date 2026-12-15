@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{METABRIC$\to$TCGA illustrative transport stress test (not confirmatory external validation): decomposition of the apparent routing gap. Pipeline isotonic on TCGA Cal ($n_{\mathrm{cal}}=39$) inflates $L_{\mathrm{ref}}$ to 0.826. Raw transfer NLL is 0.562; \textbf{slope RECALIBRATE} restores 0.556 and shrinks the SRR--reference NLL gap from a $0.311$-nat decrease to $0.041$. Bootstrap gate refuses ($U_{\mathrm{Boot}}=0.0114$); action $=$ \textbf{RECALIBRATE}, not ROUTE.}
+\label{tab:cross_cohort_recal}
+\begin{tabular}{lrrr}
+\toprule
+TCGA Test layer & $L_{\mathrm{ref}}$ & ECE & $\Delta_{\mathrm{SRR}}$ \\
+\midrule
+Raw transfer (no site Cal) & 0.562 & 0.238 & -0.048 \\
+Pipeline isotonic (deployed ref) & 0.826 & 0.138 & -0.311 \\
+\textbf{Slope RECALIBRATE} & 0.556 & 0.118 & -0.041 \\
+SRR uncapped ($L_{\mathrm{SRR}}$) & 0.515 & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}

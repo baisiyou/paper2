@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Treatment-covariate leakage sensitivity (NPI incumbent). Specialists refit without treatment-related features (4 columns removed). Post hoc. Removing treatment features improved SRR test NLL (0.610 to 0.567) without flipping refusal---consistent with overfitting rather than challenger-favoring leakage.}
+\label{tab:treatment_sens}
+\begin{tabular}{lrrrr}
+\toprule
+Specialist features & $L_{\mathrm{ref}}$ & $L_{\mathrm{SRR}}$ & $U_{\mathrm{Boot}}$ & Action \\
+\midrule
+Full stack & 0.565 & 0.610 & 0.042 & refuse \\
+No treatment cols & 0.565 & 0.567 & 0.032 & refuse \\
+\bottomrule
+\end{tabular}
+\end{table}

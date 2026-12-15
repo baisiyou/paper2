@@ -1,0 +1,42 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Gate operating characteristics at $n=327$, $\gamma=0.01$ ($1000$
+replicates). Normal law uses SD $0.316$ from Platt-NPI certificate $d_i$
+(slightly optimistic vs.\ main-text REPLACE $\sigma{=}0.339$).
+``Isotonic''/``Platt'' residual laws are \emph{NPI} challenger-vs-incumbent
+residuals (not GBM), redrawn with replacement each replicate from a
+mean-centered residual vector shifted by $\mu$. At $\mu{=}{-}\gamma{=}{-}0.01$,
+Normal and Platt authorization rates are $0.06$ and $0.05$ (near $\alpha{=}0.05$).
+The isotonic residual law is heavy-tailed (clipping extremes), so even at
+$\mu{=}{-}0.05$ its authorization rate stays low ($0.10$) while Normal/Platt
+exceed $0.7$.}
+\label{tab:gate_oc}
+\begin{tabular}{lrrr}
+\toprule
+Law & $\mu$ & $P(\mathrm{authorize})$ & median $U$ \\
+\midrule
+Normal, SD 0.316 & $-0.005$ & 0.04 & 0.023 \\
+Redrawn shifted isotonic residuals & $-0.005$ & 0.02 & 0.078 \\
+Redrawn shifted Platt residuals & $-0.005$ & 0.02 & 0.024 \\
+Normal, SD 0.316 & $-0.010$ & 0.06 & 0.018 \\
+Redrawn shifted isotonic residuals & $-0.010$ & 0.02 & 0.073 \\
+Redrawn shifted Platt residuals & $-0.010$ & 0.05 & 0.018 \\
+Normal, SD 0.316 & $-0.015$ & 0.09 & 0.015 \\
+Redrawn shifted isotonic residuals & $-0.015$ & 0.03 & 0.070 \\
+Redrawn shifted Platt residuals & $-0.015$ & 0.07 & 0.014 \\
+Normal, SD 0.316 & $-0.020$ & 0.13 & 0.009 \\
+Redrawn shifted isotonic residuals & $-0.020$ & 0.05 & 0.065 \\
+Redrawn shifted Platt residuals & $-0.020$ & 0.14 & 0.009 \\
+Normal, SD 0.316 & $-0.025$ & 0.23 & 0.003 \\
+Redrawn shifted isotonic residuals & $-0.025$ & 0.04 & 0.056 \\
+Redrawn shifted Platt residuals & $-0.025$ & 0.23 & 0.002 \\
+Normal, SD 0.316 & $-0.030$ & 0.31 & -0.001 \\
+Redrawn shifted isotonic residuals & $-0.030$ & 0.05 & 0.055 \\
+Redrawn shifted Platt residuals & $-0.030$ & 0.34 & -0.003 \\
+Normal, SD 0.316 & $-0.050$ & 0.72 & -0.021 \\
+Redrawn shifted isotonic residuals & $-0.050$ & 0.10 & 0.034 \\
+Redrawn shifted Platt residuals & $-0.050$ & 0.76 & -0.022 \\
+\bottomrule
+\end{tabular}
+\end{table}

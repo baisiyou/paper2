@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Empirical bootstrap power $P(U_{\mathrm{Boot}}{<}{-}\gamma)$ at $\gamma=0.01$,
+$\alpha=0.05$, resampling locked METABRIC certificate $d_i$.
+\textbf{Caveat:} this is post-hoc power under the observed heavy-tailed law
+(skew $=-15.1$, $\max|d_i|=12.4$, $\bar d=-0.031$), which is dominated by a
+single extreme case (Table~\ref{tab:regret_topk_sens}). Direct simulation gives
+power ${\approx}0.81$ near $n=7000$; an outer bootstrap (50 replicates) on the
+same law produced a grid-truncated interval with median equal to its lower edge
+(3{,}000)--treat that interval as unstable. Prefer sample-size planning under
+\textbf{prespecified} clinically meaningful effect sizes
+(Supplement Figure~S-effect) or value-of-information / EVSI analyses.}
+\label{tab:cert_n_power}
+\begin{tabular}{rc}
+\toprule
+$n_{\mathrm{Cert}}$ & Power \\
+\midrule
+39 & 0.012 \\
+40 & 0.014 \\
+100 & 0.012 \\
+327 & 0.058 \\
+1,000 & 0.164 \\
+4,000 & 0.666 \\
+6,000 & 0.750 \\
+7,000 & 0.814 \\
+8,000 & 0.870 \\
+\bottomrule
+\end{tabular}
+\end{table}

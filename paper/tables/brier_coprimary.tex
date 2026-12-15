@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Post hoc Brier paired-regret sensitivity on locked METABRIC certificate ($\gamma{=}0.01$; \emph{not} a co-primary locked estimand). Brier differences are bounded in $[-1,1]$ and are not dominated by $\varepsilon$-clipping extremes. Drop-top-1 removes the most challenger-favoring case under each loss. Archived NLL $U_{\mathrm{Boot}}{=}0.021$; the $0.024$ entry below is a seed-7 recomputation (Monte Carlo noise).}
+\label{tab:brier_coprimary}
+\begin{tabular}{lrrrrr}
+\toprule
+Loss / subset & mean $d$ & median & $P(d{<}0)$ & $U_{\mathrm{Boot}}$ & Action \\
+\midrule
+NLL (all) & -0.031 & 0.000 & 0.101 & 0.024 & refuse \\
+NLL drop-top1 & 0.007 & --- & --- & 0.029 & refuse \\
+Brier (all) & 0.003 & 0.000 & 0.101 & 0.012 & refuse \\
+Brier drop-top1 & 0.005 & --- & --- & 0.014 & refuse \\
+\bottomrule
+\end{tabular}
+\end{table}
+

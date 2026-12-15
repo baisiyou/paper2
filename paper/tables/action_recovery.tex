@@ -1,21 +1,20 @@
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{Cert-layer action recovery on the matched phase simulator (oracle hard/soft candidate losses on Cert; Fig.~\ref{fig:action_recovery}). \textbf{Pop.}: ground truth from $\varepsilon_{\mathrm{vis}}{=}0.005$ regime labels (KEEP$\to$REFUSE). \textbf{Op.}: ground truth from population margins $\Delta_{\mathrm{hard}}{>}\gamma\Rightarrow$ROUTE, else $\Delta_{\mathrm{soft}}{>}\gamma\Rightarrow$COMBINE, else REFUSE ($\gamma{=}0.01$). Predicted action uses $U_{\mathrm{Boot}}$ gates on Cert. Upper bound on implemented-\SRR\ identification.}
+\caption{Cert-layer action recovery on the matched phase simulator (oracle hard/soft candidate losses on Cert; Fig.~\ref{fig:action}). \textbf{Pop.}: ground truth from $\varepsilon_{\mathrm{vis}}{=}0.005$ regime labels (KEEP$\to$REFUSE). \textbf{Op.}: ground truth from population margins $\Delta_{\mathrm{hard}}{>}\gamma\Rightarrow$ROUTE, else $\Delta_{\mathrm{soft}}{>}\gamma\Rightarrow$COMBINE, else REFUSE ($\gamma{=}0.01$). Predicted action uses $U_{\mathrm{Boot}}$ gates on Cert. Upper bound on implemented-\SRR\ identification.}
 \label{tab:action_recovery}
-\begin{tabular}{lccccccc}
+\begin{tabular}{rrccccccc}
 \toprule
 $n_{\mathrm{Cert}}$ & Task & Acc. & Bal.\ acc. & $R_{\mathrm{R}}$ & $R_{\mathrm{C}}$ & $R_{\mathrm{Ref}}$ & Refuse \\
 \midrule
 40 & Pop. & 0.552 & 0.564 & 0.52 & 0.17 & 1.00 & 0.624 \\
- & Op. & 0.725 & 0.630 & 0.63 & 0.27 & 0.99 & 0.624 \\
+40 & Op. & 0.725 & 0.630 & 0.63 & 0.27 & 0.99 & 0.624 \\
 \addlinespace
 100 & Pop. & 0.655 & 0.643 & 0.66 & 0.27 & 1.00 & 0.519 \\
- & Op. & 0.841 & 0.751 & 0.81 & 0.44 & 1.00 & 0.519 \\
+100 & Op. & 0.841 & 0.751 & 0.81 & 0.44 & 1.00 & 0.519 \\
 \addlinespace
 327 & Pop. & 0.696 & 0.691 & 0.70 & 0.38 & 1.00 & 0.459 \\
- & Op. & 0.881 & 0.820 & 0.86 & 0.60 & 1.00 & 0.459 \\
-\addlinespace
+327 & Op. & 0.881 & 0.820 & 0.86 & 0.60 & 1.00 & 0.459 \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -1,0 +1,7 @@
+Highlights
+
+- Pre-locked NLL gate refused recurrence-model replacement on METABRIC.
+- Isotonic clipping inflated slope alarms; Platt recalibration often came first.
+- 15% holdouts lack power for ~0.012 NLL gains at margin gamma=0.01.
+- Switching models and collecting more labels are separate decisions.
+- Rotterdam-to-GBSG refusal mirrored underpowered METABRIC effects.

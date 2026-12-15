@@ -1,13 +1,18 @@
-% JAMIA Supplementary Material
+% JAMIA Supplementary Material — revised
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{times}
 \usepackage{setspace}
 \doublespacing
 \usepackage{graphicx}
+\usepackage{amsmath}
 \usepackage{booktabs}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage[numbers,sort&compress]{natbib}
+\usepackage{xspace}
+
+\newcommand{\SRR}{\textsc{SRR}\xspace}
+\newcommand{\CRR}{\textsc{CRR}\xspace}
 
 \title{Supplementary Material:\\Recoverability Audit for Gated Selective Prediction}
 \author{}
@@ -16,19 +21,68 @@
 \begin{document}
 \maketitle
 
-\input{../appendix_experiments}
+\input{tripod_checklist}
 
-\section{Additional tables}
-\input{../tables/metabric_repeats}
+\section{Canonical manifest and cohort events}
+\input{../tables/run_manifest}
+\input{../tables/event_counts}
+\input{../tables/participant_flow}
+\input{../tables/cohort_characteristics}
+
+\section{Decision-curve anchoring and O3 multiplicity}
+\input{../tables/gamma_dca_anchor}
+\input{../tables/o3_null}
 \input{../tables/o3_k_sens}
+
+\section{NPI reference sensitivity}
+\input{../tables/npi_ref_sens}
+
+\section{Repeated splits and formal bounds}
+\input{../tables/metabric_repeats}
+\input{../tables/formal_required_n}
+
+\section{External validation (summary)}
+\input{../tables/cross_cohort}
+
+\section{Simulator and action recovery}
+\input{../tables/action_recovery}
+
+\section{Clinical performance with confidence intervals}
+\input{../tables/clinical_delta}
 \input{../tables/clinical_cert}
 \input{../tables/d_diagnostics}
-\input{../tables/leakage_control}
+
+\section{Bootstrap variants, coverage, and heavy tails}
+\input{../tables/boot_variants_clinical}
+\input{../tables/gamma_calibration}
+\input{../tables/boot_calibration}
+
+\section{Sensitivity analyses}
+\input{../tables/gamma_margin_sweep}
+\input{../tables/ipcw_sens}
+\input{../tables/legacy_ref_sens}
+\input{../tables/ric_partition_clinical}
+
+\section{Simulator, Formal bounds context, and leakage}
 \input{../tables/strong_ref_synth}
 \input{../tables/hard_soft_oracle}
-\input{../tables/run_manifest}
+\input{../tables/cert_control}
+\input{../tables/clipping_sens}
 
-\section{Additional figures}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.82\linewidth]{../figures/action_recovery.png}
+\caption{Operational action-recovery heatmap ($n_{\mathrm{Cert}}{=}327$).}
+\label{fig:action}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{../figures/loss_ladder.png}
+\caption{Recoverability ladder on the synthetic weak-reference cohort (Test NLL).
+Primary $\gamma{=}0.01$ gate refuses; uncapped \SRR\ is ablation only.}
+\end{figure}
+
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.85\linewidth]{../figures/eom_subgroups.png}
@@ -44,10 +98,10 @@
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.72\linewidth]{../figures/dca_clinical.png}
-\caption{Decision-curve net benefit (Test).}
+\caption{Decision-curve net benefit on Test (METABRIC and TCGA-BRCA).}
 \end{figure}
 
-\bibliographystyle{plainnat}
+\bibliographystyle{vancouver}
 \bibliography{../references}
 
 \end{document}

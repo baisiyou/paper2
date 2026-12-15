@@ -1,22 +1,29 @@
-Dear Editor,
+Dear Editors,
 
-Please consider the attached manuscript entitled "When Should We Replace a Recurrence Risk Model? A Recoverability Audit for Gated Selective Prediction in Breast Cancer Cohorts" for publication as a Research and Applications article in the Journal of the American Medical Informatics Association.
+Please consider the attached manuscript entitled "A Recoverability Audit for Gated Selective Prediction in Breast Cancer Recurrence Risk Modeling" for publication in Diagnostic and Prognostic Research as a Methodology article.
 
-INFORMATICS CONTRIBUTION
-Multimodal prediction stacks are increasingly deployed in oncology informatics pipelines, yet workflows rarely document when a new stack should refuse to replace an incumbent model. We contribute a reproducible recoverability audit framework—not a new predictive architecture—that (i) decomposes hindsight opportunity into hard-routable, combination-favored, and irreducible components; (ii) applies a held-out bootstrap gate (CRR-Boot) with explicit refusal semantics before any model switch; and (iii) pairs hard and soft gates with O3 multiplicity calibration and repeated-split diagnostics. All tables in the main text are synchronized to a locked canonical run manifest (Supplementary Material).
+WHY THIS JOURNAL
+Diagnostic and Prognostic Research publishes methodology for prediction-model evaluation and the results of well-conducted prognostic studies regardless of outcome. Our contribution is a recoverability audit for deciding when a candidate recurrence-risk stack should refuse to replace a deployed reference model. The primary clinical finding is negative but actionable: hard replacement was refused on every clinical cohort under a prespecified γ=0.01 gate. We believe this fits the journal’s emphasis on transparent prognostic methodology, TRIPOD+AI reporting, and publication of well-conducted negative results.
 
-EVALUATION RIGOR
-We evaluate on METABRIC (N=2185), TCGA-BRCA, I-SPY1, and a synthetic stress cohort using a fixed Train/Cal/Cert/Test protocol. Baselines include the deployed reference, uncapped routing (SRR), stacking/mixture ensembles, and hindsight oracles. Primary clinical outcome: whether the γ=0.01 hard gate authorizes switching. Secondary analyses include 40 repeated METABRIC splits, K-sensitivity of O3 seed-null fractions, tail diagnostics on Cert regret, and simulator action-recovery with per-class recall. The headline clinical finding is principled refusal on every cohort—not performance gains from routing.
+METHODOLOGICAL CONTRIBUTION
+We contribute a reproducible audit framework—not a new predictive architecture—that (i) decomposes hindsight opportunity into hard-routable, combination-favored, and irreducible components; (ii) applies a held-out bootstrap gate (CRR-Boot) with explicit KEEP/REFUSE, RECALIBRATE, COMBINE, and ROUTE actions; and (iii) pairs hard and soft gates with multiplicity calibration, calibration-slope reporting, Cert-n power analysis, and repeated-split diagnostics. All main-text tables are synchronized to a locked canonical run manifest (Additional file / Supplementary Material). Reporting follows TRIPOD+AI; a completed checklist is provided.
 
-WHY JAMIA
-This work addresses a core informatics decision: when to change the deployed model in a clinical prediction workflow. The negative and mechanism results (unidentified population ceilings at clinical N, tail-dominated Cert means, max-of-K multiplicity) are directly relevant to safe deployment of AI-assisted recurrence tools. We believe JAMIA readers will value the explicit refusal semantics and reproducible audit protocol over incremental AUC gains.
+EVALUATION
+We evaluate on METABRIC (N=2185; 60-month RFS), TCGA-BRCA, I-SPY1, and a synthetic stress cohort under a fixed Train/Cal/Cert/Test protocol. Baselines include the deployed reference, uncapped routing, stacking/mixture ensembles, and hindsight oracles. Headline results include principled refusal on every clinical cohort; METABRIC→TCGA transport showing that an apparent routing gain was largely calibration mismatch (RECALIBRATE, not ROUTE); and bootstrap power analysis indicating that under the observed METABRIC regret distribution, on the order of ~7,000 Cert patients would be needed for 80% power at γ=0.01.
 
-The manuscript has not been published elsewhere and is not under consideration by another journal. All authors have approved the submission. There are no conflicts of interest. Data are public; code and canonical outputs are at https://github.com/baisiyou/paper2.
+DECLARATIONS FOR SUBMISSION
+- The author has approved the manuscript for submission.
+- The content has not been published and is not under consideration elsewhere.
+- Competing interests: none declared.
+- Funding: none declared.
+- Data are public (cBioPortal; TCIA). Analysis code and locked manifests: https://github.com/baisiyou/paper2.
+- Ethics: secondary analysis of de-identified public cohorts; no IRB approval or informed consent required.
+- APC: we request consideration of a discretionary waiver/discount at submission if available (corresponding author affiliation: Vanier College).
 
 Thank you for your consideration.
 
 Sincerely,
 Rubing Zhang
 Vanier College, Montreal, Quebec, Canada
-baisiyou@users.noreply.github.com
+Corresponding author: Rubing Zhang (baisiyou@gmail.com)
 https://github.com/baisiyou/paper2

@@ -1,0 +1,31 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Rotterdam$\to$GBSG transport (Platt-NPI vs Platt-GBM; 60-month RFS).
+\textbf{Primary:} IPCW-weighted NLL on the full GBSG split (certificate/test
+$n{=}343/343$; evaluable $203/203$).
+KM 60-month event probability $0.51$ vs complete-case rate
+$0.70$. Complete-case rows are sensitivity only.
+Intercept recalibration on the certificate half departs from the main Cal-then-Cert
+protocol. Detail: Supplement.}
+\label{tab:external_gbsg}
+\begin{tabular}{lc}
+\toprule
+Quantity & Estimate \\
+\midrule
+Rotterdam train$+$cal / GBSG cert / test $n$ & 2064+688 / 343 / 343 \\
+KM 60-mo event / complete-case event rate & 0.51 / 0.70 \\
+Authorize needs mean $d{\lesssim}$ (IPCW $\sigma{=}0.349$) & $-0.050$ \\
+\midrule
+\multicolumn{2}{l}{\emph{Primary IPCW REPLACE (pre-recalibration)}} \\
+Certificate mean $d$ (GBM$-$NPI) / $U_{0.95}$ / REPLACE & $+0.031$ / $0.077$ / Refuse \\
+$\Delta$NLL NPI$-$GBM: cert / test / pooled [95\% CI] & $-0.031$ / $+0.010$ / $-0.010$ [$-0.049$, $+0.025$] \\
+IPCW test NLL NPI / GBM / constant (prev ${\approx}0.51$) & $0.634$ / $0.623$ / $0.693$ \\
+After cert-fit intercept (protocol departure): test NLL / $\Delta$ & $0.617$ / $0.613$ ($+0.004$) \\
+\midrule
+\multicolumn{2}{l}{\emph{Complete-case sensitivity (evaluable only)}} \\
+CC mean $d$ / $U_{0.95}$ / REPLACE & $+0.001$ / $0.040$ / Refuse \\
+CC test NLL NPI / GBM / $\Delta$ & $0.679$ / $0.646$ / $+0.033$ \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,39 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Participant flow for horizon-evaluable recurrence labels (TRIPOD+AI Item~10). Patients censored before the prespecified horizon were excluded from the binary endpoint used for NLL/Brier/AUROC; IPCW sensitivity in the Supplement reweights early-censored patients.}
+\label{tab:participant_flow}
+\begin{tabular}{lp{9.5cm}r}
+\toprule
+Step & Criterion & $n$ \\
+\midrule
+\multicolumn{3}{l}{\textit{METABRIC (cBioPortal clinical table)}} \\
+1 & Patients in source table & 2509 \\
+2 & Non-missing RFS time and status & 2380 \\
+3 & Event by 60\,mo or follow-up $\geq$60\,mo (evaluable) & 2185 \\
+\multicolumn{2}{l}{\quad excluded: censored before 60\,mo} & 195 \\
+\midrule
+\multicolumn{3}{l}{\textit{TCGA-BRCA (PanCan clinical; DFS primary)}} \\
+1 & Patients in source table & 1084 \\
+2 & Non-missing DFS time and status & 941 \\
+3 & Event by 60\,mo or follow-up $\geq$60\,mo (evaluable) & 264 \\
+\multicolumn{2}{l}{\quad excluded: censored before 60\,mo} & 677 \\
+\midrule
+\multicolumn{3}{l}{\textit{I-SPY1 / ACRIN 6657 (TCIA clinical + radiomics)}} \\
+1 & Patients with RFS and indicator & 163 \\
+2 & Event by 3\,y or follow-up $\geq$3\,y & 145 \\
+\multicolumn{2}{l}{\quad excluded: censored before 3\,y} & 18 \\
+\midrule
+\multicolumn{3}{l}{\textit{Rotterdam (public clinical table; external train/cal)}} \\
+1 & Patients in source table & 2982 \\
+2 & Event by 60\,mo or follow-up $\geq$60\,mo (evaluable) & 2752 \\
+\multicolumn{2}{l}{\quad excluded: censored before 60\,mo} & 230 \\
+\midrule
+\multicolumn{3}{l}{\textit{GBSG (node-positive trial; external cert/test)}} \\
+1 & Patients in source table (full cohort split for IPCW primary) & 686 \\
+2 & Event by 60\,mo or follow-up $\geq$60\,mo (evaluable) & 406 \\
+\multicolumn{2}{l}{\quad censored before 60\,mo (retained in IPCW primary; KM event ${\approx}0.51$)} & 280 \\
+\multicolumn{2}{l}{\quad complete-case event rate if excluded} & 0.70 \\
+\bottomrule
+\end{tabular}
+\end{table}

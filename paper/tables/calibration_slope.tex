@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Test-set calibration of the deployed reference after isotonic scaling (ideal: slope $1$, intercept $0$). Slope/intercept from $\mathrm{logit}\,P(Y{=}1)=\beta_0+\beta_1\,\mathrm{logit}(\hat p)$ on locked Test predictions in \texttt{outputs/*/summary.json}. Slope ${<}1$ $=$ overconfidence (predicted risks too extreme). TCGA slope/intercept are unstable at $n_{\mathrm{te}}{=}41$ (exploratory). I-SPY1: fold-wise medians.}
+\label{tab:calibration_slope}
+\begin{tabular}{lrrrrrr}
+\toprule
+Cohort & $n_{\mathrm{te}}$ & Slope & Intercept & AUROC & ECE & NLL \\
+\midrule
+METABRIC & 330 & 0.542 & -0.320 & 0.712 & 0.080 & 0.600 \\
+TCGA-BRCA & 41 & --- & --- & 0.690 & 0.101 & 0.532 \\
+I-SPY1 & 29 & 0.160$^\dagger$ & -0.762$^\dagger$ & 0.515 & 0.125 & 0.574 \\
+\bottomrule
+\multicolumn{7}{l}{\footnotesize $^\dagger$I-SPY1 fold medians; TCGA slope/intercept not estimable at $n_{\mathrm{te}}{=}41$ (complete separation).} \\
+\end{tabular}
+\end{table}

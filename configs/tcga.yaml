@@ -1,6 +1,8 @@
 source: tcga_brca
 seed: 7
 calibration: isotonic
+# Incumbent = Cal-NLL argmin among {lr,gbm} (MLP excluded from candidacy).
+# Locked Cal NLL: lr 0.406 < gbm 0.440 → ref_name=lr (MLP Cal-best but not eligible).
 ref_name: lr
 cohort_csv: data/imaging/tcga_brca/processed/cohort.csv
 feature_lists: data/imaging/tcga_brca/processed/feature_lists.json

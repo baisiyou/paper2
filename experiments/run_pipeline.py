@@ -529,6 +529,19 @@ def run_once(splits, cohort, cfg, tag: str) -> dict:
         "ric_star_gap_closed_srr": gap_closed_learnable(l_ref, l_srr, l_ric_star)
         if l_ric_star == l_ric_star
         else float("nan"),
+        "audit_arrays": {
+            "test": {
+                "y": y_te,
+                "p_ref": probs_te_p[ref],
+                "p_srr": srr_te["p"],
+                "p_crr": crr["p"],
+            },
+            "cert": {
+                "y": y_cert,
+                "p_ref": probs_cert_p[ref],
+                "p_srr": srr_cert["p"],
+            },
+        },
         "ric_star_gap_closed_crr": gap_closed_learnable(l_ref, l_crr, l_ric_star)
         if l_ric_star == l_ric_star
         else float("nan"),

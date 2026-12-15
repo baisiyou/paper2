@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{IPCW decision curve on METABRIC after restoring 195 pre-horizon-censored patients into splits (seed~$7$; grafted counts train/cal/cert/test $=$ 107/29/29/30). Expanded test $n=360$ (330 evaluable $+$ 30 censored-pre). Weights $w=1/\widehat G(\min(T,\tau))$ with $\widehat G$ fit on raw non-Test patients; censored-pre contribute $w{=}0$ but enter the denominator (Vickers et~al.\ 2008). Complete-case columns use the locked evaluable test only.}
+\label{tab:nb_ipcw_dca}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+$p_t$ & NB$^{\mathrm{CC}}_{\mathrm{all}}$ & NB$^{\mathrm{CC}}_{\mathrm{NPI}}$ & $\Delta^{\mathrm{CC}}$ & NB$^{\mathrm{IPCW}}_{\mathrm{all}}$ & NB$^{\mathrm{IPCW}}_{\mathrm{NPI}}$ & $\Delta^{\mathrm{IPCW}}$ \\
+\midrule
+0.10 & 0.229 & 0.221 & -0.008 & 0.212 & 0.205 & -0.007 \\
+0.20 & 0.133 & 0.132 & -0.001 & 0.114 & 0.118 & 0.004 \\
+0.30 & 0.009 & 0.094 & 0.086 & -0.012 & 0.084 & 0.096 \\
+\bottomrule
+\end{tabular}}
+\end{table}

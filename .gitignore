@@ -12,26 +12,20 @@ data/imaging/*/raw/
 data/imaging/*/processed/cohort.csv
 data/imaging/bus/
 
-# Compiled PDFs (keep graphical abstract)
-paper/main.pdf
-paper/jbi/main.pdf
-paper/jbi/supplement.pdf
-paper/jamia/main.pdf
-paper/jamia/supplement.pdf
-paper/jamia/main_flat.tex
-paper/jamia/*.aux
-paper/jamia/*.log
-paper/jamia/*.out
-paper/jamia/*.blg
-paper/jamia/*.bbl
-paper/jbi/*.log
-paper/jbi/*.out
-paper/jbi/*.blg
-paper/jbi/*.bbl
-paper/*.aux
-paper/*.log
-paper/*.out
-paper/*.blg
-paper/*.bbl
-paper/main.tex
-paper/update_cert_table.py.DISABLED
+# Compiled PDFs (regenerate with tectonic); keep sources
+paper/**/*.pdf
+paper/**/*.aux
+paper/**/*.log
+paper/**/*.out
+paper/**/*.blg
+paper/**/*.bbl
+paper/**/*.toc
+paper/**/*.synctex.gz
+
+# Keep graphical / analysis figures tracked
+!paper/figures/
+!paper/figures/**
+
+# Local agent / editor
+.env
+.cursor/

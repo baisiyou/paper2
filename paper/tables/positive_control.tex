@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Positive-control settings in which the bootstrap gate \emph{can} authorize replacement at $\gamma{=}0.01$. Phase-simulator row: operational ROUTE recall at certificate $n{=}327$ (matched phase simulator; Supplement). Constructed rows: light-tailed paired regret with true mean $-0.05$. Synthetic weak-LR cohort is a mechanism check (may still refuse at the primary margin).}
+\label{tab:positive_control}
+\begin{tabular}{lp{5.2cm}rr}
+\toprule
+Setting & Evidence & $U_{\mathrm{Boot}}$ / recall & Action \\
+\midrule
+Phase sim (ROUTE truth) & Operational recovery at $n{=}327$ (313/366 seeds) & 0.86 & authorize (when true) \\
+Constructed Brier $\mu{=}{-}0.05$ & Light-tailed $d_i$, $n{=}327$, $B{=}1$ & -0.042 & authorize \\
+Constructed bounded NLL $\mu{=}{-}0.05$ & $|d_i|{\le}2$, $n{=}327$ & -0.039 & authorize \\
+Synthetic weak LR & Mechanism cohort; $L_{\mathrm{ref}}{=}0.601$ & -0.005 & refuse \\
+\bottomrule
+\end{tabular}
+\end{table}

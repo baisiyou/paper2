@@ -1,8 +1,8 @@
-\begin{table*}[t]
+\begin{table}[t]
 \centering
-\caption{Full clinical results (patient-level). METABRIC: 60m RFS, $N{=}2185$, ref$=$GBM (\texttt{ref\_name} fixed). TCGA-BRCA: 60m DFS, $N{=}264$, ref$=$LR (\texttt{ref\_name} fixed incumbent). \emph{Cal argmin} row: Test NLL of the Cal-NLL argmin among \{LR,GBM,MLP\} (diagnostic; may differ from deployed ref when config fixes the incumbent). I-SPY1: 3y RFS radiomics stress set, $N{=}145$, 5$\times$2-fold mean, \textbf{ref$=$GBM fixed by config} on every fold (GBM re-fit per fold; not Cal argmin). \textbf{CRR-Boot (primary $\gamma{=}0.01$)}: held-out selection under the operational margin (refuse $\Rightarrow$ metrics equal ref). \textbf{CRR-Boot ($\gamma{=}0$ sensitivity)}: zero-margin gate for comparison (I-SPY1: fold-wise Boot; holdout: uncapped \SRR\ when $U_{\mathrm{Boot}}{<}0$). Lower NLL/Brier better; higher AUROC better. $\widehat{\mathrm{RIC}}^\star$ is a clinical proxy (dominance not guaranteed).}
+\caption{Pre-locked LR/GBM pipeline results (patient-level; METABRIC GBM is a \emph{sensitivity}, not the post hoc NPI primary). METABRIC: 60m RFS, $N{=}2185$, ref$=$GBM. TCGA-BRCA: 60m DFS, $N{=}264$, ref$=$LR. I-SPY1: 3y RFS, $N{=}145$, 5$\times$2-fold \emph{mean} NLL (fold-median NLL appears in calibration tables). CRR-Boot refuse $\Rightarrow$ metrics equal ref. Oracle rows (RIC / O3) are hindsight ceilings, not deployable policies.}
 \label{tab:clinical_main}
-\resizebox{\textwidth}{!}{%
+\scriptsize
 \begin{tabular}{lccc ccc c}
 \toprule
  & \multicolumn{3}{c}{METABRIC} & \multicolumn{3}{c}{TCGA-BRCA} & I-SPY1 \\
@@ -19,9 +19,9 @@ MoE gate & 0.598 & 0.190 & 0.699 & 0.615 & 0.191 & 0.695 & --- \\
 SRR uncapped & 0.606 & 0.195 & 0.696 & 0.602 & 0.206 & 0.690 & 0.672 \\
 CRR-Boot (primary $\gamma{=}0.01$) & 0.600 & 0.192 & 0.712 & 0.532 & 0.180 & 0.690 & 0.745 \\
 CRR-Boot ($\gamma{=}0$ sensitivity) & 0.600 & 0.192 & 0.712 & 0.532 & 0.180 & 0.690 & 0.745 \\
-$\widehat{\mathrm{RIC}}^\star$ & 0.671 & 0.194 & 0.705 & 1.029 & 0.217 & 0.644 & 1.261 \\
+RIC$^\star$ (proxy) & 0.671 & 0.194 & 0.705 & 1.029 & 0.217 & 0.644 & 1.261 \\
 RIC & 0.666 & 0.193 & 0.705 & 0.976 & 0.210 & 0.624 & 1.138 \\
 O3 hindsight & 0.459 & 0.137 & 0.906 & 0.436 & 0.150 & 0.974 & 0.433 \\
 \bottomrule
-\end{tabular}}
-\end{table*}
+\end{tabular}
+\end{table}

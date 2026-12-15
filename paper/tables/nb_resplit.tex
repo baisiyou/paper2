@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Stability of $\Delta_{\mathrm{GBM-NPI}}$ net benefit across 200 METABRIC re-splits (Platt-NPI vs.\ Platt-GBM).
+Median $\Delta$ and fraction with $\Delta{>}0$ (GBM ahead).
+Only $p_t{=}0.15$--$0.20$ show ${\approx}80\%$ GBM-favoring splits, and even there certificate/test sign disagreement is $34$--$36\%$.
+At $0.10$ and $0.30$, $P(\Delta{>}0){\approx}0.53$--$0.62$ with ${\approx}50\%$ sign disagreement---essentially noise at $n{\approx}330$.
+The locked certificate (NPI ahead at $0.15$--$0.30$) occurs in a minority of re-splits (${\approx}20\%$ at $0.15$), illustrating high NB sampling variability rather than a unique anomaly.}
+\label{tab:nb_resplit}
+\begin{tabular}{lrrrr}
+\toprule
+$p_t$ & Cert median $\Delta$ ($P{>}0$) & Test median $\Delta$ ($P{>}0$) & Sign disagree \\
+\midrule
+0.10 & $+0.001$ (0.53) & $+0.001$ (0.60) & 0.47 \\
+0.15 & $+0.008$ (0.79) & $+0.008$ (0.81) & 0.34 \\
+0.20 & $+0.009$ (0.76) & $+0.011$ (0.80) & 0.36 \\
+0.30 & $+0.006$ (0.62) & $+0.004$ (0.58) & 0.50 \\
+\bottomrule
+\end{tabular}
+\end{table}

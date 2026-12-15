@@ -1,22 +1,22 @@
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{IPCW survival sensitivity on horizon-evaluable Test (models frozen; same holdout fit as the main analysis). Complete-case (CC) $\Delta\mathrm{NLL}$ CIs are synchronized with Table~\ref{tab:clinical_delta}; IPCW columns reweight by $w_i{=}1/\widehat G(\min(T_i,\tau))$ with Kaplan--Meier censoring survival $\widehat G$ fit on non-Test raw patients (including early-censored). Effective sample size $\mathrm{ESS}{=}(\sum w_i)^2/\sum w_i^2$ and $w_{\max}$ are reported in the cohort stub. $\Delta\mathrm{NLL}$ is method$-$ref (negative $=$ better than ref). \textbf{CRR-Boot (primary $\gamma{=}0.01$)} equals ref when the gate refuses; the $\gamma{=}0$ CRR sensitivity coincides with uncapped \SRR\ on METABRIC and is omitted. (METABRIC: ESS${=}$330/330 ($w_{\max}{=}1.02$); TCGA-BRCA: ESS${=}$37/41 ($w_{\max}{=}1.19$).)}
+\caption{IPCW NLL/Brier on locked horizon-evaluable Test (models frozen). Censoring survival $\widehat G$ is fit on \emph{all} raw non-Test patients (including pre-horizon-censored). For METABRIC, Test exclusion for $\widehat G$ also removes the 30 grafted pre-horizon-censored Test assignees used in the IPCW decision-curve tables. Losses use mean-normalized weights among evaluable cases; $w_{\max}^{\mathrm{raw}}=\max 1/\widehat G$ is reported for scale comparability with the DCA tables. TCGA shows large IPCW level shifts because censoring survival near the horizon is low ($\bar G$ small) and $w_{\max}^{\mathrm{raw}}{=}4.77$ is large; ESS remains $37/41$ (not a low-ESS problem), but absolute NLL/Brier still move sharply under reweighting. I-SPY1 is repeated-CV and is reported complete-case only.}
 \label{tab:ipcw_sens}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{llcccccc}
 \toprule
 Cohort & Method & NLL (CC) & NLL (IPCW) & Brier (CC) & Brier (IPCW) & $\Delta$NLL (CC) & $\Delta$NLL (IPCW) \\
 \midrule
-METABRIC (ESS=330, $w_{\max}$=1.02) & Ref & 0.600 & 0.586 & 0.192 & 0.187 & --- & --- \\
- & CRR-Boot (primary $\gamma{=}0.01$) & 0.600 & 0.586 & 0.192 & 0.187 & 0.000 [0.000,0.000] & 0.000 [0.000,0.000] \\
- & SRR uncapped & 0.606 & 0.592 & 0.195 & 0.190 & 0.006 [-0.017,0.029] & 0.006 [-0.020,0.029] \\
- & Stacking & 0.561 & 0.548 & 0.188 & 0.183 & -0.039 [-0.117,0.008] & -0.038 [-0.114,0.007] \\
+METABRIC (ESS=330/330; $w_{\max}^{\mathrm{raw}}=1.11$, $w_{\max}^{\mathrm{norm}}=1.02$) & Ref & 0.600 & 0.588 & 0.192 & 0.188 & --- & --- \\
+ & CRR-Boot (primary $\gamma{=}0.01$) & 0.600 & 0.588 & 0.192 & 0.188 & 0.000 [0.000,0.000] & 0.000 [0.000,0.000] \\
+ & SRR uncapped & 0.606 & 0.594 & 0.195 & 0.190 & 0.006 [-0.017,0.030] & 0.006 [-0.020,0.028] \\
+ & Stacking & 0.561 & 0.550 & 0.188 & 0.183 & -0.039 [-0.118,0.007] & -0.038 [-0.115,0.007] \\
 \midrule
-TCGA-BRCA (ESS=37, $w_{\max}$=1.19) & Ref & 0.532 & 0.343 & 0.180 & 0.101 & --- & --- \\
+TCGA-BRCA (ESS=37/41; $w_{\max}^{\mathrm{raw}}=4.77$, $w_{\max}^{\mathrm{norm}}=1.19$) & Ref & 0.532 & 0.343 & 0.180 & 0.101 & --- & --- \\
  & CRR-Boot (primary $\gamma{=}0.01$) & 0.532 & 0.343 & 0.180 & 0.101 & 0.000 [0.000,0.000] & 0.000 [0.000,0.000] \\
- & SRR uncapped & 0.602 & 0.405 & 0.206 & 0.123 & 0.070 [0.006,0.163] & 0.061 [0.008,0.144] \\
- & Stacking & 0.608 & 0.410 & 0.207 & 0.123 & 0.076 [0.006,0.171] & 0.066 [0.011,0.138] \\
+ & SRR uncapped & 0.602 & 0.405 & 0.206 & 0.123 & 0.070 [0.006,0.166] & 0.061 [0.008,0.144] \\
+ & Stacking & 0.608 & 0.410 & 0.207 & 0.123 & 0.076 [0.010,0.170] & 0.066 [0.011,0.138] \\
 \bottomrule
 \end{tabular}}
 \end{table}

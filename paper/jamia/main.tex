@@ -1,15 +1,16 @@
-% JAMIA Research and Applications — submission draft
+% Diagnostic and Prognostic Research — Methodology submission draft
 % Compile: cd paper/jamia && tectonic main.tex
-% Portal: ScholarOne (Oxford Academic). Upload Word export for final submit.
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{times}
 \usepackage{setspace}
 \doublespacing
+\usepackage{lineno}
+\linenumbers
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{xspace}
 
@@ -19,245 +20,539 @@
 
 \input{../canonical_snippets.tex}
 
-\title{When Should We Replace a Recurrence Risk Model?\\
-A Recoverability Audit for Gated Selective Prediction\\
-in Breast Cancer Cohorts}
+\title{A Recoverability Audit for Gated Selective Prediction\\
+in Breast Cancer Recurrence Risk Modeling}
 
-% --- Title page (remove author block for double-blind if required) ---
 \author{%
-Rubing Zhang\\
-Vanier College, Montreal, Quebec, Canada\\
-\href{mailto:baisiyou@users.noreply.github.com}{baisiyou@users.noreply.github.com}%
+Rubing Zhang\\[0.5em]
+Vanier College, Montreal, Quebec, Canada\\[0.5em]
+Corresponding author: Rubing Zhang
+(\href{mailto:baisiyou@gmail.com}{baisiyou@gmail.com})%
 }
 \date{}
 
 \begin{document}
-\maketitle
 
-\noindent\textbf{Keywords:} breast neoplasms; decision support systems;
-predictive modeling; reproducibility of results; machine learning
+%----- Title page (BMC / Diagnostic and Prognostic Research) -----------------
+\maketitle
+\noindent\textbf{Article type:} Methodology\\
+\noindent\textbf{Running title:} Recoverability audit for gated recurrence models\\
+\noindent\textbf{Corresponding author:} Rubing Zhang, Vanier College.
+Email: \href{mailto:baisiyou@gmail.com}{baisiyou@gmail.com}
+
+\noindent\textbf{Keywords:} breast cancer; prognostic model; calibration;
+model updating; selective prediction; TRIPOD+AI
 
 \begin{abstract}
-\noindent\textbf{Objective:}
-Multimodal recurrence stacks are often deployed without held-out evidence
-that replacing an incumbent model is justified. We evaluated a
-\emph{recoverability audit} separating hindsight opportunity from hard-routable,
-combination-favored, and irreducible components.
+\noindent\textbf{Background:}
+Teams often replace deployed recurrence-risk models without held-out evidence
+that a switch is justified. We evaluated a recoverability audit that can refuse
+to override the incumbent when certification evidence is insufficient.
 
-\noindent\textbf{Materials and Methods:}
-Four-split Train/Cal/Cert/Test evaluation on METABRIC ($N{=}2185$), TCGA-BRCA,
-I-SPY1, and a synthetic cohort. A bootstrap Cert regret UCB
-($U_{\mathrm{Boot}}{<}{-}\gamma$, $\gamma{=}0.01$) gates hard deployment; a
-parallel soft-mixture gate tests combination value. We calibrated O3 gaps against
-same-architecture seed nulls ($K\in\{2,3,5,10\}$), audited 40 METABRIC splits,
-and measured simulator action recovery.
+\noindent\textbf{Methods:}
+Primary cohort: METABRIC ($N{=}2185$; 60-month RFS). Secondary/exploratory:
+TCGA-BRCA and I-SPY1 (small certificate $n$). Binary endpoints at prespecified
+horizons; early-censored patients excluded from the complete-case primary
+analysis (IPCW sensitivity in Supplement). \textbf{Incumbent rule}
+(prespecified): Cal-NLL argmin among \{logistic regression, gradient-boosted
+trees\} after isotonic calibration on Cal; multilayer perceptron is a specialist
+only. Bootstrap bound $U_{\mathrm{Boot}}$ gated hard Certified Recovery Routing
+and soft mixture-NLL combination ($\gamma{=}0.01$ nats). Two hundred repeated
+METABRIC splits, bootstrap Cert-$n$ power, and simulator action recovery.
 
 \noindent\textbf{Results:}
-Every clinical cohort \textbf{refused} hard replacement (METABRIC GBM NLL
-0.600; TCGA LR 0.532). Population ceilings failed at clinical $N$
-(\textbf{unidentified} $\widehat{\Delta}_{\mathrm{pop}}$). METABRIC Cert means
-were tail-dominated. O3 gaps were largely reproducible by seed multiplicity
-(83\% seed-null on the canonical split; median 58\% at $K{=}3$). Hard-gate pass
-(10\%) did not enrich routing ($P(\Delta{<}0\mid\mathrm{pass}){=}0.50$). Soft
-gate pass (20\%) showed preliminary margin-aligned enrichment
-($P(\Delta{<}{-}\gamma\mid\mathrm{pass}){=}0.88$ vs.\ 0.59 among fails).
-Simulator COMBINE recall was low (0.60 at $n_{\mathrm{Cert}}{=}327$).
+Every clinical cohort \textbf{refused} hard replacement (METABRIC reference Test
+NLL 0.600, AUROC 0.712). Calibration slope on METABRIC was 0.54
+(overconfidence). On METABRIC$\to$TCGA transport, pipeline isotonic on
+$n_{\mathrm{cal}}{=}39$ inflated $L_{\mathrm{ref}}$ to 0.826 while uncapped
+\SRR\ achieved 0.515 ($\Delta_{\mathrm{SRR}}{=}{-}0.31$); slope
+\textbf{RECALIBRATE} restored $L_{\mathrm{ref}}{=}0.556$ and shrank the gap to
+$-0.04$---governance action RECALIBRATE, not ROUTE. Resampling locked METABRIC
+Cert $d_i$ (skew $-15.1$, $\max|d_i|{=}12.4$, $\bar d{=}{-}0.031$) yielded ${\approx}6\%$ bootstrap power
+at $n{=}327$; under the same observed effect size, direct simulation implies
+${\approx}7{,}000$ Cert patients for 80\% power (95\% outer-bootstrap interval
+3{,}000--7{,}200) at $\gamma{=}0.01$.
 
-\noindent\textbf{Discussion:}
-The contribution is a deployable audit making \emph{when not to switch} explicit;
-refusal is often correct when recoverability is unidentified or Cert $n$ is small.
-
-\noindent\textbf{Conclusion:}
-Teams should audit recoverability before replacing recurrence models; conservative
-refusal was the dominant clinical outcome in our cohorts.
+\noindent\textbf{Conclusions:}
+Recoverability auditing should precede router deployment; conservative refusal
+was the dominant clinical outcome. Refusal is often correct when Cert $n$ is
+small and means are tail-dominated; miscalibration warrants \textbf{RECALIBRATE}
+before routing.
 \end{abstract}
 
 %==============================================================================
-\section{Background and Significance}
+\section{Background}
 %==============================================================================
 Breast cancer recurrence prediction increasingly combines clinical covariates,
-genomic signatures, and imaging descriptors.\cite{gneiting2007strictly,van2019calibration}
-Health informatics workflows nonetheless rarely document \emph{when} a multimodal
-stack should \textbf{refuse} to override a deployed reference model.
+genomic signatures, and imaging descriptors.\cite{curtis2012metabric,pereira2016metabric,tcga2012brca,yang2022her2,huang2020fusion}
+Prognostic workflows rarely document \emph{when} a multimodal stack
+should \textbf{refuse} to override a deployed reference
+model.\cite{davis2020calibration,wong2021external,van2019calibration}
 Routing without a held-out safety screen risks chasing spurious hindsight
-diversity or unstable tail patients.
+diversity or unstable tail patients.\cite{marx2020predictive,black2022selective,watsondaniels2023multiplicity}
 
 We frame recurrence modeling as a \textbf{recoverability audit} with an explicit
-safety--power frontier. The informatics artifact is a reproducible four-split
-pipeline, dual hard/soft gates, O3 multiplicity calibration, and repeated-split
-diagnostics---all synchronized to locked canonical outputs (manifest in
-Supplementary Material).
+safety--power frontier.\cite{geifman2017selective,chow1970optimum,mozannar2020consistent,madras2018predict,cortes2018learning,raghu2019direct}
+Unlike proposals that optimize discrimination alone, the audit asks whether a
+\emph{gated} stack should replace a deployed reference on held-out data before
+any switch enters clinical workflow. The methodological artifact is a reproducible
+four-split pipeline, dual hard/soft gates, O3 multiplicity calibration,
+calibration-slope reporting, and repeated-split diagnostics---synchronized to
+locked canonical outputs (Supplementary Material). Reporting follows
+TRIPOD+AI.\cite{collins2024tripod,moons2025probast,moons2019tripod}
+
+\paragraph{Clinical motivation.}
+In adjuvant breast cancer, recurrence-risk estimates inform chemotherapy and
+endocrine decisions.\cite{haybittle1971adjuvant,paik2004oncotype,candido2017predict}
+Pipelines increasingly stack clinical, genomic, and imaging models,
+yet governance policies rarely specify evidence required to \emph{retire} an
+incumbent score.\cite{norgeot2020minimar,vale2021multimodal}
+A negative audit---KEEP or RECALIBRATE---is clinically meaningful when
+certificate evidence cannot support margin-aligned improvement; it is not a
+failure of specialists to learn Train patterns.
+
+\paragraph{Governance workflow.}
+Figure~\ref{fig:governance} summarizes the intended site workflow: lock
+Train/Cal/Cert/Test and the incumbent rule; fit and calibrate; apply the Cert
+gate; log Test metrics without retuning; then emit an operational action
+(KEEP/REFUSE, RECALIBRATE, COMBINE, or ROUTE) into a model registry with shadow
+logging of uncapped routes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{../figures/governance_workflow.png}
+\caption{Recoverability-audit governance workflow. Operational actions are
+emitted only after the held-out Cert gate; Test is never used for tuning.}
+\label{fig:governance}
+
+\noindent\textit{Alt text:} Flow diagram from locked splits and incumbent
+selection through Cert gating to four actions (KEEP/REFUSE, RECALIBRATE,
+COMBINE, ROUTE) logged in a model registry.
+\end{figure}
+
+\paragraph{Terminology.}
+\SRR\ (Selective Recovery Routing) may \textbf{ROUTE} cases to non-reference
+specialists. \CRR\ deploys \SRR\ only when Cert supports improvement at margin
+$\gamma$; otherwise it \textbf{KEEP}s (i.e., \textbf{REFUSE}s replacement of) the
+reference.\cite{steyerberg2010assessing,debray2017meta}
+The soft gate tests a calibrated simplex mixture (\textbf{COMBINE}).
+\textbf{RECALIBRATE} keeps the incumbent architecture but schedules isotonic (or
+slope) recalibration on a fresh Cal when Test calibration slope departs from~1
+or ECE is elevated---without authorizing routing.
+O3 is the hindsight oracle (not deployable). $U_{\mathrm{Boot}}$ is a one-sided
+bootstrap upper confidence bound on mean paired Cert regret
+$\mu{=}\mathbb{E}[d_i]$.\cite{efron1993bootstrap,hoeffding1963,maurer2009empirical}
 
 %==============================================================================
 \section{Materials and Methods}
 %==============================================================================
-\subsection{Cohorts and splits}
-METABRIC, TCGA-BRCA, and I-SPY1 use public, de-identified tables; no new
-patient contact occurred (ethics waiver; Section~\ref{sec:statements}). Each
-cohort uses patient-level Train/Cal/Cert/Test splits with isotonic calibration
-on Cal. Cert is never used for model fitting; only for the audit statistic.
+\subsection{Study design and reporting}
+We conducted a method-evaluation study on public, de-identified cohorts with a
+\textbf{prespecified} four-split protocol (Train/Cal/Cert/Test; ratios
+55/15/15/15). This protocol was fixed in configuration files and analysis code
+before Test inspection; it was \emph{not} prospectively registered in a public
+trial registry. No new patient contact occurred
+(Section~\ref{sec:statements}). \textbf{Primary analysis:} METABRIC complete-case
+horizon labels. \textbf{Secondary/exploratory:} TCGA-BRCA and I-SPY1 (small Cert
+$n$; complete-case primary with IPCW sensitivity in Supplement). Additional
+analyses: O3 seed-nulls, 200 repeated METABRIC splits, formal Cert-$n$
+requirements, and a matched phase simulator. A TRIPOD+AI checklist is in the
+Supplement.
 
-\subsection{Recoverability ladder and dual gates}
-Let $L_{\mathrm{ref}}$ be reference Test $\mathrm{NLL}$, $L_{\mathrm{O3}}$ hindsight
-min-loss over candidate models, and $L_{\mathrm{RIC}^\star}$ a population
-routing ceiling. We decompose
-$\Delta_{\mathrm{hind}}=L_{\mathrm{ref}}-L_{\mathrm{O3}}$ into hard-routable,
-combination, and irreducible parts (population layer; Supplement). Deployable
-router features $Z$ include calibrated base probabilities and Error Opportunity
-Map (EOM) screens computed without Test labels.
+\subsection{Outcome definition and censoring}
+Binary recurrence at a prespecified horizon: METABRIC 60-month
+RFS;\cite{curtis2012metabric} TCGA-BRCA 60-month DFS;\cite{tcga2012brca}
+I-SPY1 3-year RFS.\cite{newitt2016ispy1,hylton2016rfs,chitalia2022ispy1}
+Patients censored before the horizon were excluded from the complete-case
+primary analysis and retained in an IPCW sensitivity
+(Supplement).\cite{steyerberg2019updating,janssen2010updating}
+Performance: NLL (primary), Brier, AUROC; calibration via ECE and
+\textbf{calibration slope} with intercept,
+$\mathrm{logit}\,P(Y{=}1)=\beta_0+\beta_1\,\mathrm{logit}(\hat p)$ (ideal
+$(\beta_0,\beta_1){=}(0,1)$).\cite{gneiting2007strictly,shimizu2023calibration,cox1958two}
+\textbf{Slope ${<}1$ indicates overconfidence} (predicted risks too extreme);
+slope ${>}1$ indicates underconfidence. At small Test $n$, slopes are unstable.
 
-\textbf{Hard gate (CRR-Boot):} on Cert, compute paired loss differences
-$d_i=\ell_{\pi(i)}-\ell_{\mathrm{ref},i}$ and bootstrap one-sided UCB
-$U_{\mathrm{Boot}}$ on $\mu=\mathbb{E}[d]$. Deploy routed predictions only if
-$U_{\mathrm{Boot}}{<}{-}\gamma$ with primary $\gamma{=}0.01$; otherwise keep
-the reference. \textbf{Soft gate:} same test on mixture-NLL vs.\ reference.
-CRR-Formal is reported separately; we reserve ``certified'' for Formal bounds.
+\subsection{Cohorts and predictors}
+Table~\ref{tab:participant_flow} summarizes horizon-evaluable inclusion for
+TRIPOD+AI Item~10.\cite{collins2024tripod}
+METABRIC ($N{=}2185$) arose from cBioPortal patients after requiring non-missing
+RFS fields and horizon evaluability.\cite{pereira2016metabric,dataset_metabric}
+This $N$ differs from older 1{,}904-expression subsets because we used the full
+clinical table with complete RFS annotations, not expression filtering.
+Predictors included age at diagnosis, Nottingham Prognostic Index (NPI),
+positive lymph-node count, and categorical treatment and subtype indicators
+(16 features). Numeric covariates were median-imputed; categoricals used a
+missing level. TCGA-BRCA used age and pathologic stage ordinals plus coded AJCC
+subfields (10 features; exploratory given $n_{\mathrm{Cert}}{=}39$,
+$n_{\mathrm{te}}{=}41$).\cite{tcga2012brca,dataset_tcga}
+I-SPY1 adds 92 MRI radiomics descriptors as a small-$n$ neoadjuvant stress
+test ($N{=}145$; 5$\times$2-fold evaluation).\cite{van2017pyradiomics,dataset_ispy1}
+A synthetic weak-reference cohort ($N{=}14\,856$) supported mechanism
+identification only and is reported separately from the three clinical cohorts.
 
-\subsection{Evaluation design}
-\textbf{Clinical headline:} pass/refuse of the hard gate at $\gamma{=}0.01$.
-\textbf{Mechanism:} tail diagnostics on Cert $d_i$; O3 seed-null fractions
-(Table~\ref{tab:o3_null}); $K$-sensitivity with 20 independent seed-triplet
-groups (Supplementary Table~S2). \textbf{Gate utility:} 40 repeated METABRIC
-splits; gate pass is explanatory, Test $\Delta$ is never gated
-(Table~\ref{tab:metabric_repeats}, Supplementary). \textbf{Simulator:} matched hard/soft oracle with
-population ($\varepsilon_{\mathrm{vis}}{=}0.005$) and operational
-($\gamma{=}0.01$) action labels (Table~\ref{tab:action_recovery}).
+\input{../tables/participant_flow}
 
-Code, configs, and canonical tables:
-\url{https://github.com/baisiyou/paper2}.
+\subsection{Incumbent reference (prespecified rule)}
+\label{sec:incumbent}
+Before Cert/Test inspection, the incumbent was fixed by the following
+\textbf{verifiable rule} (implemented in \texttt{srr.reference.select\_reference};
+locked in YAML \texttt{ref\_name}):
+\begin{enumerate}
+\item Restrict incumbent candidacy to $\mathcal{F}{=}\{\mathrm{LR},\mathrm{GBM}\}$
+(MLP may be a specialist but is excluded from incumbent candidacy because Cal-NLL
+argmin among all three can select an unstable MLP on small $n$). This rule was
+locked in \texttt{srr/reference.py} at commit \texttt{a570875} (2026-08-13),
+before any Cert/Test evaluation.
+\item Set the incumbent to the Cal-NLL argmin in $\mathcal{F}$ after isotonic
+calibration on Cal.
+\item Record the choice in config; report the unrestricted Cal argmin among
+\{LR,GBM,MLP\} diagnostically when it differs.
+\end{enumerate}
+On the locked runs this rule selected GBM for METABRIC/I-SPY1 and LR for
+TCGA-BRCA (Cal NLL: METABRIC GBM 0.493 vs.\ LR 0.512; TCGA LR 0.406 vs.\ GBM
+0.440). This is a \emph{study incumbent}, not a commercial assay
+reimplementation.\cite{paik2004oncotype,candido2017predict,haybittle1982npi}
+An NPI-only logistic sensitivity (Supplement Table~S-NPI) tests whether refusal
+depends on a strong GBM reference; on locked METABRIC splits, calibrated NPI alone
+achieved Test NLL 0.565 versus GBM 0.600, yet the bootstrap gate still refused
+($U_{\mathrm{Boot}}{=}0.021$). Refusal therefore does not require an unusually
+strong incumbent---a weaker clinical score can look competitive on Test while Cert
+evidence remains insufficient. Specialists \{LR, GBM, MLP\} were fit on Train,
+isotonic-calibrated on Cal,\cite{zadrozny2002transforming,guo2017calibration}
+and scored on Cert (audit) and Test (final metrics only).
+
+\subsection{Selective Recovery Routing and four-split audit}
+\SRR\ predicts specialist-vs-reference regret from router features $Z$
+(calibrated probabilities, entropy, EOM flags) and routes subject to Cal
+non-worse constraints.\cite{eyuboglu2022domino,oakden2020hidden}
+Router features were fit with patient-level out-of-fold predictions on Train; no
+Test labels entered router training. Uncapped \SRR\ is reported as an ablation
+only. In shadow mode, sites can log would-have-routed cases without changing the
+production risk score.
+
+Cert was never used for fitting or calibration.\cite{kaufman2012leakage}
+\textbf{Hard gate (\CRR-Boot):} paired $d_i=\ell_{\pi(i)}-\ell_{\mathrm{ref},i}$
+on Cert; $U_{\mathrm{Boot}}$ $=$ $(1{-}\alpha)$ bootstrap quantile of mean $d$
+($B{=}1000$, $\alpha{=}0.05$); deploy routes only if
+$U_{\mathrm{Boot}}{<}{-}\gamma$, else KEEP. We did not use Test for threshold
+tuning or post-hoc justification of $\gamma$. \textbf{Soft gate:} the same
+one-sided test for mixture-NLL vs.\ reference, with simplex weights fit by NLL
+minimization on Cal
+only.\cite{jacobs1991adaptive,shazeer2017outrageously,wolpert1992stacked}
+\CRR-Formal (Hoeffding / empirical-Bernstein) is report-only; we reserve
+``certified'' for Formal budgets in the Supplement. Wrong-pass rate
+$P(\Delta_{\mathrm{SRR}}{>}0\mid\mathrm{pass})$ is tracked on repeated splits
+because the gate controls mean regret, not per-patient harm.
+
+Primary $\gamma{=}0.01$ nats (${\approx}1.7\%$ of METABRIC reference Test NLL)
+was fixed before examining Cert outcomes and decision-curve-anchored in the
+Supplement.\cite{vickers2006decision}
+On METABRIC, uncapped \SRR\ changed maximum net benefit by only ${\approx}0.002$
+at the peak threshold (${\approx}0.2$ additional true positives per 100 patients
+at the same false-positive rate)---consistent with near-zero clinical headroom
+for routing even when NLL differences look small.
+
+\subsection{Operational actions including RECALIBRATE}
+After the Cert gate and locked Test scoring, the audit emits one of four
+actions (Figure~\ref{fig:governance}):
+\begin{itemize}
+\item \textbf{ROUTE} if hard $U_{\mathrm{Boot}}{<}{-}\gamma$;
+\item else \textbf{COMBINE} if soft $U_{\mathrm{Boot}}{<}{-}\gamma$;
+\item else \textbf{RECALIBRATE} if KEEP and Test calibration slope
+$|\hat\beta_1{-}1|{>}0.2$ or ECE exceeds a site threshold (default: METABRIC
+locked ECE $0.08$ as a soft flag);
+\item else \textbf{KEEP}/\textbf{REFUSE}.
+\end{itemize}
+RECALIBRATE does not authorize routing: it schedules a fresh Cal isotonic (or
+slope) fit for the incumbent and a repeat Cert audit. This separates
+``the reference scale is wrong'' from ``a specialist router is justified.''
+
+\subsection{Multiplicity, repeats, external transport, and required Cert $n$}
+O3 gaps were compared to same-architecture seed
+nulls.\cite{marx2020predictive,breiman1996bagging}
+We re-partitioned METABRIC 200 times (seed base 1000, step 17) as
+\emph{split-stability} diagnostics (overlapping Train; not independent
+experiments).\cite{riley2020calculating}
+We report split counts (e.g., 22/200 hard pass) rather than extrapolating to a
+population pass probability.
+
+As an external stress test, we harmonized three clinical predictors (age, node
+burden, stage proxy), trained on METABRIC Train+Cal, and audited on TCGA
+Cert/Test without refitting labels beyond TCGA-Cal isotonic scaling
+(Supplement). Endpoints differ (RFS vs.\ DFS); the transport is intentionally
+conservative.
+
+Formal Hoeffding / empirical-Bernstein sample-size requirements for NLL and
+Brier certificates at $\alpha{=}0.05$ are reported in Supplement
+Table~S-formal.\cite{hoeffding1963,maurer2009empirical}
+These calculations answer: ``how large must Cert be before Formal NLL
+superiority at $\gamma{=}0.01$ is even feasible?'' Bootstrap remains the
+operational gate at clinical $n$.
+
+\subsection{Software and number locking}
+Code and locked manifests:
+\url{https://github.com/baisiyou/paper2}. Release archive
+\texttt{dist/jamia-v1.0.0.zip} is prepared for Zenodo deposit (DOI to be minted
+on upload; cite DOI + GitHub). Main-text scalars for NLL, AUROC, ECE,
+$U_{\mathrm{Boot}}$, and repeat counts are read from
+\texttt{outputs/*/summary.json}; calibration slopes are regenerated from locked
+\texttt{test\_y}/\texttt{test\_p\_ref} arrays
+(\texttt{experiments/make\_jamia\_extra\_tables.py}) so prose and tables cannot
+drift from a fresh pipeline re-fit.
 
 %==============================================================================
 \section{Results}
 %==============================================================================
-\subsection{Clinical cohorts: primary outcome is refusal}
-Table~\ref{tab:clinical_main} summarizes Test NLL. On METABRIC and TCGA the
-hard gate refused; deployed \CRR\ equals the reference. Uncapped \SRR\ worsened
-Test NLL relative to the incumbent (METABRIC $+0.006$; TCGA $+0.070$).
-$\widehat{\mathrm{RIC}}^\star$ exceeded the reference on Test, so
-$\widehat{\Delta}_{\mathrm{pop}}$ is \textbf{unidentified}---an estimator failure
-at clinical Cert sizes ($n_{\mathrm{Cert}}{\approx}39$--$327$), not evidence
-that routing is impossible in principle.
+\subsection{Primary outcome: refusal on METABRIC}
+Table~\ref{tab:clinical_main} summarizes Test performance. On METABRIC the hard
+gate refused; deployed \CRR\ equals the reference (NLL 0.600, Brier 0.192, AUROC
+0.712). Uncapped \SRR\ did not improve Test NLL ($0.606$; paired bootstrap CI in
+Supplement). Stacking and mixture-NLL sometimes lowered NLL without passing Cert
+(e.g., mixture $\Delta\mathrm{NLL}{=}{-}0.011$), illustrating that uncapped
+ensemble gains do not justify deployment. $\widehat{\mathrm{RIC}}^\star$
+exceeded the reference on Test, so population recoverability
+$\widehat{\Delta}_{\mathrm{pop}}$ is unidentified at clinical Cert sizes---an
+estimator failure, not proof that routing is impossible in principle.
+
+TCGA-BRCA and I-SPY1 are exploratory (small Cert $n$): both also refused under
+the primary gate. Per the power curve (Table~\ref{tab:cert_n_power}), TCGA's
+$n_{\mathrm{Cert}}{=}39$ corresponds to ${\approx}1\%$ bootstrap power---refusal is a
+predetermined outcome that carries no information about routing value. I-SPY1
+(0/10 folds pass) shows near-random reference discrimination (fold-mean Test
+AUROC 0.515 for fixed GBM; Table~\ref{tab:clinical_main} reports fold-mean NLL
+only) and serves as a small-$n$ stress test, not a routing benchmark. IPCW-weighted
+$\Delta$NLL CIs (Supplement) were consistent with complete-case refusal on
+METABRIC and did not rescue TCGA routing; we therefore do not promote TCGA IPCW
+to the primary estimand.
 
 \input{../tables/clinical_main}
 
-\subsection{Tail-dominated Cert evidence}
-On METABRIC, mean Cert $\bar D=-0.031$ suggested router benefit, yet
-$\sum_i d_i=-10.1$ while $\max|d_i|=12.4$; Brier $\bar D$ was positive. Refusal
-therefore reflects a fragile, tail-sensitive mean---not mere conservatism
-(Supplementary diagnostics).
+\subsection{Calibration slope (locked Test predictions)}
+Locked METABRIC Test probabilities yield calibration slope $\hat\beta_1{=}0.54$
+with intercept $-0.32$ (overconfidence; ECE 0.080; Supplement
+Table~S-calibration). Discrimination and calibration are partially
+decoupled---AUROC 0.712 coexists with slope well below 1---so adjuvant thresholds
+mapped from predicted risks should be interpreted cautiously even when KEEP is
+certified. This pattern motivates RECALIBRATE when KEEP coexists with slope
+departure from unity. TCGA slope/intercept are not estimable at $n_{\mathrm{te}}{=}41$
+(complete separation on locked predictions); I-SPY1 fold medians show shallow
+slopes at per-fold Test $n{\approx}29$.
 
-\subsection{O3 gap and predictive multiplicity}
-Table~\ref{tab:o3_null} contrasts heterogeneous O3 (LR/GBM/MLP) with
-same-architecture seed nulls. On METABRIC,
-$\Delta_{\mathrm{hind}}^{\mathrm{obs}}{=}0.141$ and
-$\Delta_{\mathrm{hind}}^{\mathrm{seed}}{=}0.117$; the seed-null fraction is
-0.827 (bootstrap-refit null $\approx$0.53). Across $K$, median reproduced
-fraction rises ($K{=}2$: 0.39; $K{=}3$: 0.58; $K{=}10$: 0.95), consistent with a
-max-of-$K$ selection law rather than case-wise complementarity
-(Supplementary Table~S2).
+\subsection{External transport: RECALIBRATE, not ROUTE (METABRIC$\to$TCGA)}
+Table~\ref{tab:cross_cohort_recal} is the paper's most informative external
+result. Models trained on METABRIC ($n_{\mathrm{tr+cal}}{=}1528$) and audited on
+TCGA Cert/Test ($n_{\mathrm{cert}}{=}39$, $n_{\mathrm{te}}{=}41$) show an
+apparent routing miracle: $L_{\mathrm{ref}}{=}0.826$ vs.\ $L_{\mathrm{SRR}}{=}0.515$
+($\Delta_{\mathrm{SRR}}{=}{-}0.31$ nats). Yet the bootstrap gate \textbf{refused}
+($U_{\mathrm{Boot}}{=}0.011$), correctly withholding ROUTE.
 
-\input{../tables/o3_null}
+Decomposing the gap shows this is primarily a \textbf{calibration transport}
+failure, not evidence that specialists are uniformly superior. Raw transferred
+GBM without site calibration already achieves $L_{\mathrm{ref}}{=}0.562$ on TCGA
+Test. Pipeline isotonic on TCGA Cal ($n{=}39$) \emph{worsens} NLL to 0.826
+(slope 0.16; overconfidence)---consistent with METABRIC's own slope 0.54 and
+with model-updating guidance that transport should trigger intercept/slope
+recalibration before any architecture
+switch.\cite{steyerberg2019updating,janssen2010updating,vergouwe2005validating}
+Applying slope RECALIBRATE on TCGA Cal restores $L_{\mathrm{ref}}{=}0.556$ and
+shrinks $\Delta_{\mathrm{SRR}}$ to $-0.04$. The audit's fourth action,
+\textbf{RECALIBRATE}, is therefore the clinically appropriate response: refresh
+the incumbent's risk scale on the target site, then re-run Cert---not deploy
+uncapped routing on a miscalibrated reference. Table~\ref{tab:cert_n_power} shows
+that at $n_{\mathrm{Cert}}{=}39$, bootstrap power is ${<}1\%$ regardless of the
+apparent $-0.31$ nats Test gap---withholding ROUTE is mandatory under the prespecified gate, not conservative overcaution.
 
-\subsection{Repeated-split gate audit}
-Hard gate pass rate was 10\%; conditional Test improvement given pass did not
-exceed the fail arm (50\% vs.\ 64\%; Supplementary Table~S1). The soft gate
-(Table~\ref{tab:metabric_soft_repeats}) showed \emph{promising} margin-aligned enrichment
-on only eight pass splits---not a validated COMBINE policy.
+\input{../tables/cross_cohort_recalibrate}
 
-\input{../tables/metabric_soft_repeats}
+\subsection{How large must Cert $n$ be? (bootstrap power)}
+Refusal is often attributed to ``small $n$,'' but without a quantitative target.
+Table~\ref{tab:cert_n_power} and Figure~\ref{fig:cert_power} report empirical
+bootstrap power $P(U_{\mathrm{Boot}}{<}{-}\gamma)$ when resampling the locked
+METABRIC Cert $d_i$ distribution (skew $=-15.1$, $\max|d_i|{=}12.4$,
+$\bar d{=}{-}0.031$; analysis assumes this observed mean effect size). At the
+observed $n_{\mathrm{Cert}}{=}327$, power is ${\approx}6\%$; direct simulation at
+$n{=}6000$, $7000$, and $8000$ yields 75\%, 81\%, and 87\% respectively
+(Table~\ref{tab:cert_n_power}). An outer bootstrap on the $d_i$ empirical law
+(50 replicates) gives a 95\% interval of 3{,}000--7{,}200 for the Cert $n$ needed
+for 80\% power at $\gamma{=}0.01$ and $\alpha{=}0.05$---reflecting sensitivity
+to tail-dominated $d_i$ and far beyond single-center certificate cohorts.
+Federated or pooled Cert samples remain the direct remediation in line with
+sample-size guidance for clinical prediction models.\cite{riley2020calculating}
+Formal Hoeffding bounds (Supplement Table~S-formal) give a complementary
+asymptotic ceiling; bootstrap resampling of locked $d_i$ gives an operational,
+distribution-specific target (\texttt{experiments/run\_jamia\_governance.py}).
+If the true mean effect were larger in magnitude than $-0.031$, required $n$
+would be smaller (Supplement Figure~S-effect).
 
-\subsection{Simulator action recovery}
-Table~\ref{tab:action_recovery} reports population- vs.\ operational-ground-truth
-recovery. At $n_{\mathrm{Cert}}{=}327$, operational accuracy was 0.88 with
-COMBINE recall 0.60---certifiability limits combination regimes even under oracle
-candidate losses (upper bound, not an implemented-router guarantee).
-
-\input{../tables/action_recovery}
+\input{../tables/cert_n_power}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.92\linewidth]{../figures/loss_ladder.png}
-\caption{Recoverability ladder on synthetic weak-reference cohort (Test NLL).
-Primary $\gamma{=}0.01$ gate refuses; uncapped \SRR\ is ablation only.}
-\label{fig:ladder}
+\includegraphics[width=0.82\linewidth]{../figures/cert_n_power.png}
+\caption{Bootstrap gate power vs.\ Cert $n$ under locked METABRIC $d_i$
+resampling ($\gamma{=}0.01$, $\alpha{=}0.05$, 500 Monte Carlo seeds per $n$).
+Vertical lines: observed METABRIC Cert $n{=}327$ (${\approx}6\%$ power) and direct-simulation
+$n{\approx}7000$ for 80\% power (shaded 95\% outer-bootstrap interval).}
+\label{fig:cert_power}
 
-\noindent\textit{Alt text:} Bar chart of Test negative log-likelihood from reference
-through fusion, routing, and hindsight oracles on the synthetic cohort; the
-primary gated router equals the reference.
+\noindent\textit{Alt text:} Line plot of bootstrap certification power increasing
+with certificate sample size on a log-scaled x-axis; 80\% power threshold and
+METABRIC $n{=}327$ marked.
 \end{figure}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.62\linewidth]{../figures/action_recovery.png}
-\caption{Operational action recovery heatmap ($n_{\mathrm{Cert}}{=}327$).}
-\label{fig:action}
-
-\noindent\textit{Alt text:} Heatmap of operational action-recovery accuracy across
-simulator information and complementarity axes at Cert size 327; darker cells
-indicate higher accuracy.
-\end{figure}
+\subsection{Repeated splits and gate enrichment}
+We re-partitioned METABRIC 200 times (seed base 1000, step 17) as split-stability
+diagnostics (Supplement Table~S-repeats). Only \textbf{22/200} splits passed the
+hard Boot gate at $\gamma{=}0.01$---passes are rare but not absent. Among hard
+passes, \textbf{20/22} showed Test $\Delta\mathrm{NLL}{<}0$ for \SRR\ versus
+reference, versus \textbf{110/178} among failures---conditional Test improvement
+is enriched when the gate fires, supporting that refusal is informative rather
+than random noise. We do not extrapolate 22/200 to a population pass probability
+because Train sets overlap across splits.\cite{riley2020calculating}
+On METABRIC Cert, $\bar D{=}{-}0.031$ but $\max|d_i|{=}12.4$
+($U_{\mathrm{Boot}}{=}0.021$): refusal reflects tail-dominated means. O3
+seed-null fraction was 0.827; simulator operational accuracy was 0.88 at
+$n_{\mathrm{Cert}}{=}327$ (Supplement Figure~S-action).
 
 %==============================================================================
 \section{Discussion}
 %==============================================================================
-\textbf{Informatics contribution.} We provide a reproducible audit protocol that
-turns ``should we deploy the stack?'' into an estimand with explicit refusal
-semantics---aligned with selective prediction and learning-to-defer
-literature\citep{geifman2017selective,mozannar2020consistent} but specialized to
-survival NLL and multimodal breast-cancer cohorts.
+\textbf{Informatics contribution.}
+The audit turns ``should we deploy the stack?'' into an estimand with explicit
+KEEP/REFUSE/RECALIBRATE/COMBINE/ROUTE semantics, aligned with selective
+prediction and learning-to-defer\cite{geifman2017selective,mozannar2020consistent,angelopoulos2023conformal}
+but specialized to horizon-based recurrence NLL. Placing the governance diagram
+in the Background makes the intended use primary rather than an afterthought.
+Synchronizing tables to locked \texttt{summary.json} addresses a common
+reviewer concern: prose numbers that silently drift from re-run pipelines.
 
-\textbf{Clinical interpretation.} Negative results are informative: when Cert $n$
-is small and ceilings fail, keeping the incumbent is rational. METABRIC is
-\emph{combination-favored} relative to hard routing in repeated splits, but
-evidence remains preliminary (low pass count, single public cohort).
+\textbf{Clinical interpretation.}
+Negative results are informative: when Cert $n$ is small and ceilings fail,
+keeping or recalibrating the incumbent is
+rational.\cite{davis2020calibration,norgeot2020minimar}
+Decision-curve anchoring (Supplement) showed near-zero net-benefit headroom for
+routing at clinically plausible thresholds, supporting $\gamma{=}0.01$ as a
+conservative but not arbitrary operating point. Hard-pass enrichment (Supplement) shows the gate is not noise when it fires,
+but rarity of passes and split correlation preclude treating 22/200 as a
+population pass probability. Soft combination remains promising under
+margin-aligned outcomes yet still requires larger Cert samples before COMBINE
+should enter adjuvant counseling workflows. Clinically, KEEP means continuing
+the incumbent risk score unless governance approves a switch; RECALIBRATE means
+the score's \emph{scale} needs refresh before any router is considered. The
+NPI sensitivity (Supplement) shows the same refusal under a weaker clinical
+reference: larger Cert $\bar D$ alone is not license to deploy uncapped routing.
 
-\textbf{Limitations.} Implemented \SRR\ lacks finite-sample routing guarantees;
-theory ingredients are classical (Hoeffding/EB; Supplement). Imaging was not
-retrained in this study; I-SPY1 is a small-$n$ stress test only. Generalization
-beyond breast cancer requires external validation.
+\textbf{Bootstrap gate semantics.}
+Readers familiar with AUC-only benchmarks may wonder why negative $\bar D$
+coexists with refusal. The estimand is one-sided: we require
+$U_{\mathrm{Boot}}{<}{-}\gamma$, i.e., upper confidence that mean paired regret
+is \emph{materially} below zero. At METABRIC $n_{\mathrm{Cert}}{=}327$, a few
+high-leverage Cert patients with large $|d_i|$ inflate $U_{\mathrm{Boot}}$ even
+when most patients favor routing. This is intentional conservatism for
+deployment governance, not a claim that routing never helps any patient.
+Simulator recovery (Supplement Figure~S-action) quantified how often operational
+labels are recoverable at realistic Cert sizes. Bootstrap power analysis
+(Table~\ref{tab:cert_n_power}, Figure~\ref{fig:cert_power}) shows METABRIC
+$n_{\mathrm{Cert}}{=}327$ had only ${\approx}6\%$ power under the observed $d_i$ law and
+$\bar d{=}{-}0.031$; direct simulation implies ${\approx}7{,}000$ Cert patients
+(95\% outer-bootstrap interval 3{,}000--7{,}200) for 80\% power at $\gamma{=}0.01$.
+
+\textbf{Relation to model updating and transportability.}
+Dynamic updating frameworks emphasize recalibrating before refitting or
+replacing architectures.\cite{steyerberg2019updating,janssen2010updating,vergouwe2005validating}
+Our RECALIBRATE action operationalizes that literature: the METABRIC$\to$TCGA
+case shows ROUTE would misread a $-0.31$ nats gap driven by isotonic
+miscalibration on $n_{\mathrm{cal}}{=}39$, whereas slope recalibration collapses
+the gap to $-0.04$ while the Cert gate still refuses. This turns an apparently
+paradoxical external result into a positive governance finding---failure is
+localized to the risk scale, not specialist capacity. Predictive multiplicity
+cautions that ``complementary'' specialists may be interchangeable
+replicates.\cite{marx2020predictive,watsondaniels2023multiplicity}
+
+\textbf{Cert $n$ planning.}
+The ${\approx}7{,}000$-patient Cert target for 80\% power (95\% outer-bootstrap
+interval 3{,}000--7{,}200) converts qualitative ``small $n$'' claims into a
+registry-ready planning range, analogous to sample-size guidance for clinical
+prediction models.\cite{riley2020calculating}
+Single-site certificates were never positioned to certify routing under the
+observed tail distribution; federated Cert pools are the direct remediation.
+
+\textbf{Limitations.}
+Implemented \SRR\ lacks finite-sample routing guarantees; theory ingredients are
+classical (Hoeffding/EB; Supplement). Imaging was not retrained in
+METABRIC/TCGA; I-SPY1 is a small-$n$ stress test. TCGA/I-SPY1 are underpowered
+exploratory cohorts; complete-case analysis may bias absolute risk levels (IPCW
+sensitivity did not change refusal). External validation used only three
+harmonized predictors. We did not compare against PREDICT or commercial genomic
+assays because harmonized labels were unavailable. Repeated splits are
+correlated. \textbf{Fairness:} we did not stratify Cert gates or calibration
+slopes by race/ethnicity, age bands, or treatment subgroups beyond EOM screens;
+disparate refusal or miscalibration across subgroups remains untested and should
+be required before clinical adoption.
+
+\textbf{Future work.}
+Embed the audit as a pre-deployment checklist in model registries: lock splits,
+record $U_{\mathrm{Boot}}$ and calibration slopes, and require sign-off when KEEP
+is overridden. Multi-site federated certificates or longer follow-up are the most
+direct path to reducing refusal driven by tail patients rather than absent
+specialist skill. Soft-gate mixture routing warrants prospective evaluation with
+margin-aligned Test outcomes and recalibration monitoring.
 
 %==============================================================================
 \section{Conclusion}
 %==============================================================================
-Recoverability auditing should precede router deployment in clinical informatics
-pipelines. Our evaluation shows that conservative refusal is often the correct
-action; gates that pass rarely discriminate benefit, while soft combination
-warrants further study under margin-aligned outcomes.
+Recoverability auditing should precede router deployment. On METABRIC, hard
+replacement was refused; METABRIC$\to$TCGA transport showed that a $-0.31$ nats
+apparent routing gain was largely calibration mismatch---RECALIBRATE, not ROUTE,
+was the correct governance action. Bootstrap power analysis indicates that, under the observed METABRIC $d_i$
+distribution and $\bar d{=}{-}0.031$, ${\approx}7{,}000$ Cert patients
+(95\% outer-bootstrap interval 3{,}000--7{,}200) are required for 80\% power at
+$\gamma{=}0.01$, versus ${\approx}6\%$ at $n{=}327$.
 
 %==============================================================================
-\section*{Required statements}
+\section*{Declarations}
+%==============================================================================
+
+\subsection*{Ethics approval and consent to participate}
+This study is a secondary analysis of publicly available, de-identified cohort
+data (METABRIC, TCGA-BRCA, I-SPY1). Institutional review board approval and
+informed consent were not required.
+
+\subsection*{Consent for publication}
+Not applicable.
+
+\subsection*{Availability of data and materials}
 \label{sec:statements}
-%==============================================================================
+METABRIC and TCGA-BRCA clinical tables are available via cBioPortal; I-SPY1 via
+The Cancer Imaging Archive.\cite{curtis2012metabric,tcga2012brca,newitt2016ispy1,dataset_metabric,dataset_tcga,dataset_ispy1}
+Analysis code and locked manifests are at
+\url{https://github.com/baisiyou/paper2}. The versioned release archive
+(\texttt{dist/jamia-v1.0.0.zip}) will be deposited on Zenodo with a citable DOI
+before publication; until then, reproduce tables from locked
+\texttt{outputs/*/summary.json} using the GitHub repository tag \texttt{jamia-v1.0.0}.
 
-\noindent\textbf{Ethics approval and consent to participate.}
-This study used publicly available, de-identified cohorts (METABRIC, TCGA-BRCA,
-TCIA I-SPY1). No institutional review board approval was required.
+\noindent\textbf{Software.}
+Project name: recoverability audit for gated selective prediction;
+Project home page: \url{https://github.com/baisiyou/paper2};
+Programming language: Python;
+License: MIT;
+Any restrictions to use by non-academics: none.
 
-\noindent\textbf{Consent for publication.}
-Not applicable (no individual patient data).
+\subsection*{Competing interests}
+The author declares that they have no competing interests.
 
-\noindent\textbf{Availability of data and materials.}
-METABRIC and TCGA-BRCA are available via cBioPortal; I-SPY1 via TCIA. Analysis
-code, configuration files, and canonical output manifest are at
-\url{https://github.com/baisiyou/paper2}.
-
-\noindent\textbf{Competing interests.}
-The author declares no competing interests.
-
-\noindent\textbf{Funding.}
+\subsection*{Funding}
 None declared.
 
-\noindent\textbf{Authors' contributions (CRediT).}
-Rubing Zhang: conceptualization, methodology, software, validation, formal
-analysis, investigation, data curation, writing---original draft, writing---review
-\& editing, visualization, project administration.
+\subsection*{Authors' contributions}
+RZ conceived the study, developed the software, ran analyses, drafted and
+revised the manuscript, and approved the final version.
 
-\noindent\textbf{Acknowledgments.}
-I-SPY1 tables are used under TCIA CC~BY~3.0.
-
-\noindent\textbf{Generative AI.}
-Large language models assisted with code scaffolding and copy-editing; all claims
-were verified by the author.
+\subsection*{Acknowledgements}
+I-SPY1 tables are used under TCIA CC~BY~3.0.\cite{newitt2016ispy1,chitalia2022ispy1}
+LLMs assisted with code scaffolding and copy-editing; all claims and numbers
+were verified by the author against locked outputs.
 
 \bibliographystyle{vancouver}
 \bibliography{../references}

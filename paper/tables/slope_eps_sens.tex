@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Certificate calibration-slope sensitivity for isotonic NPI under $\varepsilon$-clipping and under logit truncation to $[{-}5,5]$ (robust slope).
+\textbf{Wald} 95\% CIs match the protocol slope CIs in Table~\ref{tab:npi_recal}; \textbf{bootstrap} 95\% CIs ($B{=}1000$, seed~$7$) are wider and are reported only as a sensitivity.
+Recalibrate fires when the Wald CI excludes 1.
+Gate $U_{\mathrm{Boot}}$ is flat across $\varepsilon$ (Table~\ref{tab:eps_gate_sens}: refuse throughout).
+Clipping exaggerates the Wald slope trigger; isotonic overconfidence remains after logit truncation.}
+\label{tab:slope_eps_sens}
+\begin{tabular}{lrrrrr}
+\toprule
+$\varepsilon$ / rule & Slope & Wald 95\% CI & Boot.\ 95\% CI & Excludes 1? (Wald) & Robust Wald CI \\
+\midrule
+$10^{-8}$ & 0.16 & $[0.03,0.29]$ & $[0.02,0.73]$ & Yes & $0.53$ $[0.31,0.75]$ \\
+$10^{-6}$ (protocol) & 0.25 & $[0.05,0.45]$ & $[0.05,0.80]$ & Yes & $0.53$ $[0.31,0.75]$ \\
+$10^{-4}$ & 0.38 & $[0.16,0.60]$ & $[0.14,0.81]$ & Yes & $0.53$ $[0.31,0.75]$ \\
+$10^{-2}$ & 0.54 & $[0.32,0.76]$ & $[0.29,0.86]$ & Yes & $0.53$ $[0.31,0.75]$ \\
+Platt (post-recal) & 0.76 & $[0.42,1.09]$ & $[0.44,1.11]$ & No & --- \\
+\bottomrule
+\end{tabular}
+\end{table}

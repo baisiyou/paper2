@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: Recoverability audit for gated selective prediction in breast cancer cohorts
+message: >-
+  If you use this software, please cite the JAMIA manuscript and the Zenodo
+  archive version used for your analysis.
+type: software
+authors:
+  - family-names: Zhang
+    given-names: Yuran
+    affiliation: McGill University
+  - family-names: Zhang
+    given-names: Rubing
+    affiliation: Vanier College
+repository-code: 'https://github.com/baisiyou/paper2'
+license: MIT
+version: jamia-v1.0.0
+doi: 10.5281/zenodo.TBD

@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{METABRIC calibration-method sensitivity (locked splits, seed~7). Isotonic is the canonical pipeline; sigmoid $=$ Platt scaling; slope $=$ logistic recalibration on $\mathrm{logit}(\hat p)$. Gate: bootstrap $U_{\mathrm{Boot}}{<}{-}0.01$ on clipped-NLL paired regret.}
+\label{tab:cal_method_sens}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Calibrator & $L_{\mathrm{ref}}$ & Slope & $\bar d$ & $\max|d|$ & $P(d{<}0)$ & $U_{\mathrm{Boot}}$ & Action \\
+\midrule
+isotonic & 0.600 & 0.53 & -0.031 & 12.4 & 0.101 & 0.021 & refuse \\
+Platt (sigmoid) & 0.555 & 0.91 & -0.010 & 1.1 & 0.150 & 0.003 & refuse \\
+slope/logistic & 0.555 & 0.91 & -0.011 & 1.1 & 0.153 & 0.002 & refuse \\
+\bottomrule
+\end{tabular}
+\end{table}

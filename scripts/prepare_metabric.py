@@ -66,7 +66,8 @@ def main() -> None:
         "HISTOLOGICAL_SUBTYPE",
         "BREAST_SURGERY",
         "INTCLUST",
-        "COHORT",
+        # COHORT is a study-site label, not a deployable clinical input; keep in
+        # the table for flow/descriptives but exclude from model features.
     ]
     for c in num_cols:
         df[c] = pd.to_numeric(df[c], errors="coerce")

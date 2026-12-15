@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Treatment-covariate sensitivity for the dual-criterion disagreement.
+Platt-GBM refit without chemotherapy/hormone/radiotherapy/surgery indicators (12 features left).
+$\Delta{=}\mathrm{NB}_{\mathrm{GBM}}-\mathrm{NB}_{\mathrm{NPI}}$ on locked test; percentile bootstrap 95\% CI ($B{=}2000$).
+Certificate REPLACE against Platt-NPI still refuses after the ablation ($U_{\mathrm{Boot}}{=}0.051$, mean paired regret $+0.022$; full-stack $U_{\mathrm{Boot}}{=}0.051$, mean $+0.020$), so the NLL-keep vs NB-replace split is not driven by treatment columns.}
+\label{tab:treatment_nb_sens}
+\begin{tabular}{lrrr}
+\toprule
+GBM features & $p_t{=}0.15$ $\Delta$ [95\% CI] & $p_t{=}0.20$ $\Delta$ [95\% CI] \\
+\midrule
+Full stack (16) & $+0.041$ [$+0.014$, $+0.071$] & $+0.021$ [$-0.012$, $+0.055$] \\
+No treatment cols (12) & $+0.036$ [$+0.010$, $+0.063$] & $+0.014$ [$-0.018$, $+0.046$] \\
+\bottomrule
+\end{tabular}
+\end{table}

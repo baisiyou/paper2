@@ -242,7 +242,9 @@ def main():
     ]
     out = "\n".join(tex)
     (ROOT / "paper/tables/metabric_repeats.tex").write_text(out)
-    (ROOT / "paper/jbi/tables/metabric_repeats.tex").write_text(out)
+    jbi_tbl = ROOT / "paper/jbi/tables/metabric_repeats.tex"
+    if jbi_tbl.parent.exists():
+        jbi_tbl.write_text(out)
     (ROOT / "outputs/metabric_repeats/metabric_repeats.tex").write_text(out)
 
     summary_g = {

@@ -1,0 +1,34 @@
+Dear Editors,
+
+Please consider the attached manuscript entitled "Certificate-Gated Auditing of Updates to Breast Cancer Recurrence Risk Models" for publication in the Journal of Clinical Epidemiology as Original Research (methods).
+
+WHY JCE
+This is methods work on when a site should refuse to replace a deployed prognostic model. We pre-lock a negative log-likelihood certificate gate, separate recalibration from architecture replacement, and report certificate sample-size planning beside a negative keep/replace result on public breast-cancer cohorts. The contribution sits with prediction-model updating, calibration, and validation planning rather than a new patient-level score.
+
+RELATION TO PRIOR SUBMISSIONS
+The manuscript is not under consideration elsewhere. Earlier versions received scope desk rejects at JAMIA (amiajnl-2026-020594) and Medical Decision Making (MDM-26-1069). Those decisions concerned journal fit, not a peer-review finding on the analyses. We have retargeted the framing to clinical-epidemiology methods for model updating.
+
+CORE RESULT
+On METABRIC, a pre-locked γ=0.01 NLL gate refused replacement. Replacement passed in only 13/200 re-splits (~6% power for a ~0.012 NLL gain). Planning for gains of 0.012–0.015 implies on the order of 28,000–178,000 certificate patients. Switching calibration method changed test NLL about as much as switching model class. We treat model switching and collecting further labels as separate decisions (net benefit vs validation EVSI).
+
+FEES
+We request standard subscription publication (no APC / no gold OA).
+
+DECLARATIONS
+- The author has approved the manuscript for submission.
+- The content has not been published and is not under consideration elsewhere (preprint: none currently posted for this version).
+- Competing interests: none.
+- Funding: none (author funded; independence retained).
+- Data/code: public cohorts; analysis code at https://github.com/baisiyou/paper2.
+- Ethics: secondary analysis of de-identified public data; IRB not required.
+- Generative AI: used for code scaffolding and copy-editing only; all claims and numbers were verified by the author against locked outputs (stated in the manuscript).
+
+Suggested keywords: prognostic models; model updating; calibration; breast cancer; sample size; decision curve analysis.
+
+Thank you for your consideration.
+
+Sincerely,
+Rubing Zhang
+Vanier College, Montreal, Quebec, Canada
+Email: baisiyou@gmail.com
+ORCID: 0000-0002-2391-3289

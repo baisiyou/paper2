@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{NPI-primary and GBM-sensitivity certificate diagnostics (bootstrap seed~$7$, $B{=}1000$, $\gamma{=}0.01$ NLL). Routing coverage $\approx P(d_i{\neq}0)$. Conditional mean is $E[d\mid d{\neq}0]$. Top-$k$ drops the most negative (challenger-favoring) cases.}
+\label{tab:npi_diagnostics}
+\begin{tabular}{llrrrrrr}
+\toprule
+Incumbent & Subset & mean $d$ & med & $P(d{<}0)$ & cov. & $U_{\mathrm{Boot}}$ & Action \\
+\midrule
+NPI & all & -0.040 & 0.018 & 0.416 & 0.994 & 0.042 & refuse \\
+NPI & drop-top1 & 0.000 & 0.018 & 0.414 & 0.994 & 0.056 & refuse \\
+NPI & drop-top5 & 0.049 & 0.026 & 0.407 & 0.994 & 0.078 & refuse \\
+GBM & all & -0.031 & 0.000 & 0.101 & 0.226 & 0.021$^\dagger$ & refuse \\
+GBM & drop-top1 & 0.007 & 0.000 & 0.098 & 0.224 & 0.029 & refuse \\
+GBM & drop-top5 & 0.025 & 0.000 & 0.087 & 0.214 & 0.040 & refuse \\
+\bottomrule
+\multicolumn{8}{l}{\footnotesize $^\dagger$Locked archived $U_{\mathrm{Boot}}{=}0.021$; seed-7 recomputation on the same $d_i$ yields ${\approx}0.024$ (Monte Carlo noise).} \\
+\end{tabular}
+\end{table}
+

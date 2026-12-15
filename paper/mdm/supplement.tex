@@ -1,0 +1,263 @@
+% Medical Decision Making — Supplementary Material
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage{setspace}
+\doublespacing
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xspace}
+\usepackage[section]{placeins}
+
+\newcommand{\SRR}{\textsc{SRR}\xspace}
+\newcommand{\CRR}{\textsc{CRR}\xspace}
+
+% Tables/figures: S1, S2, \ldots ; sections: A, B, \ldots (not the same counter)
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{\Alph{section}}
+
+\title{Supplementary Material:\\Certificate-Gated Auditing of Updates to Breast Cancer Recurrence Risk Models}
+\author{Anonymous for peer review}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent This Supplement supports the anonymized main manuscript.
+\textbf{Tables} and \textbf{figures} use an S prefix (Table~S1, Figure~S1, \ldots).
+\textbf{Sections} use letters (Section~A, Section~B, \ldots) so they are not
+confused with table numbers. The only pre-locked keep/replace claim in the main
+text is the METABRIC GBM certificate refuse under the locked LR/GBM rule;
+NPI/REPLACE and related tables here are post hoc or diagnostic.
+
+\section*{Brief glossary}
+Main-text claims use only keep / recalibrate / replace under the certificate
+NLL gate. Archived integrity tables may still show older selective-routing
+labels; they are diagnostic only and do not change the locked refuse.
+\begin{itemize}
+\item \textbf{Incumbent / challenger:} deployed reference score vs.\ candidate model.
+\item \textbf{Certificate / Cal / Test:} held-out audit split; calibration split;
+reporting split.
+\item \textbf{SRR / CRR (archived):} selective / conditional routing wrappers; on
+METABRIC, selective coverage was ${\approx}1$, so route behaved like replace.
+\item \textbf{CRR-Boot (archived):} bootstrap gated conditional-routing variant of
+CRR (same $\gamma$ margin as the main-text gate).
+\item \textbf{$L_{\mathrm{SRR}}$ (archived):} mean loss after selective routing
+(post-route NLL or related scoring-rule loss).
+\item \textbf{$U_{\mathrm{Boot}}$ / $B_{\mathrm{Boot}}$:} operational bootstrap
+upper bound on mean paired regret, and its Monte Carlo replicate count.
+\item \textbf{$U_{\mathrm{Formal}}$ (archived):} Hoeffding or empirical-Bernstein
+finite-sample upper bound (report-only; not the operational refuse rule).
+\item \textbf{ROUTE recall (archived):} fraction of cases assigned away from the
+incumbent under a selective router.
+\item \textbf{Router (archived):} learned case-level choice among specialists.
+\item \textbf{Phase simulator (archived):} synthetic OC check in older
+positive-control rows.
+\end{itemize}
+
+\section*{Guide for reviewers: main-text ``see Supplement'' map}
+\begin{tabular}{p{0.42\linewidth}p{0.50\linewidth}}
+\toprule
+\textbf{Main-text pointer} & \textbf{Where to look here} \\
+\midrule
+Participant flow (incl.\ Rotterdam/GBSG) & Table~\ref{tab:participant_flow} \\
+Event counts / basic performance & Tables~\ref{tab:event_counts},~\ref{tab:basic_perf} \\
+NPI recalibrate path / REPLACE Bonferroni grid & Tables~\ref{tab:npi_recal},~\ref{tab:replace_gate} \\
+Full locked NB / re-splits / switching / EVSI A--D & Tables~\ref{tab:nb_prespec}--\ref{tab:evsi} \\
+GBSG IPCW / recalibration / flow detail & Section~\ref{sec:external_gbsg}; Table~\ref{tab:external_gbsg_supp} \\
+Slope-$\varepsilon$ (Wald vs bootstrap) / $\varepsilon$-gate & Tables~\ref{tab:slope_eps_sens},~\ref{tab:eps_gate_sens} \\
+NPI$^+$ / treatment NB sensitivities & Tables~\ref{tab:treatment_nb_sens},~\ref{tab:npi_plus_sens} \\
+Formal Cert sample-size bounds (Hoeffding/EB) & Table~\ref{tab:formal_required_n} \\
+Protocol lock / commit record & Section~\ref{sec:lock} \\
+TRIPOD+AI checklist & Section~\ref{app:tripod} \\
+IPCW decision curves (METABRIC) & Tables~\ref{tab:nb_ipcw_dca},~\ref{tab:nb_ipcw_ext}; Fig.~\ref{fig:dca} \\
+IPCW NLL/Brier sensitivity (frozen models) & Table~\ref{tab:ipcw_sens} \\
+METABRIC$\to$TCGA illustrative transport & Section~\ref{sec:transport}; Tables~\ref{tab:cross_cohort}--\ref{tab:cross_cohort_recal} \\
+TCGA / I-SPY1 exploratory refuses & Table~\ref{tab:clinical_cert} \\
+Gate OC / Type~I & Tables~\ref{tab:gate_oc},~\ref{tab:two_stage_typeI} \\
+Cohort descriptors (incl.\ Rotterdam/GBSG) & Table~\ref{tab:cohort_characteristics} \\
+\bottomrule
+\end{tabular}
+
+\section{Main-text supporting tables (moved)}
+\input{../tables/participant_flow}
+\input{../tables/event_counts}
+\input{../tables/basic_perf}
+\input{../tables/npi_recal}
+\input{../tables/replace_gate}
+\input{../tables/nb_prespec}
+\input{../tables/nb_cert}
+\input{../tables/nb_resplit}
+\input{../tables/treatment_nb_sens}
+\input{../tables/npi_plus_sens}
+\input{../tables/switching_cost}
+\input{../tables/evsi}
+\FloatBarrier
+
+\section{Rotterdam$\to$GBSG external transport (detail)}
+\label{sec:external_gbsg}
+Main-text Results report the headline REPLACE refuse, pooled $\Delta$NLL, and
+protocol-departure recalibration. Table~\ref{tab:external_gbsg_supp} expands
+participant flow, certificate/test metrics, intercept estimates, and the IPCW
+sensitivity.\cite{royston2013external,foekens2000urokinase,schumacher1994gbsg,sauerbrei1999gbsg,robins1995ipcw,vickers2008extensions}
+\input{../tables/external_gbsg_supp}
+\FloatBarrier
+
+\input{tripod_checklist}
+\FloatBarrier
+
+\section{Protocol lock (anonymized)}
+\label{sec:lock}
+The incumbent-selection rule in \texttt{srr.reference.select\_reference} was locked
+in version control before certificate or test evaluation. Lock commit hash
+(content-addressed; does not identify authors):
+\texttt{a57087552965a6d311a7c723413d7d2ce2b257c7} (2026-08-13).
+How to verify the hash after acceptance is described in the cover letter
+(timestamped archive / restored history).
+
+\section{Net benefit grids and IPCW decision curves}
+\label{sec:nb}
+Complete-case and IPCW nets benefit use Platt-NPI vs.\ Platt-GBM with correct
+treat-all/none references (treat-all declines in $p_t$; it is \emph{not} a flat
+prevalence line).\cite{vickers2006decision,vickers2008extensions}
+Figure~\ref{fig:dca} uses a $0.01$ threshold grid; tabular summaries keep a
+coarser reporting grid.
+
+\input{../tables/nb_curve_ext}
+\input{../tables/nb_ipcw_note}
+\input{../tables/nb_ipcw_dca}
+\input{../tables/nb_ipcw_ext}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{../figures/dca_clinical.png}
+\caption{Decision curves on METABRIC test: complete-case (left) and IPCW after
+grafting pre-horizon-censored patients (right). Curves are Platt-NPI and
+Platt-GBM with treat-all/none on a $p_t$ grid of width $0.01$. Treat-all equals
+$\pi-(1-\pi)p_t/(1-p_t)$, not a horizontal prevalence line.}
+\label{fig:dca}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{../figures/calibration_curves.png}
+\caption{Locked METABRIC test calibration curves (quantile deciles) for
+Platt-NPI and Platt-GBM. The performance table reports the matching
+intercept, slope, and equal-width ECE; NPI's larger ECE is consistent with the
+$p_t{=}0.15$ NB deficit vs.\ treat-all.}
+\label{fig:cal_curves}
+\end{figure}
+\FloatBarrier
+
+\section{Formal certificate sample-size bounds}
+\label{sec:formal}
+Formal Hoeffding and Maurer--Pontil empirical-Bernstein sample-size requirements
+for the report-only finite-sample certificates (not the operational
+$U_{\mathrm{Boot}}$ gate) appear in Table~\ref{tab:formal_required_n}.\cite{hoeffding1963,maurer2009empirical}
+\input{../tables/formal_required_n}
+\FloatBarrier
+
+\section{Illustrative transport (METABRIC$\to$TCGA)}
+\label{sec:transport}
+Not confirmatory external validation: endpoints differ (RFS vs.\ DFS) and the
+harmonized feature set is intentionally thin. The primary external analysis in
+this revision is Rotterdam$\to$GBSG (Section~\ref{sec:external_gbsg}).
+
+\input{../tables/cross_cohort}
+\input{../tables/cross_cohort_recalibrate}
+\FloatBarrier
+
+\section{IPCW NLL/Brier sensitivity (models frozen)}
+\label{sec:ipcw_nll}
+METABRIC contributes both IPCW decision curves (Section~\ref{sec:nb}) and IPCW
+NLL/Brier; TCGA contributes IPCW NLL/Brier only (no TCGA decision-curve grid).
+GBSG IPCW for the external transport is in Table~\ref{tab:external_gbsg_supp}.
+\input{../tables/ipcw_sens}
+\FloatBarrier
+
+\section{Validation EVSI notes}
+\label{sec:evsi}
+Test-only and pooled-current four-strategy EVSI rows appear in
+Table~\ref{tab:evsi} (Panels~A--D). Monte Carlo standard errors for the
+Bayesian-bootstrap panels are reported in that table's notes; a duplicate
+Panel~B-only reprint is omitted.
+EVSI uses complete-case labels; IPCW decision curves
+(Tables~\ref{tab:nb_ipcw_dca}--\ref{tab:nb_ipcw_ext}) move the $p_t{=}0.20$
+NPI--treat-all contrast within a near-tie ($\Delta{\approx}{+}0.004$).
+\cite{sadatsafavi2025evsi,sadatsafavi2023voi}
+\FloatBarrier
+
+\section{Gate OC, slope-$\varepsilon$, and two-stage Type~I}
+Single-use OC at $n{=}327$ (Table~\ref{tab:gate_oc}; $\sigma{\approx}0.316$ from
+paired residuals---slightly optimistic vs.\ main-text REPLACE $\sigma{=}0.339$)
+supports the underpowering narrative; main-text REPLACE re-splits are
+consistent with Normal-theory power at $\mu{\approx}{-}0.012$.
+Table~\ref{tab:slope_eps_sens} separates Wald and bootstrap slope CIs so they
+cannot be confused with Table~\ref{tab:npi_recal}.\cite{platt1999probabilistic,zadrozny2002transforming,efron1979bootstrap}
+Table~\ref{tab:two_stage_typeI} checks Type~I after slope-CI-triggered
+Platt recalibration under empirical and Normal residual laws.
+Synthetic Type~I tables with $\sigma{=}0.05$ are optimistic (${\approx}1/6$ of
+clinical $\sigma$) and can show inflation at $n{\approx}30$--$40$.
+\input{../tables/gate_oc}
+\input{../tables/slope_eps_sens}
+\input{../tables/eps_gate_sens}
+\input{../tables/two_stage_typeI}
+\FloatBarrier
+
+\section{Treatment-covariate sensitivity}
+NLL treatment drop (Table~\ref{tab:treatment_sens}) and NB contrasts without
+treatment features (main-text supporting NB tables above).
+\input{../tables/treatment_sens}
+\FloatBarrier
+
+\section{Exploratory cohorts (TCGA-BRCA, I-SPY1)}
+\label{sec:exploratory}
+Both exploratory pipelines refuse the primary $\gamma{=}0.01$ gate. I-SPY1 uses
+repeated CV; IPCW NLL is not reported for that design.
+
+\input{../tables/clinical_cert}
+\input{../tables/d_diagnostics}
+\FloatBarrier
+
+\section{Integrity diagnostics (clipping, Brier, top-$k$)}
+Archived diagnostics from the locked pipeline; glossary terms above apply where
+older routing language appears in captions.
+\input{../tables/npi_diagnostics}
+\input{../tables/cert_test_slopes}
+\input{../tables/brier_anchor}
+\input{../tables/regret_topk_sens}
+\input{../tables/cal_method_sens}
+\input{../tables/brier_coprimary}
+\input{../tables/positive_control}
+\FloatBarrier
+
+\section{Bootstrap operating characteristics under synthetic laws}
+\label{sec:boot_sim}
+\textbf{Important:} Tables in this section use a synthetic residual scale
+$\sigma{\approx}0.05$. The main-text OC curves use the empirical Platt-NPI
+residual SD $\sigma{\approx}0.316$ and are the clinically relevant reference;
+power here is optimistic relative to that scale.\cite{efron1979bootstrap}
+Table~\ref{tab:boot_calibration} already reports the Cert-size Type~I/power
+grid; we do not repeat those panels as separate tables.
+
+\input{../tables/boot_calibration}
+\input{../tables/gamma_calibration}
+\input{../tables/boot_variants_typeI}
+\input{../tables/boot_variants_power}
+\FloatBarrier
+
+\section{Cohort descriptors and run manifest}
+\input{../tables/cohort_characteristics}
+\input{../tables/run_manifest}
+\input{../tables/clipping_sens}
+\input{../tables/cert_control}
+\FloatBarrier
+
+\bibliographystyle{vancouver}
+\bibliography{../references}
+
+\end{document}

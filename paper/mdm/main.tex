@@ -1,0 +1,548 @@
+% Medical Decision Making — anonymized main document (for peer review)
+% Compile: cd paper/mdm && tectonic main.tex
+% Do NOT include author names, affiliations, or identifying URLs in this file.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage{setspace}
+\doublespacing
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xspace}
+
+\newcommand{\SRR}{\textsc{SRR}\xspace}
+\newcommand{\CRR}{\textsc{CRR}\xspace}
+\newcommand{\NLL}{\mathrm{NLL}\xspace}
+
+\input{../canonical_snippets.tex}
+
+\title{Certificate-Gated Auditing of Updates to Breast Cancer Recurrence Risk Models}
+
+\author{Anonymous for peer review}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\noindent\textbf{Running head:} Certificate-gated risk-model update
+
+\begin{abstract}
+\noindent\textbf{Purpose:}
+A newer recurrence model can look better than the one a hospital already uses
+and still be the wrong one to deploy. We asked how a site could refuse a switch
+under a rule written down before the held-out numbers are seen.
+
+\noindent\textbf{Methods:}
+On METABRIC we locked a negative log-likelihood (NLL) gate and a 15\%
+certificate holdout before looking at that holdout. After the locked core, we
+examined the Nottingham Prognostic Index (NPI) as the incumbent, net benefit at
+several thresholds, sample-size planning, and a Rotterdam-to-GBSG transport
+analysis with local recalibration.
+
+\noindent\textbf{Results:}
+The pre-locked gate refused replacement. Replacement passed in only $13/200$
+re-splits, in line with about $6\%$ power for a gain near $0.012$ NLL units per
+patient; planning for gains of $0.012$--$0.015$ implies roughly
+$28{,}000$--$178{,}000$ certificate patients. On GBSG the pooled likelihood gap
+was about $0.016$, close to METABRIC, and refusal at $n{=}203$ was expected.
+Switching from isotonic to Platt calibration changed test NLL as much as
+switching model class. Pooled net benefit at threshold $0.20$ was near zero;
+the value of $4{,}000$ additional labels was a separate, modest quantity.
+
+\noindent\textbf{Limitations:}
+The NPI and replacement analyses were added after the locked core was seen. The
+margin was chosen on the scoring-rule scale and was not derived from net
+benefit. The external analysis is exploratory.
+
+\noindent\textbf{Conclusions:}
+Under this audit, a refusal usually means the certificate was too small for the
+margin and the effect, or that recalibration should come first. Certificate size
+should be planned against the margin, and the decision to switch should be kept
+apart from the decision to collect more data.
+\end{abstract}
+
+\noindent\textbf{Highlights}
+\begin{itemize}
+\item A strict likelihood margin and a small holdout can honestly refuse
+replacement.
+\item Calibration method changed performance about as much as model class.
+\item Switching a model and collecting more outcomes are separate decisions.
+\end{itemize}
+
+%==============================================================================
+\section{Introduction}
+%==============================================================================
+Recurrence risk estimates guide adjuvant chemotherapy and endocrine therapy in
+early breast cancer.\cite{paik2004oncotype,candido2017predict}
+Newer models add genomic signatures and imaging
+features,\cite{curtis2012metabric,pereira2016metabric,tcga2012brca,yang2022her2,huang2020fusion}
+and a site that already uses a reference score must decide when to replace it
+and when to refuse. Better discrimination does not settle that question on its
+own. Calibration drift, failure to transport to other sites, and gains
+concentrated in a few patients can each make a seemingly better model the wrong
+choice.\cite{davis2020calibration,wong2021external,vancalster2019calibration,steyerberg2019updating}
+
+The updating literature already favors recalibration before a change of model
+class.\cite{janssen2010updating,steyerberg2019updating}
+Selective prediction and learning to defer offer related
+tools,\cite{geifman2017selective,chow1970optimum,mozannar2020consistent,madras2018predict,cortes2018learning,raghu2019direct}
+and closed testing formalizes the choice among leaving a model alone,
+recalibrating it, or revising its
+coefficients.\cite{vergouwe2017closed,janssen2010updating}
+Validation value-of-information methods ask when more local data would change
+the preferred strategy under net
+benefit.\cite{sadatsafavi2023voi,sadatsafavi2025evsi}
+Predictive multiplicity adds a caution: many near-equivalent models can disagree
+on individual
+patients.\cite{marx2020predictive,black2022selective,watsondaniels2023multiplicity}
+What is still rarely documented is a written rule, tied to a held-out
+certificate, for when a machine-learning challenger may not replace the
+incumbent, together with a check on how probability clipping after isotonic
+calibration can inflate slope-based recalibration alarms.
+
+This paper is a methodology case study of such a rule
+(Figure~\ref{fig:governance}). It is not a new patient-level risk tool. The
+actions are keep, recalibrate, or replace under a certificate NLL gate with a
+locked core. Beyond paired $\Delta$NLL intervals we report clipping and slope
+diagnostics, a one-cycle recalibrate-then-reaudit rule, certificate sample-size
+planning at the locked margin, net benefit with re-split checks on the same
+splits, validation EVSI, an exploratory Rotterdam$\to$GBSG transport, and a
+contrast between the scoring-rule gate and a decision-analytic gate. Reporting
+follows TRIPOD+AI.\cite{collins2024tripod,moons2025probast,moons2019tripod}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{../figures/governance_workflow.png}
+\caption{Audit workflow: keep, recalibrate, or replace. After recalibration the
+model returns once to the certificate gate before the deployed score changes.
+For the pre-locked GBM core, the test split is reporting-only; the later NPI,
+replacement and net-benefit analyses used certificate and test output
+(Table~\ref{tab:protocol_amendments}). Selective routing is in the Supplement.}
+\label{fig:governance}
+\end{figure}
+
+\paragraph{Objectives.}
+We ask three questions. (i)~At a 15\% holdout ($n{\approx}330$), how often does
+the NLL margin authorize replacement, and what does refusal cost? Is the outcome
+informative, or mostly a consequence of underpowering? (ii)~How large must a
+certificate be, and when is more sampling worth it (EVSI under test-only versus
+pooled information)? (iii)~Do threshold-free NLL and threshold-specific net
+benefit disagree on the same split? Changes made after we saw the locked
+certificate and test output are listed in
+Table~\ref{tab:protocol_amendments}.
+
+%==============================================================================
+\section{Methods}
+%==============================================================================
+\subsection{Study design, protocol lock, and reporting}
+This is an exploratory method-evaluation case study on public, de-identified
+cohorts, using four splits (train / calibration / certificate / test,
+$55/15/15/15$). The LR/GBM incumbent-selection rule, $\gamma{=}0.01$ and
+$\varepsilon{=}10^{-6}$ were locked in version control before the certificate or
+test set was evaluated for that pipeline (Section~\ref{sec:incumbent}; Supplement
+lock note). The study was not prospectively registered. After reviewing the
+locked GBM certificate and test output, we added NPI as a clinical incumbent and
+the replacement gates (Table~\ref{tab:protocol_amendments}). Those analyses are
+exploratory because the test set was no longer reporting-only. No new patient
+contact occurred (Statements and Declarations page).
+
+METABRIC (complete-case horizon labels; IPCW sensitivities in the Supplement)
+was the primary cohort. For external transport, models were trained and
+Platt-calibrated on Rotterdam and audited on a GBSG certificate/test split with
+harmonized features; this is exploratory because of the prevalence shift.
+TCGA-BRCA and I-SPY1 were too small for keep/replace decisions. We also ran 200
+METABRIC re-splits and formal Hoeffding and empirical Bernstein bounds for
+certificate size (Supplement
+Table~S18).\cite{hoeffding1963,maurer2009empirical}
+
+\subsection{Outcome definition and censoring}
+The decision target is recurrence risk by a fixed horizon (for example, by 5
+years), the time frame that tools such as PREDICT and Oncotype DX
+communicate.\cite{paik2004oncotype,candido2017predict}
+We therefore defined a binary label at a prespecified horizon: 60-month
+relapse-free survival (RFS) in METABRIC\cite{curtis2012metabric} and in
+Rotterdam and
+GBSG,\cite{royston2013external,foekens2000urokinase,schumacher1994gbsg,sauerbrei1999gbsg}
+60-month disease-free survival in TCGA-BRCA,\cite{tcga2012brca} and 3-year RFS
+in I-SPY1.\cite{newitt2016ispy1,hylton2016rfs,chitalia2022ispy1,clark2013tcia}
+Continuous predictors were not dichotomized. Patients censored before the
+horizon were excluded from complete-case analyses. IPCW sensitivities (METABRIC
+decision-curve and NLL/Brier; TCGA NLL/Brier; GBSG on known labels) are in the
+Supplement (Table~S21).\cite{robins1995ipcw,vickers2008extensions}
+I-SPY1 used repeated cross-validation and complete cases only.
+
+The primary metric was NLL. We also report the Brier
+score,\cite{brier1950verification} the area under the ROC curve (AUROC),
+expected calibration error (ECE), and the calibration intercept and slope from
+$\mathrm{logit}\,P(Y{=}1)=\beta_0+\beta_1\,\mathrm{logit}(\hat p)$, where the
+ideal is $(0,1)$.\cite{gneiting2007strictly,vancalster2019calibration,cox1958two}
+A slope below 1 means predictions are too extreme (overconfidence); above 1, too
+moderate. Slopes are unstable in small test samples.
+
+\subsection{Cohorts and predictors}
+Horizon-evaluable inclusion (TRIPOD+AI Item~10) is tabulated in the
+Supplement.\cite{collins2024tripod}
+METABRIC ($N{=}2185$) came from cBioPortal clinical tables with complete RFS
+annotations.\cite{pereira2016metabric,cerami2012cbioportal,gao2013cbioportal,dataset_metabric}
+Predictors were age, NPI, node count, and categorical treatment and subtype
+indicators (16 features). Treatment indicators may encode post-decision
+information (Limitations). Numeric covariates were median-imputed, and
+categorical variables had a missing level.
+
+\textit{Individual classification variables.} Race/ethnicity, indigeneity,
+national origin, gender identity, sexual orientation and socioeconomic status
+were not model inputs; the fields were unavailable or unused, none was in the
+locked feature list, and no available field was considered and then dropped. ER,
+HER2 and molecular subtype are tumor markers taken from the source clinical
+tables, not social classification variables.
+
+Rotterdam ($N{=}2752$ horizon-evaluable of $2982$) and GBSG ($N{=}406$ of $686$;
+a node-positive trial population) share age, tumor size, grade, nodes,
+receptors, hormone therapy and menopausal status, which we used for the external
+transport.\cite{royston2013external,foekens2000urokinase,schumacher1994gbsg,sauerbrei1999gbsg}
+Excluding patients censored before the horizon removes about 41\% of GBSG and
+can inflate apparent prevalence (Limitations; IPCW sensitivity). TCGA-BRCA and
+I-SPY1 were small exploratory
+cohorts.\cite{tcga2012brca,dataset_tcga,van2017pyradiomics,dataset_ispy1,clark2013tcia}
+
+\subsection{Incumbent reference and protocol amendments}
+\label{sec:incumbent}
+\textit{Pre-locked rule.} Before the GBM pipeline's certificate or test
+evaluation, incumbent candidates were restricted to logistic regression (LR) and
+gradient boosting (GBM; scikit-learn \texttt{GradientBoostingClassifier},
+$n_{\mathrm{estimators}}{=}200$, $\mathrm{max\_depth}{=}4$,
+$\mathrm{learning\_rate}{=}0.05$).\cite{friedman2001greedy}
+An MLP (two hidden layers of 64 and 32, Adam, $\mathrm{max\_iter}{=}500$) was
+allowed only as a specialist. The incumbent was the model with the lowest
+calibration-split NLL among \{LR, GBM\} after isotonic
+calibration.\cite{zadrozny2002transforming}
+The locked runs selected GBM for METABRIC and I-SPY1 and LR for TCGA-BRCA.
+
+\textit{Post hoc clinical incumbent.} After seeing the locked GBM certificate
+and test metrics (including test NLL), we promoted an isotonic-calibrated,
+NPI-only logistic model to incumbent for clinical face
+validity.\cite{haybittle1982npi}
+The LR/GBM certificate refusal is the only keep/replace claim locked before
+inspection; the NPI and REPLACE results are exploratory extensions. As a
+sensitivity, we also report an enriched NPI$^+$ incumbent that adds ER, HER2
+and molecular subtype to the three NPI components. The specialists used the full feature set, including treatment
+indicators, so the comparison with three-variable NPI is not even
+(Limitations). A treatment-ablated sensitivity analysis is in the Supplement.
+
+\textit{Amendments.} Table~\ref{tab:protocol_amendments} lists the post hoc
+changes (NPI as primary; certificate-triggered Recalibrate; ECE and Brier
+sensitivities; guidance for $n_{\mathrm{cal}}{<}100$; REPLACE). Only the
+clipped-NLL $\varepsilon{=}10^{-6}$ and $\gamma{=}0.01$ were locked for the NLL
+gate.
+
+\subsection{Certificate gate}
+The certificate split was never used for fitting or
+calibration.\cite{kaufman2012leakage}
+The gate is a one-sided bootstrap upper bound on mean paired NLL regret
+($B{=}1000$, $\alpha{=}0.05$):\cite{efron1979bootstrap}
+replacement is authorized only if $U_{\mathrm{Boot}}{<}{-}\gamma$. The primary
+$\gamma{=}0.01$ was locked before we examined certificate outcomes.
+
+\textit{Scoring-rule gate and net benefit.} NLL gives a threshold-free
+certificate contrast, but $\gamma{=}0.01$ was not derived from net benefit or
+switching cost. We kept the pre-locked likelihood gate as the refuse-to-switch
+rule and report net benefit alongside it. An NLL refusal means only that this
+margin was not cleared.
+
+\subsection{Operational actions}
+\label{sec:actions}
+The main-text actions are keep, recalibrate and replace
+(Figure~\ref{fig:governance}).
+\begin{itemize}
+\item \textbf{Replace} (post hoc gate): authorize a uniform challenger if the
+certificate's paired NLL regret satisfies $U_{\mathrm{Boot}}{<}{-}\gamma$. With
+$K$ challengers, Bonferroni uses the $(1-\alpha/K)$ quantile and keeps the
+margin $\gamma$.
+\item \textbf{Recalibrate} if replace is refused and the Wald 95\% CI for the
+certificate calibration slope excludes 1. The protocol recalibrates on the Cal
+split with Platt scaling\cite{platt1999probabilistic} or isotonic
+regression\cite{zadrozny2002transforming} (a method correction, not updating on
+new outcomes) and re-audits once on the same certificate.
+\item \textbf{Keep} otherwise: the evidence does not clear $\gamma$.
+\end{itemize}
+
+\subsection{Multiplicity, repeats, external transport}
+As a multiplicity check, we compared the apparent gain from picking the best
+post-hoc specialist stack (an oracle that sees held-out labels) with the
+spread across random seeds for the same architecture; large oracle gaps that
+exceed seed-to-seed null gaps indicate predictive
+multiplicity.\cite{marx2020predictive}
+We re-partitioned METABRIC 200 times (seed base 1000, step 17) as split-stability
+diagnostics; training sets overlap, so these are not independent
+experiments.\cite{nadeau2003inference,bates2024crossvalidation}
+For the headline REPLACE contrast we report the re-split pass rate next to
+Normal-theory power at the observed effect (Table~\ref{tab:replace_resplit}).
+
+\textit{Rotterdam$\to$GBSG transport.} Models were fit on Rotterdam train and
+Platt-calibrated on Rotterdam cal, using harmonized features \{age, size, grade,
+nodes, PGR, ER, hormone therapy, menopause\} and an NPI-like score
+($0.2\times$size$_{\mathrm{cm}}+$grade$+$node stage). GBSG horizon-evaluable
+patients were split 50/50 into certificate and test (seed~$7$, stratified), with
+no local Cal split. REPLACE used the same $U_{\mathrm{Boot}}{<}{-}\gamma$ rule
+on the GBSG certificate. Because GBSG had no Cal partition, a secondary analysis
+estimated the intercept on the certificate half and scored the test half, which
+departs from the main protocol (recalibrate on Cal, re-audit on Cert). We also
+computed an IPCW-weighted NLL contrast on known labels.
+
+\subsection{Net benefit, operating characteristics, and certificate planning}
+\label{sec:nb_oc}
+\textit{Net benefit.} At threshold probability $p_t$, net benefit is
+\begin{equation}
+\mathrm{NB}(p_t)=\frac{\mathrm{TP}}{n}-\frac{\mathrm{FP}}{n}\cdot\frac{p_t}{1-p_t},
+\end{equation}
+with treat-all and treat-none as references ($\mathrm{NB}_{\mathrm{none}}{=}0$).
+Treat-all is a reference only; it is not a claim that treating every patient is
+appropriate in contemporary low-risk adjuvant
+subgroups.\cite{vickers2006decision,vickers2008extensions}
+We report absolute NB at $p_t\in\{0.10,0.20,0.30\}$ on the locked certificate and
+test splits (Supplement), plus $0.15$ on an extended grid of $0.05$--$0.40$
+(Supplement). These are illustrative reporting anchors within the range often
+examined in decision-curve
+analyses,\cite{vickers2006decision,vickers2008extensions} not proposed
+cutpoints.
+
+\textbf{Censoring and IPCW decision curves.} The locked complete-case cohort
+($N{=}2185$) drops 195 patients censored before the 60-month horizon
+\emph{before} splitting. For sensitivity, those 195 patients were
+\emph{grafted} into the four locked splits by a separate shuffle with the same
+seed and ratios (seed~$7$; $0.55/0.15/0.15/0.15$); locked evaluable membership
+and all fitted models were left unchanged (not a re-split of all 2380
+patients). IPCW decision curves use weights
+$w=1/\widehat G(\min(T,\tau))$ with censoring survival $\widehat G$ fit on raw
+non-Test patients; censored-pre cases contribute $w{=}0$ but enter the
+denominator $n$.\cite{vickers2008extensions}
+
+\textit{Operating characteristics.} Gate operating-characteristic curves give
+$P(U_{\mathrm{Boot}}{<}{-}\gamma)$ against the true mean paired regret $\mu$ at
+certificate size $n{=}327$. In each of $1000$ replicates we redrew $n$ paired
+regrets with replacement from a mean-centered residual vector shifted by $\mu$,
+using either a Normal law with $\sigma$ matched to the Platt-NPI certificate
+residuals or the empirical NPI isotonic and Platt residual distributions.
+Residuals were redrawn every replicate, not held fixed with only the bootstrap
+reseeded.
+
+\textit{Certificate sample-size planning.} Under a Normal paired-regret model,
+\begin{equation}
+n \approx \left[\frac{(z_{0.95}+z_{0.80})\,\sigma}{|\mu|-\gamma}\right]^{2}
+\end{equation}
+which gives the certificate $n$ for 80\% power to authorize at margin
+$\gamma{=}0.01$. Here $\sigma$ is the residual SD of the Platt-NPI certificate
+regrets; the SD for a specific challenger may differ (Table~\ref{tab:n_plan}).
+
+\textit{Validation EVSI.} Beyond classical power for the NLL gate, we quantify
+the expected gain in net benefit from collecting a future validation sample of
+size $N$ (validation EVSI), following Sadatsafavi et~al.\cite{sadatsafavi2023voi,sadatsafavi2025evsi}
+We report test-only current information ($n{=}330$) and pooled certificate$+$test
+current information ($n{=}657$), with predictions frozen. At each
+$p_t\in\{0.10,0.15,0.20\}$ we report (A)~\{treat-none, Platt-NPI, treat-all\}
+using a conjugate beta-binomial model (Beta$(1,1)$, $M{=}10^{5}$) and
+(B)~\{treat-none, Platt-NPI, Platt-GBM, treat-all\} using the Bayesian bootstrap
+($M{=}8{,}000$). EVPI is the perfect-information upper bound, and
+$\mathrm{rEVSI}=\mathrm{EVSI}/\mathrm{EVPI}$. The main units are net true
+positives per $10{,}000$ decisions (Table~\ref{tab:nb_evsi_compact};
+Figure~\ref{fig:evsi}; full panels in the Supplement).
+
+Switching and further sampling are defined as separate decisions; numerical
+contrasts appear in Results. Treat-all is a decision-curve reference under this
+complete-case mix, not a policy recommendation. EVSI assumes exchangeability
+with the current cohort, and the complete-case EVSI is not IPCW-weighted
+(Supplement).
+
+\subsection{Software and number locking}
+Code and locked manifests are available in an anonymized public repository
+(details on the Anonymized Information page). Primary scalars prefer archived
+certificate summaries; where bootstrap $U_{\mathrm{Boot}}$ is recomputed, we use
+seed~$7$, $B{=}1000$, and note Monte Carlo differences of order $0.003$ versus
+the archive. Calibration slopes are reported for both certificate and test.
+
+\textbf{Role of the funding source.}
+This study had no external funding source.
+
+%==============================================================================
+\section{Results}
+%==============================================================================
+\pagebreak
+\subsection{Protocol status and locked core}
+Table~\ref{tab:protocol_amendments} separates the pre-locked GBM core from post
+hoc amendments. Complete-case test prevalence was $30.6\%$; locked-test scoring
+and the one-cycle recalibrate-then-reaudit path are in the Supplement.
+Under the locked LR/GBM rule, METABRIC GBM was refused ($U{=}0.021$). It was
+recalibrated and kept after the re-audit; this refuse is the only pre-locked
+keep/replace claim.
+
+\input{../tables/protocol_amendments}
+
+\subsection{Calibration clipping and recalibrate-then-reaudit}
+Isotonic calibration on the small Cal split pushed probabilities to the clipping
+boundary and sharpened the certificate slope alarms, but the bootstrap gate still
+refused at every clipping level (Supplement slope-$\varepsilon$
+tables).\cite{niculescu2005predicting,platt1999probabilistic,zadrozny2002transforming}
+Table~\ref{tab:recal_vs_replace} compares one-cycle recalibration with
+architecture replacement. On the locked test set, moving GBM from isotonic to
+Platt improved NLL by $0.045$ $[0.003,0.120]$, whereas moving from NPI-Platt to
+GBM-Platt improved it by only $0.015$ [$-0.020,0.053$]; the interval for the
+difference includes zero. Across 200 re-splits the recalibration contrast
+exceeded the replacement contrast in $68\%$ of tests. For NPI itself,
+isotonic$\to$Platt \emph{worsened} locked test NLL by $0.005$, so
+``recalibrate before replace'' is most relevant when the incumbent is a poorly
+calibrated machine-learning pipeline---a known finite-sample issue for
+isotonic methods\cite{niculescu2005predicting,vancalster2019calibration}---not
+a universal ranking of actions. After NPI was Platt-calibrated, REPLACE was
+still refused ($U{=}0.051$).
+
+\input{../tables/recal_vs_replace}
+
+\subsection{REPLACE is underpowered at this holdout size}
+On the locked split, Platt-GBM had better test likelihood than NPI-Platt
+($0.555$ vs.\ $0.570$) but worse certificate mean paired regret ($+0.020$), so
+the signs disagreed at a standard error of about $0.018$. Table~\ref{tab:n_plan}
+translates that scale into certificate size: an effect near $0.015$ needs about
+$28{,}400$ patients for 80\% power at $\gamma{=}0.01$, and an effect near
+$0.012$ needs about $178{,}000$. Against the NPI$^+$ incumbent the locked point gap falls below $\gamma$, though
+the confidence interval still admits larger gaps. If the true gap is smaller
+than $\gamma$, no certificate size authorizes REPLACE at this margin; a
+different $\gamma$ would need to be locked in a new protocol.
+
+Across 200 re-splits (Table~\ref{tab:replace_resplit}), replacement was
+authorized in $13/200$ partitions ($6.5\%$; binomial interval about
+$3.5$--$11\%$), which is consistent with roughly $6\%$ Normal power at a
+$0.012$ effect. Overlapping training sets make this a consistency check. The
+cost of refusing is a forgone gain of about $0.012$ NLL units per patient.
+Rows such as ``among fail: test $\Delta{>}\gamma$ in $102/187$'' should not be
+read as missed switches: test $\mathrm{SE}(\Delta){\approx}0.018{>}\gamma$, so
+those counts are largely test noise under the same Normal law.
+
+\input{../tables/n_plan}
+\input{../tables/replace_resplit}
+
+\subsection{Net benefit, switching cost, and validation EVSI}
+Prespecified net-benefit anchors were $0.10$, $0.20$, and $0.30$; $0.15$ is
+exploratory. Table~\ref{tab:nb_evsi_compact} collects the decision-facing
+contrasts. At threshold $0.15$, pooled $\Delta\mathrm{NB}$ is $+0.012$
+[$-0.007$, $+0.032$], with certificate and test disagreeing in sign. At
+$0.20$, the pooled estimate is $+0.003$ [$-0.020$, $+0.024$], essentially
+indistinguishable from zero even though collecting $4{,}000$ further labels still
+has a small positive expected value under pooled current information
+(Figure~\ref{fig:evsi}; Supplement Panels~C/D). Switching and further sampling
+remain separate decisions: switch if expected net-benefit gain exceeds switching
+cost; collect more labels only if that EVSI exceeds labeling cost. EVSI shrinks
+as the current expected gain becomes clearly positive, so the two quantities
+should not be compared as if they were interchangeable.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{../figures/evsi_curve.png}
+\caption{Validation EVSI (net true positives per $10{,}000$ decisions) vs.\
+future sample size $N$. \textbf{A:} none / NPI / treat-all (beta-binomial;
+current $=$ test). \textbf{B:} none / NPI / GBM / treat-all (Bayesian bootstrap;
+current $=$ test). Dashed lines are EVPI. Pooled-current panels are in
+Table~\ref{tab:nb_evsi_compact} and the Supplement.}
+\label{fig:evsi}
+\end{figure}
+
+\input{../tables/nb_evsi_compact}
+
+\subsection{External transport (Rotterdam$\to$GBSG)}
+Table~\ref{tab:external_gbsg} summarizes the transport analysis. With $203$
+certificate patients and a residual SD near $0.339$, authorizing REPLACE at
+$\gamma{=}0.01$ would need a certificate mean paired difference below about
+$-0.049$. Effects of $0.012$--$0.015$ cannot reach that, so the observed refusal
+($U{=}0.041$) is the expected underpowered outcome. The more useful external
+summary is the pooled likelihood gap, $+0.016$ [$-0.014$, $+0.049$], close to
+METABRIC. Before local recalibration, both transported models were worse than a
+prevalence constant on the GBSG test half, after prevalence moved from $0.43$ to
+$0.70$. GBSG had no Cal split, so we estimated intercepts on the certificate
+half and scored the test half, a departure from protocol. Test NLL then fell to
+$0.537$/$0.527$ and the test $\Delta$ shrank to $+0.010$. That figure is a test
+comparison only, not a REPLACE authorization, because the certificate had already
+been used to fit the intercepts. Excluding patients censored before the horizon
+removes about $41\%$ of GBSG; an IPCW sensitivity on known labels also gave a
+test $\Delta$ of $+0.010$.
+
+\input{../tables/external_gbsg}
+
+\section{Discussion}
+%==============================================================================
+A site that already has a recurrence score in the chart is offered a richer model
+and has to decide whether to switch. Discrimination tables rarely settle that.
+We wanted a written refusal rule that would withstand methods review and still be
+usable by the people who deploy models.
+
+We used METABRIC because it is large enough for a real certificate holdout,
+public enough to lock a pipeline, and close enough to adjuvant practice that NPI
+is a meaningful incumbent. We locked $\gamma{=}0.01$ on the NLL scale before
+seeing certificate outcomes. The aim was modest: require a clear average
+improvement before switching, without pretending the number had been translated
+into net benefit or cost. The price is that when the true gain is near the
+margin, a 15\% holdout almost never authorizes replacement
+(Table~\ref{tab:n_plan}), and the re-splits agree with that calculation
+(Table~\ref{tab:replace_resplit}). In that regime, ``keep'' says the audit was
+underpowered for the effect we have; it does not show that the incumbent is
+best. It can also be the right answer. Against an NPI$^+$ incumbent the point
+gap was below $\gamma$, and if the true gap is smaller than $\gamma$, no
+certificate size would authorize replacement.
+
+Two other results mattered more for practice than the pass rate. First, isotonic
+calibration on a small Cal split can look decisive on certificate slopes while
+the bootstrap gate still refuses. Clipping exaggerates the slope signal, but the
+overconfidence is real.\cite{niculescu2005predicting,zadrozny2002transforming}
+For a poorly calibrated machine-learning incumbent, one recalibration cycle
+followed by a stop is often the sensible action. Second, swapping NPI for
+gradient boosting is a smaller and noisier gain than recalibrating the booster,
+although that difference was itself not clear: its interval includes zero, and
+recalibration was larger in $68\%$ of re-splits. The comparison is also uneven,
+because the specialists used treatment covariates and a larger feature set.
+
+The Rotterdam-to-GBSG analysis changed how we read external refusal. With a few
+hundred certificate patients, refusal is nearly automatic for effects the size of
+those on METABRIC. What carried over was the pooled effect size, and the finding
+that a prevalence shift can leave both models worse than a constant until they
+are recalibrated locally (Table~\ref{tab:external_gbsg}). On GBSG that
+recalibration used the certificate half because no Cal split existed, so it is a
+test sensitivity and not a protocol-faithful re-audit.
+
+Closed testing and validation value-of-information already cover parts of this
+ground.\cite{vergouwe2017closed,sadatsafavi2023voi,sadatsafavi2025evsi}
+We add something narrower: a certificate refusal gate for challenger models,
+diagnostics for calibration clipping, planning numbers beside the observed
+effect, and a separation of two decisions that are easy to conflate. Switching
+depends on expected net-benefit gain against switching cost; collecting labels
+depends on the expected value of that sample against labeling cost
+(Table~\ref{tab:nb_evsi_compact}).
+
+\textit{Limitations.} After the locked GBM core was seen, we promoted NPI and
+added the replacement contrast, so those results are exploratory. The margin has
+no net-benefit anchor. GBSG complete-case analysis, the prevalence shift and the
+missing Cal split limit what the transport can show. TCGA and I-SPY1 were too
+small to inform the gate. Treatment fields may encode indication. A
+prospectively registered audit on a contemporary adjuvant cohort is the natural
+next test.
+
+\section{Conclusion}
+%==============================================================================
+With only a few hundred certificate patients and a small expected gain, a strict
+scoring-rule margin will often refuse replacement of a recurrence score. That
+refusal is useful if it prompts recalibration, a larger certificate or an
+explicit net-benefit rule. It is misleading if it is quoted as proof that the old
+model won.
+
+%==============================================================================
+\section*{Acknowledgments}
+(See Statements and Declarations page)
+
+\section*{Statements and Declarations}
+(See Statements and Declarations page)
+
+\bibliographystyle{vancouver}
+\bibliography{../references}
+
+\end{document}

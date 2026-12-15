@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Illustrative transport stress test (not confirmatory external validation): models trained on METABRIC (harmonized age, nodes, stage; $n_{\mathrm{tr+cal}}{=}1528$) and audited on TCGA-BRCA Cert/Test ($n_{\mathrm{cert}}{=}39$, $n_{\mathrm{te}}{=}41$). Reference $=$ GBM (METABRIC incumbent rule). Primary $\gamma{=}0.01$ gate. Decomposition of the TCGA gap is in Table~\ref{tab:cross_cohort_recal}.}
+\label{tab:cross_cohort}
+\begin{tabular}{lrrr}
+\toprule
+Setting & $L_{\mathrm{ref}}$ & $L_{\mathrm{SRR}}$ & $U_{\mathrm{Boot}}$ / action \\
+\midrule
+METABRIC (within-cohort) & 0.592 & 0.592 & 0.017 / refuse \\
+TCGA (transport Cert$\to$Test) & 0.826 & 0.515 & 0.011 / refuse \\
+\bottomrule
+\end{tabular}
+\end{table}

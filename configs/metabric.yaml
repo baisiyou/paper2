@@ -1,6 +1,8 @@
 source: metabric
 seed: 7
 calibration: isotonic
+# Incumbent = Cal-NLL argmin among {lr,gbm} (MLP excluded from candidacy).
+# Locked Cal NLL: gbm 0.493 < lr 0.512 → ref_name=gbm.
 ref_name: gbm
 cohort_csv: data/imaging/metabric/processed/cohort.csv
 feature_lists: data/imaging/metabric/processed/feature_lists.json

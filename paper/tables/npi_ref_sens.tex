@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{METABRIC with \textbf{NPI logistic as primary incumbent} (isotonic-calibrated NPI-only logistic) versus the canonical GBM incumbent. Specialists \{LR, GBM, MLP\} use the full clinical feature stack; the router is refit to beat the stated incumbent. Primary gate $\gamma{=}0.01$.}
+\label{tab:npi_ref_sens}
+\begin{tabular}{lrrrrrr}
+\toprule
+Incumbent & $L_{\mathrm{ref}}$ & $L_{\mathrm{SRR}}$ & Slope & $\bar d$ & $U_{\mathrm{Boot}}$ & Action \\
+\midrule
+NPI logistic (primary) & 0.565 & 0.610 & 0.75 & -0.040 & 0.042 & refuse \\
+GBM (pre-locked) & 0.600 & 0.606 & 0.53 & -0.031 & 0.021 & Recalibrate \\
+\bottomrule
+\end{tabular}
+\end{table}

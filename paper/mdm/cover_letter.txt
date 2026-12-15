@@ -1,0 +1,32 @@
+Dear Editors,
+
+Please consider the attached manuscript entitled "Certificate-Gated Auditing of Updates to Breast Cancer Recurrence Risk Models" for publication in Medical Decision Making.
+
+WHY MDM
+This is an empirical governance checklist for when not to authorize replacement of a deployed recurrence score. We disclose locked versus post hoc protocol pieces and emphasize recalibrate-then-reaudit when certificate calibration fails.
+
+CORE RESULT
+On METABRIC, isotonic NPI’s certificate mean regret (−0.040) and depressed certificate slope (0.25) were driven by ε-clipped probabilities (one case d≈−13). Executing the protocol next step—Platt/logistic recalibration—restored slope (0.76), flipped mean regret to +0.022, and still refused whole-model REPLACE (including vs Platt-GBM, which looked better on test NLL). At pt=0.15, most of the GBM–NPI net-benefit gap is NPI falling below treat-all rather than GBM beating treat-all; γ=0.01 is a locked NLL operating point, not a claim of near-zero clinical headroom. Validation EVSI is reported as a planning aid alongside an explicit switching-cost reconciliation of NLL keep vs threshold-specific net benefit.
+
+FEES
+We request standard subscription publication (no APC). We do not request SAGE Choice open access or color print figures.
+
+DECLARATIONS
+- The author has approved the manuscript for submission.
+- The content has not been published and is not under consideration elsewhere.
+- Competing interests: none.
+- Funding: none (author funded; independence retained).
+- Data/code: public cohorts; analysis code available (details on Anonymized Information page).
+- Ethics: secondary analysis of de-identified public data; IRB not required.
+
+PROTOCOL LOCK HASH (post-acceptance verification)
+The anonymized review repository may not retain the original commit history, so the content-addressed lock hash reported in the Supplement (a57087552965a6d311a7c723413d7d2ce2b257c7; 2026-08-13) may not verify against that copy alone. Upon acceptance we will provide a timestamped archive (or restored history) that includes that commit so editors and readers can verify the pre-certificate lock independently of the anonymized review bundle.
+
+Suggested ScholarOne keywords: breast cancer prognosis; prediction models; calibration; model updating; decision analysis; uncertainty.
+
+Thank you for your consideration.
+
+Sincerely,
+Rubing Zhang
+Vanier College, Montreal, Quebec, Canada
+Email: baisiyou@gmail.com

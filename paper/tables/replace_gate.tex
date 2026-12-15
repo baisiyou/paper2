@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Whole-model REPLACE. Primary rows: Platt-NPI incumbent. $\bar d$/$U$ on certificate; Test~$\Delta$ $=$ mean paired NLL (challenger$-$incumbent) on test (negative favors challenger). Bonferroni uses the $(1-\alpha/K)$ bootstrap quantile ($K=4$, $\alpha=0.05\Rightarrow 98.75\%$) while keeping margin $\gamma=0.01$ (require $U<-\gamma$). Challengers are correlated, so Bonferroni is conservative.}
+\label{tab:replace_gate}
+\begin{tabular}{llrrrrr}
+\toprule
+Incumbent & Chal. & $\bar d$ & $U_{0.05}$ & Act. & $U_{\mathrm{Bonf}}$ & Test $\Delta$ \\
+\midrule
+NPI-Platt & LR & 0.034 & 0.106 & keep & 0.130 & 0.033 \\
+NPI-Platt & GBM & 0.068 & 0.149 & keep & 0.178 & 0.030 \\
+NPI-Platt & MLP & 0.025 & 0.053 & keep & 0.063 & 0.136 \\
+NPI-Platt & GBM-Platt & 0.020 & 0.051 & keep & 0.060 & -0.015 \\
+NPI-iso & LR & -0.038 & 0.066 & keep & 0.103 & 0.039 \\
+NPI-iso & GBM & -0.004 & 0.101 & keep & 0.134 & 0.035 \\
+NPI-iso & MLP & -0.047 & 0.036 & keep & 0.057 & 0.141 \\
+NPI-iso & GBM-Platt & -0.052 & 0.031 & keep & 0.050 & -0.010 \\
+\bottomrule
+\end{tabular}
+\end{table}

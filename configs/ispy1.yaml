@@ -1,6 +1,7 @@
 source: ispy1
 seed: 7
 calibration: isotonic
+# Incumbent = Cal-NLL argmin among {lr,gbm}; fixed gbm on every fold (config-locked).
 ref_name: gbm
 cohort_csv: data/imaging/ispy1/processed/cohort.csv
 feature_lists: data/imaging/ispy1/processed/feature_lists.json

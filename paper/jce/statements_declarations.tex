@@ -1,0 +1,71 @@
+% Journal of Clinical Epidemiology — Statements and Declarations (optional upload)
+% Core declarations are also embedded at the end of main.tex.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Statements and Declarations}
+\end{center}
+
+\section*{Acknowledgments}
+I-SPY1 tables are used under TCIA CC~BY~3.0.
+Rotterdam and GBSG clinical tables were obtained from the R \texttt{survival}
+package distributions mirrored via Rdatasets.
+Large language models assisted with code scaffolding and copy-editing; all claims
+and numbers were verified by the author against locked analysis outputs.
+The author affirms that everyone who contributed significantly to
+the work is listed here or as an author.
+No meeting presentation to date.
+
+\section*{Statements and Disclosures}
+
+\subsection*{Ethical considerations}
+This study is a secondary analysis of publicly available, de-identified cohort
+data (METABRIC, TCGA-BRCA, I-SPY1, Rotterdam, GBSG). No new human subjects
+contact occurred. Institutional review board approval was not required for
+analysis of these public de-identified datasets.
+
+\subsection*{Consent to participate}
+Not applicable.
+
+\subsection*{Consent for publication}
+Not applicable.
+
+\subsection*{Declaration of conflicting interests}
+The Author(s) declare(s) no potential conflicts of interest with respect to the
+research, authorship, and/or publication of this article.
+
+\subsection*{Funding statement}
+Financial support for this study was provided entirely by the author. There was
+no external grant or contract. The author retained independence in designing the
+study, interpreting the data, writing, and publishing the report.
+
+\subsection*{Data availability (TOP Guidelines Level 1)}
+All analyzed clinical tables are publicly available without restriction:
+METABRIC and TCGA-BRCA via cBioPortal; I-SPY1 via The Cancer Imaging Archive;
+Rotterdam and GBSG via the R \texttt{survival} package / Rdatasets CSV mirrors
+used in this repository (\texttt{data/imaging/rotterdam.csv},
+\texttt{data/imaging/gbsg.csv}).
+Analysis code, locked manifests, and reproduction scripts (including
+\texttt{scripts/external\_rotterdam\_gbsg\_replace.py}) are at
+\url{https://github.com/baisiyou/paper2}.
+A versioned release archive will be deposited on Zenodo with a citable DOI;
+until then, tables can be reproduced from locked \texttt{outputs/*/summary.json}
+and the scripts above using the tagged release.
+
+\subsection*{Individual classification variables}
+Race/ethnicity, indigeneity, national origin, gender identity, sexual
+orientation, and socioeconomic status were not included in any model or
+analysis. ER, HER2, and molecular subtype were used only as tumor-biology /
+assay markers as recorded in source clinical tables. No race or SES variables
+were available in the locked feature set and then omitted.
+
+\subsection*{Author's contributions}
+RZ conceived the study, developed the software, ran the analyses, drafted and
+revised the manuscript, and approved the final version.
+
+\end{document}

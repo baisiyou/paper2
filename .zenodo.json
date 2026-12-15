@@ -1,0 +1,33 @@
+{
+  "title": "Recoverability audit for gated selective prediction in breast cancer cohorts",
+  "description": "Analysis code, configuration files, and locked output manifests for the JAMIA recoverability-audit manuscript. Reproduces all main-text tables from canonical summaries.",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Zhang, Yuran",
+      "affiliation": "McGill University",
+      "orcid": ""
+    },
+    {
+      "name": "Zhang, Rubing",
+      "affiliation": "Vanier College",
+      "orcid": ""
+    }
+  ],
+  "keywords": [
+    "clinical prediction",
+    "model governance",
+    "selective prediction",
+    "breast cancer",
+    "reproducibility"
+  ],
+  "license": "MIT",
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "https://github.com/baisiyou/paper2",
+      "scheme": "url"
+    }
+  ],
+  "version": "jamia-v1.0.0"
+}

@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\small
+\caption{METABRIC incumbents and protocol actions (bootstrap seed~$7$, $B{=}1000$,
+$\gamma{=}0.01$). Slope CIs are Wald 95\% on certificate (same estimator as
+Table~\ref{tab:slope_eps_sens}; bootstrap CIs there are sensitivity only).
+REPLACE evaluated only for NPI incumbents (Table~\ref{tab:replace_gate}).}
+\label{tab:npi_recal}
+\begin{tabular}{lrrrrr}
+\toprule
+Incumbent & Test NLL & Cert $\bar d$ & Cert slope (95\% CI) & $U_{\mathrm{Boot}}$ & Action \\
+\midrule
+GBM (pre-locked) & 0.600 & $-0.031$ & 0.27 $[0.06,0.49]$ & 0.021 & Recalibrate \\
+GBM Platt & 0.555 & $-0.010$ & 0.57 $[0.27,0.86]$ & 0.003 & Keep after re-audit$^\dagger$ \\
+NPI isotonic & 0.565 & $-0.040$ & 0.25 $[0.05,0.45]$ & 0.042 & Recalibrate \\
+NPI Platt & 0.570 & $+0.022$ & 0.76 $[0.42,1.09]$ & 0.051 & Keep \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+{\footnotesize $^\dagger$GBM Platt certificate slope $0.57$ $[0.27,0.86]$ still excludes 1
+(calibration flagged; test slope $0.91$), but the one-cycle stop ends the path.
+(The NPI Platt row in Table~\ref{tab:slope_eps_sens}, slope $0.76$ $[0.42,1.09]$,
+is a different incumbent.) Isotonic NPI: $10$ certificate probabilities at
+$0$/$1$ before $\varepsilon$-clipping; dropping the single most extreme
+certificate case flips $\bar d$ to $0$.}
+\end{table}

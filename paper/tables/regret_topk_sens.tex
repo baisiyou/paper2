@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Sensitivity of locked METABRIC certificate paired regret $d_i=\ell_{\pi}-\ell_{\mathrm{ref}}$ after removing the most negative (challenger-favoring) extremes. Median $d_i=0$; only ${\approx}10\%$ of cases favor routing. Dropping the single $d_i=-12.4$ case flips the mean from $-0.031$ to $+0.007$ and keeps the bootstrap gate refusing at $\gamma=0.01$.}
+\label{tab:regret_topk_sens}
+\begin{tabular}{lrrrrr}
+\toprule
+Subset & $n$ & mean $d$ & median & $P(d{<}0)$ & $U_{\mathrm{Boot}}$ \\
+\midrule
+all & 327 & -0.031 & 0.000 & 0.101 & 0.021 \\
+drop\_top1\_neg & 326 & 0.007 & 0.000 & 0.098 & 0.028 \\
+drop\_top3\_neg & 324 & 0.019 & 0.000 & 0.093 & 0.035 \\
+drop\_top5\_neg & 322 & 0.025 & 0.000 & 0.087 & 0.040 \\
+\bottomrule
+\end{tabular}
+\end{table}

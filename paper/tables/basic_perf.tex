@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Locked METABRIC test performance for the post hoc clinical incumbent (Platt-NPI) and the full-stack challenger (Platt-GBM).
+NLL is the primary proper scoring rule; AUROC/Brier are descriptive.
+Calibration intercept/slope come from logistic recalibration of logit-scores (ideal $(0,1)$); ECE is equal-width 10-bin expected calibration error.}
+\label{tab:basic_perf}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & NLL $\downarrow$ & Brier $\downarrow$ & AUROC $\uparrow$ & Intercept & Slope & ECE $\downarrow$ \\
+\midrule
+Platt-NPI & 0.570 & 0.190 & 0.687 & $+0.077$ & $0.893$ & $0.066$ \\
+Platt-GBM & 0.555 & 0.187 & 0.715 & $+0.013$ & $0.912$ & $0.026$ \\
+\bottomrule
+\end{tabular}}
+\end{table}

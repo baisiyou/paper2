@@ -20,8 +20,7 @@
     "cat_RADIO_THERAPY",
     "cat_HISTOLOGICAL_SUBTYPE",
     "cat_BREAST_SURGERY",
-    "cat_INTCLUST",
-    "cat_COHORT"
+    "cat_INTCLUST"
   ],
   "img_cols": [],
   "feature_cols": [
@@ -39,8 +38,8 @@
     "cat_RADIO_THERAPY",
     "cat_HISTOLOGICAL_SUBTYPE",
     "cat_BREAST_SURGERY",
-    "cat_INTCLUST",
-    "cat_COHORT"
+    "cat_INTCLUST"
   ],
-  "note": "Independent clinical survival cohort; no imaging. Censored-before-horizon excluded."
+  "excluded_from_models": ["cat_COHORT"],
+  "note": "Independent clinical survival cohort; no imaging. Censored-before-horizon excluded. cat_COHORT retained in the CSV for descriptives only and is not a model input."
 }

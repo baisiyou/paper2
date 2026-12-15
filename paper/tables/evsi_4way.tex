@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Four-strategy validation EVSI (treat-none / Platt-NPI / Platt-GBM / treat-all) via Bayesian bootstrap on locked METABRIC test ($M{=}8{,}000$), matching main-text Table~9~B. Best now $=$ GBM at $p_t{=}0.15$--$0.20$ (NLL REPLACE keeps NPI). Monte Carlo SE at $N{=}1{,}000$ (8${\times}$$M{=}1{,}000$ batches): EVPI SE ${\approx}(1.8,0.9,6.9){\times}10^{-5}$ and EVSI SE ${\approx}(1.5,0.9,6.6){\times}10^{-5}$ at $p_t{=}0.10/0.15/0.20$. ``Per $10^{4}$'' $=$ EVSI${\times}10{,}000$.}
+\label{tab:evsi_4way}
+\begin{tabular}{rrrrrrr}
+\toprule
+$p_t$ & $N$ & Best now & EVPI & EVSI & rEVSI & EVSI per $10^{4}$ \\
+\midrule
+0.10 & 1,000 & all & 0.0016 & 0.0013 & 0.82 & 13 \\
+0.10 & 4,000 & all & 0.0017 & 0.0016 & 0.95 & 16 \\
+0.15 & 1,000 & gbm & $1.7{\times}10^{-4}$ & $8.1{\times}10^{-5}$ & 0.47 & 0.81 \\
+0.15 & 4,000 & gbm & $1.5{\times}10^{-4}$ & $1.2{\times}10^{-4}$ & 0.82 & 1.2 \\
+0.20 & 1,000 & gbm & 0.0014 & 0.0008 & 0.58 & 8.0 \\
+0.20 & 4,000 & gbm & 0.0014 & 0.0012 & 0.86 & 12 \\
+\bottomrule
+\end{tabular}
+\end{table}

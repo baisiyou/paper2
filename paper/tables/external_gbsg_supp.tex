@@ -1,0 +1,34 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Rotterdam$\to$GBSG external transport (supplement). Models trained on
+Rotterdam complete-case train/cal; GBSG split 50/50 on the \emph{full} cohort
+(seed~7), including patients censored before 60 months. Primary gate uses
+IPCW-weighted paired NLL; complete-case is sensitivity.
+Intercept recalibration estimates $a$ on the certificate evaluable half and
+scores the test evaluable half (protocol departure).}
+\label{tab:external_gbsg_supp}
+\begin{tabular}{lc}
+\toprule
+Quantity & Estimate \\
+\midrule
+\multicolumn{2}{l}{\emph{Participant flow}} \\
+Rotterdam source $\to$ 60-mo evaluable & 2982 $\to$ 2752 \\
+GBSG source / evaluable / censored before 60\,mo & 686 / 406 / 280 (41\%) \\
+KM 60-mo event probability / complete-case event rate & 0.508 / 0.702 \\
+Rotterdam train / cal $n$ & 2064 / 688 \\
+GBSG certificate / test $n$ (evaluable) & 343 / 343 (203 / 203) \\
+\midrule
+\multicolumn{2}{l}{\emph{Primary IPCW certificate REPLACE}} \\
+Mean $d$ (GBM$-$NPI) / $U_{0.95}$ / action & $+0.031$ / $0.077$ / Refuse \\
+AUROC NPI / GBM (evaluable test) & 0.745 / 0.736 \\
+\midrule
+\multicolumn{2}{l}{\emph{Certificate-fit intercept (protocol departure), IPCW test}} \\
+Intercept $a$ (NPI / GBM) & $0.306$ / $0.210$ \\
+Test NLL NPI / GBM after recal ($\Delta$) & $0.617$ / $0.613$ ($+0.004$) \\
+\midrule
+\multicolumn{2}{l}{\emph{Complete-case sensitivity}} \\
+CC $U_{0.95}$ / test $\Delta$NLL (NPI$-$GBM) & $0.040$ / $+0.033$ \\
+\bottomrule
+\end{tabular}
+\end{table}
