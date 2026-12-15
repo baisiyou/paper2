@@ -5,7 +5,8 @@
 METABRIC certificate ($\gamma{=}0.01$).
 Primary rows compare each soft model to the isotonic-GBM incumbent used in the
 locked pipeline. Post hoc rows replace that incumbent with GBM-Platt on the
-same split. $U$ is the one-sided 95\% bootstrap upper bound on
+same split (soft probabilities taken from the locked audit arrays; GBM-Platt
+re-fit from raw GBM on Cal). $U$ is the one-sided 95\% bootstrap upper bound on
 $d_i=\ell_{\mathrm{chal}}-\ell_{\mathrm{inc}}$; pass requires $U{<}{-}\gamma$.
 Report-only audits do \emph{not} authorize deployment.}
 \label{tab:soft_gate_pass}
@@ -14,15 +15,15 @@ Report-only audits do \emph{not} authorize deployment.}
 Incumbent & Challenger & Cert $U$ / $\bar d$ & Test $U$ / $\bar d$ & Test NLL & Gate \\
 \midrule
 \multicolumn{6}{l}{\emph{Locked incumbent $=$ isotonic GBM (test NLL $0.600$)}} \\
-iso-GBM & Selective router & $-0.001$ / $-0.084$ & $+0.036$ / $+0.008$ & $0.608$ & refuse \\
+iso-GBM & Selective router & $-0.001$ / $-0.084$ & $+0.032$ / $+0.008$ & $0.608$ & refuse \\
 iso-GBM & Stacking & $-0.035$ / $-0.112$ & $+0.005$ / $-0.040$ & $0.560$ & pass cert / fail test \\
 iso-GBM & Weighted ensemble & $-0.025$ / $-0.100$ & $-0.003$ / $-0.040$ & $0.560$ & pass cert / fail test \\
-iso-GBM & MoE gate & $-0.026$ / $-0.092$ & $+0.007$ / $-0.036$ & $0.564$ & pass cert / fail test \\
+iso-GBM & MoE gate & $-0.025$ / $-0.092$ & $+0.007$ / $-0.036$ & $0.564$ & pass cert / fail test \\
 \midrule
 \multicolumn{6}{l}{\emph{Post hoc incumbent $=$ GBM-Platt (test NLL $0.565$)}} \\
 GBM-Platt & Stacking & $-0.002$ / $-0.018$ & $+0.010$ / $-0.005$ & $0.560$ & fail cert / fail test \\
 GBM-Platt & Weighted ensemble & $+0.005$ / $-0.006$ & $+0.005$ / $-0.005$ & $0.560$ & fail cert / fail test \\
-GBM-Platt & MoE gate & $+0.024$ / $-0.001$ & $+0.021$ / $+0.001$ & $0.564$ & fail cert / fail test \\
+GBM-Platt & MoE gate & $+0.030$ / $+0.002$ & $+0.018$ / $-0.001$ & $0.564$ & fail cert / fail test \\
 \bottomrule
 \end{tabular}
 
