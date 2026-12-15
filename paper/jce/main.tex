@@ -60,12 +60,12 @@ contrasts, net benefit, EVSI, Normal and clipped-extreme gate simulations, and
 Rotterdam-to-GBSG IPCW transport followed (TRIPOD+AI).
 
 \noindent\textbf{Results:}
-Without \texttt{COHORT}, the gate refused the router ($U{=}{-}0.001$) while the
-three soft models \emph{passed the gate (report-only)} against isotonic GBM
-($U\in[-0.035,-0.025]$). On test, NLL was $0.608$ for the router and $0.600$
-for isotonic GBM. Soft test NLL was $0.560$--$0.564$ (point gain
-${\approx}0.04$), but test bootstrap upper bounds were
-$U{=}{+}0.005$/$-0.003$/$+0.007$ and did not meet $U{<}{-}\gamma$; versus
+Without \texttt{COHORT}, the gate refused the router ($U{=}{-}0.001$) while soft
+models \emph{passed the gate (report-only)} against isotonic GBM
+($U\in[-0.035,-0.025]$; MoE fails a $K{=}4$ Bonferroni check). On test, NLL was
+$0.608$ for the router and $0.600$ for isotonic GBM. Soft test NLL was
+$0.560$--$0.564$ (point gain ${\approx}0.04$), but test bootstrap upper bounds
+were $U{=}{+}0.005$/$-0.003$/$+0.007$ and did not meet $U{<}{-}\gamma$; versus
 GBM-Platt (test NLL $0.565$) soft gains were only ${\approx}0.001$--$0.005$ and
 the post hoc certificate gate failed for all three. Router certificate
 $\bar d{=}{-}0.084$ was driven by clipped extremes; after symmetric deletion of
@@ -297,8 +297,9 @@ Table~\ref{tab:n_plan} instead uses the empirical locked-certificate scale
 $\sigma{=}0.367$ ($d_i{=}\ell_{\mathrm{GBM\text{-}Platt}}-\ell_{\mathrm{NPI\text{-}Platt}}$).
 The Normal law does \emph{not} generate the paper's isotonic clipping extremes
 (min $d{\approx}{-}13$ at $\varepsilon{=}10^{-6}$); a post hoc Supplement
-sensitivity therefore contaminates Normal draws with rare $\pm B_{\mathrm{clip}}$
-spikes at rate ${\approx}2/327$. Under this one-sided bootstrap gate,
+sensitivity therefore contaminates Normal draws with rare one-sided
+$-B_{\mathrm{clip}}$ spikes at rate ${\approx}2/327$ (METABRIC-like), plus a
+symmetric $\pm B$ check. Under this one-sided bootstrap gate,
 $\mu{=}0$ is the null of no mean advantage and $\mu{=}{-}\gamma$ is the Type~I
 boundary for superiority by at least $\gamma$ (authorize rates near the nominal
 $5\%$ are expected). We do \emph{not} use a same-certificate ``reuse''
@@ -334,10 +335,12 @@ models \textbf{passed the gate (report-only)} against isotonic GBM
 ($U{=}{-}0.035$, $-0.025$, $-0.025$; test NLL $0.560$/$0.560$/$0.564$ vs
 isotonic GBM $0.600$). Isotonic GBM assigned near-$0$/$1$ probabilities to
 $9$ certificate and $7$ test cases (of which $2$ and $1$ were wrong); soft
-gains largely smooth those extremes. On the test split the router showed no
-advantage: $\bar d{=}{+}0.008$ (95\% CI $-0.017$ to $+0.035$), with NLL $0.608$
-versus $0.600$ for isotonic GBM; the interval does not exclude a gain larger
-than $\gamma$. Soft models' test point gains were large
+gains partly smooth those extremes, but certificate passes that remain at
+$\varepsilon{\in}\{0.01,0.02\}$ imply residual gain beyond pure $\varepsilon$
+clipping (e.g., averaging less extreme specialists). On the test split the
+router showed no advantage: $\bar d{=}{+}0.008$ (95\% CI $-0.017$ to $+0.035$),
+with NLL $0.608$ versus $0.600$ for isotonic GBM; the interval does not exclude
+a gain larger than $\gamma$. Soft models' test point gains were large
 (${\approx}0.036$--$0.040$), but the \emph{gate} is the upper bound: test
 $U{=}{+}0.005$, $-0.003$, $+0.007$ (stacking/weighted/MoE), so none met
 $U{<}{-}\gamma$ against isotonic GBM. Under the $K{=}4$ Bonferroni quantile,
@@ -346,16 +349,15 @@ stacking and weighted ensemble still cleared $-\gamma$ on the certificate
 ($U_{\mathrm{Bonf}}{=}{-}0.008$). A post hoc re-gate with \textbf{GBM-Platt} as
 incumbent (test NLL $0.565$) failed for all three soft models on the
 certificate, and soft--Platt test NLL gaps were only
-${\approx}0.001$--$0.005{<}\gamma$. Soft certificate passes vs isotonic GBM
-did remain at $\varepsilon{\in}\{0.01,0.02\}$. Router certificate
-$\bar d{=}{-}0.084$ was carried by clipped extremes (minimum $d{=}{-}13.0$);
-symmetric deletion of two extremes on each side left a mean that was no longer
-below $-\gamma$ (post hoc). The earlier COHORT-era archive also refused the
-router ($U{=}0.021$). The locked claim is therefore: refuse router replacement
-of isotonic GBM; soft report-only passes against that incumbent should not be
-read as deployment authorization. One Platt recalibration of GBM followed by a
-same-certificate re-audit still kept GBM as incumbent. Complete-case test
-prevalence was $30.6\%$.
+${\approx}0.001$--$0.005{<}\gamma$. Router certificate $\bar d{=}{-}0.084$ was
+carried by clipped extremes (minimum $d{=}{-}13.0$); symmetric deletion of two
+extremes on each side left a mean that was no longer below $-\gamma$ (post
+hoc). The earlier COHORT-era archive also refused the router ($U{=}0.021$). The
+locked claim is therefore: refuse router replacement of isotonic GBM; soft
+report-only passes against that incumbent should not be read as deployment
+authorization. One Platt recalibration of GBM followed by a same-certificate
+re-audit still kept GBM as incumbent. Complete-case test prevalence was
+$30.6\%$.
 
 Isotonic calibration on the small Cal split pushed probabilities to the clipping
 boundary and sharpened certificate slope alarms, but the \emph{router}
@@ -400,12 +402,13 @@ $5$--$7\%$ across $n$: that boundary is the Type~I setting for ``superior by at
 least $\gamma$'' under a one-sided $\alpha{=}0.05$ gate, and the Monte Carlo rate
 is close to the nominal level. Rates under $\mu{=}0$ (no mean advantage) are
 smaller and are reported separately. That Normal grid does not reproduce
-isotonic clipping: when rare $\pm B_{\mathrm{clip}}$ spikes are mixed in at
-certificate-like rates, authorize probability at $\mu{=}{-}0.084$ falls from
-${\approx}0.97$ (Normal $\sigma{=}0.367$) to ${\approx}0.28$ (Supplement
-Table~\ref{tab:gate_sim_clipped}). Closed testing answers
-keep/recalibrate/revise within a model class; the certificate gate answers
-whether a router may replace GBM.\cite{vergouwe2017closed}
+isotonic clipping. Under one-sided $-B_{\mathrm{clip}}$ contamination
+(METABRIC-like; Supplement Table~S3), Type~I at $\mu{=}{-}\gamma$ inflates to
+${\approx}0.44$ (vs ${\approx}0.05$ Normal), because rare large negative spikes
+shift the bootstrap mean; a mean-preserving symmetric $\pm B$ law stays near
+nominal (${\approx}0.055$). Closed testing answers keep/recalibrate/revise
+within a model class; the certificate gate answers whether a router may replace
+GBM.\cite{vergouwe2017closed}
 Riley-style slope-precision $n$ (${\sim}4{,}000$ here) is not the REPLACE-power
 estimand.\cite{riley2021external}
 \begin{figure}[t]
@@ -416,9 +419,9 @@ simulation (planning $\sigma{=}0.30$; Table~\ref{tab:n_plan} uses empirical
 $\sigma{=}0.367$). Left: authorize probability vs.\ $n$ with Normal
 approximation overlays. Right: authorize rate under $\mu{=}0$ by $\gamma$
 (null of no mean advantage). Authorize rates at the Type~I boundary
-$\mu{=}{-}\gamma$ are in the Supplement (${\approx}5$--$7\%$ at
-$\gamma{=}0.01$). Vertical dotted line: $n{=}330$. Clipped-extreme contamination
-is a separate Supplement table.}
+$\mu{=}{-}\gamma$ are ${\approx}5$--$7\%$ at $\gamma{=}0.01$ under Normal draws;
+one-sided clipped-extreme contamination (Supplement Table~S3) inflates that
+rate. Vertical dotted line: $n{=}330$.}
 \label{fig:gate_sim}
 \end{figure}
 
@@ -510,8 +513,9 @@ validation EVSI prices further labels under net
 benefit.\cite{sadatsafavi2023voi,sadatsafavi2025evsi}
 We add a certificate refusal gate for cross-model REPLACE at an explicit margin,
 isotonic-clipping diagnostics, same-incumbent recalibrate-vs-replace contrasts,
-IPCW external transport, and Monte Carlo operating characteristics (including
-Type~I behavior at $\mu{=}{-}\gamma$).
+IPCW external transport, and Monte Carlo operating characteristics (Normal
+Type~I at $\mu{=}{-}\gamma$, plus a one-sided clipped-extreme contamination check
+in Supplement Table~S3).
 
 \textit{Limitations.} After the first GBM certificate/test look, we promoted
 NPI, added REPLACE contrasts, and dropped \texttt{COHORT}---those steps are

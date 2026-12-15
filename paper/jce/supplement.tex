@@ -62,6 +62,14 @@ artifacts in \texttt{outputs/soft\_vs\_gbm\_platt/}.
 
 \input{../tables/soft_gate_pass}
 
+\section{Clipped-extreme gate operating characteristics}
+Table~\ref{tab:gate_sim_clipped} (Table~S3) is the post hoc contamination check
+for the main-text Normal gate simulation: one-sided $-B_{\mathrm{clip}}$ spikes
+at certificate-like rates (METABRIC-like), with a symmetric $\pm B$ sensitivity.
+Script: \texttt{experiments/run\_gate\_sim\_clipped\_extremes.py}.
+
+\input{../tables/gate_sim_clipped}
+
 \section*{Brief glossary}
 Main-text claims use only keep / recalibrate / replace under the certificate
 NLL gate. Archived integrity tables may still show older selective-routing
@@ -94,6 +102,8 @@ positive-control rows.
 \midrule
 Participant flow (incl.\ Rotterdam/GBSG) & Table~\ref{tab:participant_flow} \\
 METABRIC baseline by event & Table~\ref{tab:metabric_baseline} \\
+Soft-gate / GBM-Platt sensitivity & Table~\ref{tab:soft_gate_pass} \\
+Clipped-extreme gate OC (one-sided $-B$) & Table~\ref{tab:gate_sim_clipped} \\
 Event counts / basic performance & Tables~\ref{tab:event_counts},~\ref{tab:basic_perf} \\
 NPI recalibrate path / REPLACE Bonferroni grid & Tables~\ref{tab:npi_recal},~\ref{tab:replace_gate} \\
 Full locked NB / re-splits / switching / EVSI A--D & Tables~\ref{tab:nb_prespec}--\ref{tab:evsi} \\
@@ -243,11 +253,8 @@ Single-use OC at $n{=}327$ (Table~\ref{tab:gate_oc}; $\sigma{\approx}0.316$ from
 paired residuals---slightly optimistic vs.\ main-text REPLACE $\sigma{=}0.339$)
 supports the underpowering narrative; main-text REPLACE re-splits are
 consistent with Normal-theory power at $\mu{\approx}{-}0.012$.
-Table~\ref{tab:gate_sim_clipped} adds a post hoc clipped-extreme contamination
-law (rare $\pm B_{\mathrm{clip}}$ spikes): at $\mu{=}{-}0.084$ the authorize
-rate drops from ${\approx}0.97$ (Normal $\sigma{=}0.367$) to ${\approx}0.28$,
-showing that the main-text Normal OC figure does not cover the isotonic
-clipping failure mode.
+Clipped-extreme contamination (one-sided and symmetric) is reported early as
+Table~\ref{tab:gate_sim_clipped} (Table~S3).
 Table~\ref{tab:slope_eps_sens} separates Wald and bootstrap slope CIs so they
 cannot be confused with Table~\ref{tab:npi_recal}.\cite{platt1999probabilistic,zadrozny2002transforming,efron1979bootstrap}
 Table~\ref{tab:two_stage_typeI} checks Type~I after slope-CI-triggered
@@ -255,7 +262,6 @@ Platt recalibration under empirical and Normal residual laws.
 Synthetic Type~I tables with $\sigma{=}0.05$ are optimistic (${\approx}1/6$ of
 clinical $\sigma$) and can show inflation at $n{\approx}30$--$40$.
 \input{../tables/gate_oc}
-\input{../tables/gate_sim_clipped}
 \input{../tables/slope_eps_sens}
 \input{../tables/eps_gate_sens}
 \input{../tables/two_stage_typeI}

@@ -24,7 +24,17 @@
       "p50_U": 0.03298106665721901
     },
     {
-      "law": "Normal \u03c3=0.367 + rare \u00b1clipped spikes (p\u22480.0061)",
+      "law": "Normal \u03c3=0.367 + one-sided \u2212B spikes (p\u22480.0061)",
+      "mu": 0.0,
+      "n": 330,
+      "gamma": 0.01,
+      "n_mc": 400,
+      "P_authorize": 0.3475,
+      "mean_U": 0.0012608235010327302,
+      "p50_U": 0.0035619061477001313
+    },
+    {
+      "law": "Normal \u03c3=0.367 + symmetric \u00b1B spikes (p\u22480.0061 each)",
       "mu": 0.0,
       "n": 330,
       "gamma": 0.01,
@@ -54,7 +64,17 @@
       "p50_U": 0.02298106665721901
     },
     {
-      "law": "Normal \u03c3=0.367 + rare \u00b1clipped spikes (p\u22480.0061)",
+      "law": "Normal \u03c3=0.367 + one-sided \u2212B spikes (p\u22480.0061)",
+      "mu": -0.01,
+      "n": 330,
+      "gamma": 0.01,
+      "n_mc": 400,
+      "P_authorize": 0.4425,
+      "mean_U": -0.008727808727464703,
+      "p50_U": -0.006423699912905931
+    },
+    {
+      "law": "Normal \u03c3=0.367 + symmetric \u00b1B spikes (p\u22480.0061 each)",
       "mu": -0.01,
       "n": 330,
       "gamma": 0.01,
@@ -84,7 +104,17 @@
       "p50_U": 0.02098106665721901
     },
     {
-      "law": "Normal \u03c3=0.367 + rare \u00b1clipped spikes (p\u22480.0061)",
+      "law": "Normal \u03c3=0.367 + one-sided \u2212B spikes (p\u22480.0061)",
+      "mu": -0.012,
+      "n": 330,
+      "gamma": 0.01,
+      "n_mc": 400,
+      "P_authorize": 0.48,
+      "mean_U": -0.01072553836088573,
+      "p50_U": -0.008420821125027152
+    },
+    {
+      "law": "Normal \u03c3=0.367 + symmetric \u00b1B spikes (p\u22480.0061 each)",
       "mu": -0.012,
       "n": 330,
       "gamma": 0.01,
@@ -114,7 +144,17 @@
       "p50_U": -0.051018933342781
     },
     {
-      "law": "Normal \u03c3=0.367 + rare \u00b1clipped spikes (p\u22480.0061)",
+      "law": "Normal \u03c3=0.367 + one-sided \u2212B spikes (p\u22480.0061)",
+      "mu": -0.084,
+      "n": 330,
+      "gamma": 0.01,
+      "n_mc": 400,
+      "P_authorize": 0.995,
+      "mean_U": -0.08264424380194957,
+      "p50_U": -0.0803171847613908
+    },
+    {
+      "law": "Normal \u03c3=0.367 + symmetric \u00b1B spikes (p\u22480.0061 each)",
       "mu": -0.084,
       "n": 330,
       "gamma": 0.01,

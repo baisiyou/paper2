@@ -1,31 +1,31 @@
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{Post hoc gate operating-characteristic sensitivity to rare
-clipped extremes (the METABRIC failure mode). Authorize iff
-$U_{\mathrm{Boot}}{<}{-}\gamma$ with $\gamma{=}0.01$, $n{=}330$,
-$B{=}300$, $400$ Monte Carlo replicates. Spike magnitude
-$B_{\mathrm{clip}}{=}{-}\log\varepsilon\approx13.8$ at rate
-${\approx}2/327$. Normal $\sigma{=}0.367$ matches Table~\ref{tab:n_plan};
-$\sigma{=}0.30$ is the rounded main-text planning value. These laws are not
-fitted to METABRIC $d_i$.}
+\caption{Post hoc gate OC under rare clipped extremes (METABRIC failure mode).
+Authorize iff $U_{\mathrm{Boot}}{<}{-}\gamma$ ($\gamma{=}0.01$, $n{=}330$,
+$B{=}300$, $400$ Monte Carlo replicates). Spike magnitude
+$B_{\mathrm{clip}}{=}{-}\log\varepsilon\approx13.8$.
+\textbf{One-sided} replaces a fraction ${\approx}2/327$ of draws by $-B_{\mathrm{clip}}$
+(matches the observed challenger-favoring extreme $d{\approx}{-}13$).
+\textbf{Symmetric} uses equal rates of $\pm B_{\mathrm{clip}}$ (mean-preserving;
+sensitivity only). Normal $\sigma{=}0.367$ matches Table~\ref{tab:n_plan};
+$\sigma{=}0.30$ is the rounded main-text planning value.}
 \label{tab:gate_sim_clipped}
-\begin{tabular}{lrr}
+\begin{tabular}{lrrr}
 \toprule
-Law / $\mu$ & $P$(authorize) & median $U$ \\
+Law & $\mu{=}0$ & $\mu{=}{-}\gamma$ & $\mu{=}{-}0.084$ \\
 \midrule
-Normal $\sigma{=}0.30$; $\mu{=}0$ & 0.015 & $+0.027$ \\
-Normal $\sigma{=}0.367$; $\mu{=}0$ & 0.022 & $+0.033$ \\
-Normal $\sigma{=}0.367$ $+$ rare $\pm$spikes; $\mu{=}0$ & 0.040 & $+0.123$ \\
-Normal $\sigma{=}0.30$; $\mu{=}{-}0.010$ & 0.050 & $+0.017$ \\
-Normal $\sigma{=}0.367$; $\mu{=}{-}0.010$ & 0.050 & $+0.023$ \\
-Normal $\sigma{=}0.367$ $+$ rare $\pm$spikes; $\mu{=}{-}0.010$ & 0.055 & $+0.113$ \\
-Normal $\sigma{=}0.30$; $\mu{=}{-}0.012$ & 0.070 & $+0.015$ \\
-Normal $\sigma{=}0.367$; $\mu{=}{-}0.012$ & 0.068 & $+0.021$ \\
-Normal $\sigma{=}0.367$ $+$ rare $\pm$spikes; $\mu{=}{-}0.012$ & 0.060 & $+0.111$ \\
-Normal $\sigma{=}0.30$; $\mu{=}{-}0.084$ & 0.990 & $-0.057$ \\
-Normal $\sigma{=}0.367$; $\mu{=}{-}0.084$ & 0.968 & $-0.051$ \\
-Normal $\sigma{=}0.367$ $+$ rare $\pm$spikes; $\mu{=}{-}0.084$ & 0.275 & $+0.039$ \\
+\multicolumn{4}{l}{\emph{$P$(authorize)}} \\
+Normal $\sigma{=}0.30$ & 0.015 & 0.050 & 0.990 \\
+Normal $\sigma{=}0.367$ & 0.022 & 0.050 & 0.968 \\
+One-sided $-B$ spikes & 0.347 & 0.443 & 0.995 \\
+Symmetric $\pm B$ spikes & 0.040 & 0.055 & 0.275 \\
+\midrule
+\multicolumn{4}{l}{\emph{Median $U$}} \\
+Normal $\sigma{=}0.30$ & $+0.027$ & $+0.017$ & $-0.057$ \\
+Normal $\sigma{=}0.367$ & $+0.033$ & $+0.023$ & $-0.051$ \\
+One-sided $-B$ spikes & $+0.004$ & $-0.006$ & $-0.080$ \\
+Symmetric $\pm B$ spikes & $+0.123$ & $+0.113$ & $+0.039$ \\
 \bottomrule
 \end{tabular}
 \end{table}

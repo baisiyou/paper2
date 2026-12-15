@@ -70,13 +70,15 @@ def main() -> None:
     def normal(sigma):
         return lambda rng, mu: rng.normal(mu, sigma, size=N)
 
-    def spike_mix(sigma, p_neg=2 / 327, p_pos=2 / 327, spike=SPIKE):
-        # METABRIC-like: rare challenger-favoring and incumbent-favoring clipped extremes
+    def spike_mix(sigma, p_neg=2 / 327, p_pos=0.0, spike=SPIKE):
+        # Default one-sided (METABRIC-like): rare challenger-favoring clipped extremes only.
+        # Optional p_pos>0 adds symmetric opposite-sign spikes (mean-preserving if p_neg=p_pos).
         def gen(rng, mu):
             d = rng.normal(mu, sigma, size=N)
             u = rng.random(N)
             d[u < p_neg] = -spike
-            d[(u >= p_neg) & (u < p_neg + p_pos)] = spike
+            if p_pos > 0:
+                d[(u >= p_neg) & (u < p_neg + p_pos)] = spike
             return d
 
         return gen
@@ -87,9 +89,16 @@ def main() -> None:
         rows.append(rate(normal(SIGMA_TABLE2), mu, f"Normal σ={SIGMA_TABLE2}"))
         rows.append(
             rate(
-                spike_mix(SIGMA_TABLE2),
+                spike_mix(SIGMA_TABLE2, p_neg=2 / 327, p_pos=0.0),
                 mu,
-                f"Normal σ={SIGMA_TABLE2} + rare ±clipped spikes (p≈{2/327:.4f})",
+                f"Normal σ={SIGMA_TABLE2} + one-sided −B spikes (p≈{2/327:.4f})",
+            )
+        )
+        rows.append(
+            rate(
+                spike_mix(SIGMA_TABLE2, p_neg=2 / 327, p_pos=2 / 327),
+                mu,
+                f"Normal σ={SIGMA_TABLE2} + symmetric ±B spikes (p≈{2/327:.4f} each)",
             )
         )
         print(f"done mu={mu}", flush=True)
