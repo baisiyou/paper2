@@ -1,12 +1,13 @@
 \begin{table}[t]
 \centering
 \small
-\caption{Feature-set sensitivity: Platt logistic on NPI alone vs.\ NPI plus
-ER/HER2/subtype vs.\ full-stack Platt-GBM.
+\caption{\textbf{COHORT-era archive} (not the no-\texttt{COHORT} primary lock).
+Feature-set sensitivity: Platt logistic on NPI alone vs.\ NPI plus
+ER/HER2/subtype vs.\ full-stack Platt-GBM (test NLL $0.555$).
 Locked-test NB deltas: percentile bootstrap 95\% CIs ($B{=}2000$).
 Locked paired NLL gap NPI$^+{-}$GBM ${\approx}0.006$ $[{-}0.025,{+}0.038]$ (CI includes both 0 and values ${>}\gamma$).
 Across 200 re-splits the median NPI$^+{-}$GBM NLL gap is $+0.004$ (IQR $-0.005$--$0.015$); $37\%$ of splits exceed $\gamma$ and $64\%$ are below $\gamma$.
-If the true gap equals the locked point estimate (${<}\gamma$), more certificate $n$ cannot authorize REPLACE at $\gamma{=}0.01$; that claim does not follow from the CI alone.}
+Primary no-\texttt{COHORT} Platt-GBM test NLL is $0.565$ (Table~\ref{tab:basic_perf}).}
 \label{tab:npi_plus_sens}
 \begin{tabular}{lrrr}
 \toprule

@@ -66,7 +66,11 @@ artifacts in \texttt{outputs/soft\_vs\_gbm\_platt/}.
 Table~\ref{tab:gate_sim_clipped} (Table~S3) is the post hoc contamination check
 for the main-text Normal gate simulation: one-sided $-B_{\mathrm{clip}}$ spikes
 at certificate-like rates (METABRIC-like), with a symmetric $\pm B$ sensitivity.
-Script: \texttt{experiments/run\_gate\_sim\_clipped\_extremes.py}.
+One-sided $-B$ spikes shift the mean by ${\approx}{-}0.084$, so the
+$\mu{=}{-}\gamma$ authorize rate ${\approx}0.44$ is \emph{not} a Type~I
+rate for the labeled $\mu$; the mean-preserving symmetric $\pm B$ law
+(${\approx}0.055$) is the Type~I check. Script:
+\texttt{experiments/run\_gate\_sim\_clipped\_extremes.py}.
 
 \input{../tables/gate_sim_clipped}
 
@@ -109,7 +113,9 @@ NPI recalibrate path / REPLACE Bonferroni grid & Tables~\ref{tab:npi_recal},~\re
 Full locked NB / re-splits / switching / EVSI A--D & Tables~\ref{tab:nb_prespec}--\ref{tab:evsi} \\
 GBSG IPCW / recalibration / flow detail & Section~\ref{sec:external_gbsg}; Table~\ref{tab:external_gbsg_supp} \\
 Gate simulation OC / closed testing / Riley $n$ & Section~\ref{sec:gate_sim}; Tables~\ref{tab:gate_sim_oc}--\ref{tab:riley_n} \\
-Slope-$\varepsilon$ (Wald vs bootstrap) / $\varepsilon$-gate & Tables~\ref{tab:slope_eps_sens},~\ref{tab:eps_gate_sens} \\
+Slope-$\varepsilon$ (Wald vs bootstrap) / $\varepsilon$-gate (no-\texttt{COHORT} router) & Tables~\ref{tab:slope_eps_sens},~\ref{tab:eps_gate_sens} \\
+Soft $\varepsilon{=}0.01$/$0.02$ clipping & Table~\ref{tab:soft_eps_sens} \\
+Platt re-audit (router vs GBM-Platt) & Table~\ref{tab:npi_recal} \\
 NPI$^+$ / treatment NB sensitivities & Tables~\ref{tab:treatment_nb_sens},~\ref{tab:npi_plus_sens} \\
 Formal Cert sample-size bounds (Hoeffding/EB) & Table~\ref{tab:formal_required_n} \\
 Protocol lock / commit record & Section~\ref{sec:lock} \\
@@ -118,7 +124,7 @@ IPCW decision curves (METABRIC) & Tables~\ref{tab:nb_ipcw_dca},~\ref{tab:nb_ipcw
 IPCW NLL/Brier sensitivity (frozen models) & Table~\ref{tab:ipcw_sens} \\
 METABRIC$\to$TCGA illustrative transport & Section~\ref{sec:transport}; Tables~\ref{tab:cross_cohort}--\ref{tab:cross_cohort_recal} \\
 TCGA / I-SPY1 exploratory refuses & Table~\ref{tab:clinical_cert} \\
-Gate OC / Type~I & Tables~\ref{tab:gate_oc},~\ref{tab:two_stage_typeI} \\
+Gate OC / Type~I (Normal grid; $\sigma$ scales distinguished in captions) & Tables~\ref{tab:gate_sim_oc},~\ref{tab:gate_oc},~\ref{tab:two_stage_typeI} \\
 Cohort descriptors (incl.\ Rotterdam/GBSG) & Table~\ref{tab:cohort_characteristics} \\
 \bottomrule
 \end{tabular}
@@ -141,10 +147,13 @@ Cohort descriptors (incl.\ Rotterdam/GBSG) & Table~\ref{tab:cohort_characteristi
 
 \section{Certificate-gate simulation, closed testing, and Riley $n$}
 \label{sec:gate_sim}
-Paired-regret Monte Carlo ($d_i\sim\mathcal{N}(\mu,0.30^2)$; $600$ replicates;
-bootstrap $B{=}300$) for authorize rates vs.\ Eq.~(1). Authorize rates at
-$\mu{=}{-}\gamma$ are Type~I boundary checks for superiority by at least
-$\gamma$; rates at $\mu{=}0$ are reported separately. A former
+Paired-regret Monte Carlo ($d_i\sim\mathcal{N}(\mu,0.30^2)$; $800$ replicates;
+bootstrap $B{=}400$) matching Table~\ref{tab:gate_sim_oc} and the main-text
+figure. Authorize rates at $\mu{=}{-}\gamma$ are Type~I boundary checks for
+superiority by at least $\gamma$ under this Normal law (${\approx}4$--$6\%$
+across $n$ in Table~\ref{tab:gate_sim_oc}); rates at $\mu{=}0$ are reported
+separately. One-sided clipped-extreme contamination (Table~\ref{tab:gate_sim_clipped})
+is a mean-shifted law, not that Type~I check. A former
 same-certificate ``reuse'' table that re-tested the same $d$ without
 recalibration is \emph{withdrawn} and is not used for claims. Vergouwe-style
 closed testing (no-\texttt{COHORT} re-lock) and Riley-style calibration-slope
@@ -167,14 +176,14 @@ sensitivity.\cite{royston2013external,foekens2000urokinase,schumacher1994gbsg,sa
 \input{tripod_checklist}
 \FloatBarrier
 
-\section{Protocol lock (anonymized)}
+\section{Protocol lock}
 \label{sec:lock}
 The incumbent-selection rule in \texttt{srr.reference.select\_reference} was locked
-in version control before certificate or test evaluation. Lock commit hash
-(content-addressed; does not identify authors):
-\texttt{a57087552965a6d311a7c723413d7d2ce2b257c7} (2026-08-13).
-How to verify the hash after acceptance is described in the cover letter
-(timestamped archive / restored history).
+in version control before certificate or test evaluation. Lock commit
+\texttt{a57087552965a6d311a7c723413d7d2ce2b257c7} (2026-08-13) is in the public
+history at \url{https://github.com/baisiyou/paper2} (\texttt{git cat-file -t}
+on that object, or \texttt{git log --all --oneline | grep a570875}).
+JCE review is single-anonymized; the URL is identifying by design.
 
 \section{Net benefit grids and IPCW decision curves}
 \label{sec:nb}
@@ -249,14 +258,17 @@ NPI--treat-all contrast within a near-tie ($\Delta{\approx}{+}0.004$).
 \FloatBarrier
 
 \section{Gate OC, slope-$\varepsilon$, and two-stage Type~I}
-Single-use OC at $n{=}327$ (Table~\ref{tab:gate_oc}; $\sigma{\approx}0.316$ from
-paired residuals---slightly optimistic vs.\ main-text REPLACE $\sigma{=}0.339$)
-supports the underpowering narrative; main-text REPLACE re-splits are
-consistent with Normal-theory power at $\mu{\approx}{-}0.012$.
+Single-use OC at $n{=}327$ (Table~\ref{tab:gate_oc}) uses
+COHORT-era residual SDs $0.316$/$0.339$. Those are \emph{not} the
+no-\texttt{COHORT} empirical $\sigma{=}0.367$ in the main-text sample-size
+table, nor the rounded planning $\sigma{=}0.30$ in Figure~3 /
+Table~\ref{tab:gate_sim_oc}.
 Clipped-extreme contamination (one-sided and symmetric) is reported early as
 Table~\ref{tab:gate_sim_clipped} (Table~S3).
 Table~\ref{tab:slope_eps_sens} separates Wald and bootstrap slope CIs so they
 cannot be confused with Table~\ref{tab:npi_recal}.\cite{platt1999probabilistic,zadrozny2002transforming,efron1979bootstrap}
+Table~\ref{tab:eps_gate_sens} is the no-\texttt{COHORT} router clipping grid;
+Table~\ref{tab:soft_eps_sens} is the matching soft-ensemble grid.
 Table~\ref{tab:two_stage_typeI} checks Type~I after slope-CI-triggered
 Platt recalibration under empirical and Normal residual laws.
 Synthetic Type~I tables with $\sigma{=}0.05$ are optimistic (${\approx}1/6$ of
@@ -264,6 +276,7 @@ clinical $\sigma$) and can show inflation at $n{\approx}30$--$40$.
 \input{../tables/gate_oc}
 \input{../tables/slope_eps_sens}
 \input{../tables/eps_gate_sens}
+\input{../tables/soft_eps_sens}
 \input{../tables/two_stage_typeI}
 \FloatBarrier
 
@@ -283,11 +296,12 @@ repeated CV; IPCW NLL is not reported for that design.
 \FloatBarrier
 
 \section{Integrity diagnostics (clipping, Brier, top-$k$)}
-\textbf{COHORT-era archive:} tables in this section (and
-Table~\ref{tab:clipping_sens} / Table~\ref{tab:eps_gate_sens}) still quote the
+\textbf{COHORT-era archive:} tables in this section, plus
+Table~\ref{tab:clipping_sens}, still quote the
 pre no-\texttt{COHORT} lock (e.g.\ $U{=}0.021$). They illustrate clipping /
 tail sensitivity of the \emph{router} gate under that earlier feature set and
-are not current primary evidence. Glossary terms above apply where older
+are not current primary evidence. The regenerated no-\texttt{COHORT} router
+clipping grid is Table~\ref{tab:eps_gate_sens}. Glossary terms above apply where older
 routing language appears in captions.
 \input{../tables/npi_diagnostics}
 \input{../tables/cert_test_slopes}
@@ -301,9 +315,11 @@ routing language appears in captions.
 \section{Bootstrap operating characteristics under synthetic laws}
 \label{sec:boot_sim}
 \textbf{Important:} Tables in this section use a synthetic residual scale
-$\sigma{\approx}0.05$. The main-text OC curves use the empirical Platt-NPI
-residual SD $\sigma{\approx}0.316$ and are the clinically relevant reference;
-power here is optimistic relative to that scale.\cite{efron1979bootstrap}
+$\sigma{\approx}0.05$. The clinically relevant OC references are planning
+$\sigma{=}0.30$ (main-text figure; Table~\ref{tab:gate_sim_oc}) and empirical
+no-\texttt{COHORT} $\sigma{=}0.367$ (sample-size table). Older $0.316$/$0.339$
+values are COHORT-era residual SDs in Table~\ref{tab:gate_oc}.
+Power here is optimistic relative to those clinical scales.\cite{efron1979bootstrap}
 Table~\ref{tab:boot_calibration} already reports the Cert-size Type~I/power
 grid; we do not repeat those panels as separate tables.
 

@@ -1,7 +1,8 @@
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{IPCW NLL/Brier on locked horizon-evaluable Test (models frozen). Censoring survival $\widehat G$ is fit on \emph{all} raw non-Test patients (including pre-horizon-censored). For METABRIC, Test exclusion for $\widehat G$ also removes the 30 grafted pre-horizon-censored Test assignees used in the IPCW decision-curve tables. Losses use mean-normalized weights among evaluable cases; $w_{\max}^{\mathrm{raw}}=\max 1/\widehat G$ is reported for scale comparability with the DCA tables. TCGA shows large IPCW level shifts because censoring survival near the horizon is low ($\bar G$ small) and $w_{\max}^{\mathrm{raw}}{=}4.77$ is large; ESS remains $37/41$ (not a low-ESS problem), but absolute NLL/Brier still move sharply under reweighting. I-SPY1 is repeated-CV and is reported complete-case only.}
+\caption{\textbf{COHORT-era archive} for METABRIC rows (isotonic-GBM test NLL $0.600$ is shared with the no-\texttt{COHORT} lock; CRR-Boot routing language is from the earlier protocol).
+IPCW NLL/Brier on locked horizon-evaluable Test (models frozen). Censoring survival $\widehat G$ is fit on \emph{all} raw non-Test patients (including pre-horizon-censored). For METABRIC, Test exclusion for $\widehat G$ also removes the 30 grafted pre-horizon-censored Test assignees used in the IPCW decision-curve tables. Losses use mean-normalized weights among evaluable cases; $w_{\max}^{\mathrm{raw}}=\max 1/\widehat G$ is reported for scale comparability with the DCA tables. TCGA shows large IPCW level shifts because censoring survival near the horizon is low ($\bar G$ small) and $w_{\max}^{\mathrm{raw}}{=}4.77$ is large; ESS remains $37/41$ (not a low-ESS problem), but absolute NLL/Brier still move sharply under reweighting. I-SPY1 is repeated-CV and is reported complete-case only.}
 \label{tab:ipcw_sens}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{llcccccc}

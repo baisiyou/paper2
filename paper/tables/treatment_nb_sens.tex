@@ -1,10 +1,13 @@
 \begin{table}[t]
 \centering
 \small
-\caption{Treatment-covariate sensitivity for the dual-criterion disagreement.
+\caption{\textbf{COHORT-era archive} (not the no-\texttt{COHORT} primary lock).
+Treatment-covariate sensitivity for the dual-criterion disagreement under the
+earlier 16-feature stack (GBM test NLL $0.555$; $\Delta$NB $+0.041$ at $p_t{=}0.15$).
 Platt-GBM refit without chemotherapy/hormone/radiotherapy/surgery indicators (12 features left).
 $\Delta{=}\mathrm{NB}_{\mathrm{GBM}}-\mathrm{NB}_{\mathrm{NPI}}$ on locked test; percentile bootstrap 95\% CI ($B{=}2000$).
-Certificate REPLACE against Platt-NPI still refuses after the ablation ($U_{\mathrm{Boot}}{=}0.051$, mean paired regret $+0.022$; full-stack $U_{\mathrm{Boot}}{=}0.051$, mean $+0.020$), so the NLL-keep vs NB-replace split is not driven by treatment columns.}
+Certificate REPLACE against Platt-NPI still refuses after the ablation.
+Primary no-\texttt{COHORT} NB is in Tables~\ref{tab:nb_prespec}--\ref{tab:nb_cert}.}
 \label{tab:treatment_nb_sens}
 \begin{tabular}{lrrr}
 \toprule

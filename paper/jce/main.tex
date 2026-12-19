@@ -356,13 +356,13 @@ hoc). The earlier COHORT-era archive also refused the router ($U{=}0.021$). The
 locked claim is therefore: refuse router replacement of isotonic GBM; soft
 report-only passes against that incumbent should not be read as deployment
 authorization. One Platt recalibration of GBM followed by a same-certificate
-re-audit still kept GBM as incumbent. Complete-case test prevalence was
+re-audit still kept GBM as incumbent (Supplement Table~S8). Complete-case test prevalence was
 $30.6\%$.
 
 Isotonic calibration on the small Cal split pushed probabilities to the clipping
 boundary and sharpened certificate slope alarms, but the \emph{router}
 bootstrap gate still refused at every clipping level examined
-(Supplement).\cite{niculescu2005predicting,platt1999probabilistic,zadrozny2002transforming}
+(Supplement Table~S31).\cite{niculescu2005predicting,platt1999probabilistic,zadrozny2002transforming}
 Table~\ref{tab:recal_vs_replace} compares recalibrate and replace from the
 \emph{same} starting incumbent (features exclude \texttt{COHORT}). From
 GBM-isotonic, Platt recalibration changed locked test NLL by $+0.035$
@@ -398,15 +398,16 @@ Figure~\ref{fig:gate_sim} (grids in the Supplement) calibrates Eq.~(1) under
 the Normal planning law: at $\gamma{=}0.01$ and $\sigma{=}0.30$, $n{=}330$ and
 $\mu{=}{-}0.012$ authorize in about $6\%$ of draws (power for a gap larger than
 the observed NPI--GBM median). At $\mu{=}{-}\gamma$, authorize rates are about
-$5$--$7\%$ across $n$: that boundary is the Type~I setting for ``superior by at
-least $\gamma$'' under a one-sided $\alpha{=}0.05$ gate, and the Monte Carlo rate
-is close to the nominal level. Rates under $\mu{=}0$ (no mean advantage) are
-smaller and are reported separately. That Normal grid does not reproduce
-isotonic clipping. Under one-sided $-B_{\mathrm{clip}}$ contamination
-(METABRIC-like; Supplement Table~S3), Type~I at $\mu{=}{-}\gamma$ inflates to
-${\approx}0.44$ (vs ${\approx}0.05$ Normal), because rare large negative spikes
-shift the bootstrap mean; a mean-preserving symmetric $\pm B$ law stays near
-nominal (${\approx}0.055$). Closed testing answers keep/recalibrate/revise
+$4$--$6\%$ across $n$ (Supplement Table~S17): that boundary is the Type~I setting
+for ``superior by at least $\gamma$'' under a one-sided $\alpha{=}0.05$ gate, and
+the Monte Carlo rate is close to the nominal level. Rates under $\mu{=}0$ (no
+mean advantage) are smaller and are reported separately. That Normal grid does
+not reproduce isotonic clipping. Under one-sided $-B_{\mathrm{clip}}$
+contamination (METABRIC-like; Supplement Table~S3), the mean itself shifts by
+${\approx}{-}0.084$, so the ${\approx}0.44$ authorize rate at the
+\emph{labeled} $\mu{=}{-}\gamma$ is not Type~I for that $\mu$
+(vs ${\approx}0.05$ Normal). A mean-preserving symmetric $\pm B$ law is the
+Type~I check and stays near nominal (${\approx}0.055$). Closed testing answers keep/recalibrate/revise
 within a model class; the certificate gate answers whether a router may replace
 GBM.\cite{vergouwe2017closed}
 Riley-style slope-precision $n$ (${\sim}4{,}000$ here) is not the REPLACE-power
@@ -419,9 +420,10 @@ simulation (planning $\sigma{=}0.30$; Table~\ref{tab:n_plan} uses empirical
 $\sigma{=}0.367$). Left: authorize probability vs.\ $n$ with Normal
 approximation overlays. Right: authorize rate under $\mu{=}0$ by $\gamma$
 (null of no mean advantage). Authorize rates at the Type~I boundary
-$\mu{=}{-}\gamma$ are ${\approx}5$--$7\%$ at $\gamma{=}0.01$ under Normal draws;
-one-sided clipped-extreme contamination (Supplement Table~S3) inflates that
-rate. Vertical dotted line: $n{=}330$.}
+$\mu{=}{-}\gamma$ are ${\approx}4$--$6\%$ at $\gamma{=}0.01$ under Normal draws
+(Supplement Table~S17). One-sided clipped-extreme contamination (Supplement
+Table~S3) shifts the mean and is not that Type~I check. Vertical dotted line:
+$n{=}330$.}
 \label{fig:gate_sim}
 \end{figure}
 
@@ -436,7 +438,7 @@ disagreeing in sign. Collecting $4{,}000$ further labels still has EVSI about
 $28$--$34$ net true positives per $10{,}000$ decisions under pooled current
 information at $p_t{=}0.20$ (Figure~\ref{fig:evsi}). On the same split, closed
 testing kept NPI and recalibrated GBM, while certificate REPLACE of NPI by GBM
-remained keep ($U{=}0.060$; Supplement). Switch if expected net-benefit gain
+remained keep ($U{=}0.051$; Bonferroni $U{=}0.060$; Supplement Table~S18). Switch if expected net-benefit gain
 exceeds switching cost; collect more labels only if that EVSI exceeds labeling
 cost.
 

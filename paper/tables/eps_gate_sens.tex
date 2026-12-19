@@ -1,19 +1,21 @@
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{\textbf{COHORT-era archive} (pre no-\texttt{COHORT} re-lock; $U{=}0.021$).
-METABRIC $\varepsilon$-clipping sensitivity of the \emph{router} NLL gate
-($\gamma{=}0.01$). Primary protocol uses $\varepsilon{=}10^{-6}$. Not current
-primary evidence.}
+\caption{No-\texttt{COHORT} $\varepsilon$-clipping sensitivity of the
+\emph{router} NLL gate vs isotonic GBM ($\gamma{=}0.01$). Primary protocol
+uses $\varepsilon{=}10^{-6}$. $U$ here is a seed-7 recompute on locked
+probabilities; the archived pipeline $U$ at $\varepsilon{=}10^{-6}$ is
+${-}0.001$. The gate refuses at every $\varepsilon$ shown.}
 \label{tab:eps_gate_sens}
 \begin{tabular}{lrrrr}
 \toprule
 $\varepsilon$ & mean $d$ & $\max|d|$ & $U_{\mathrm{Boot}}$ & Action \\
 \midrule
-1e-08 & -0.045 & 17.0 & 0.021 & refuse \\
-1e-06 & -0.031 & 12.4 & 0.021 & refuse \\
-1e-04 & -0.017 & 7.8 & 0.021 & refuse \\
-1e-02 & -0.003 & 3.2 & 0.022 & refuse \\
+1e-08 & -0.112 & 17.6 & -0.003 & refuse \\
+1e-06 & -0.084 & 13.0 & -0.003 & refuse \\
+1e-04 & -0.056 & 8.4 & -0.001 & refuse \\
+1e-02 & -0.028 & 3.8 & +0.003 & refuse \\
+2e-02 & -0.024 & 3.1 & +0.005 & refuse \\
 \bottomrule
 \end{tabular}
 \end{table}

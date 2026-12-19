@@ -1,23 +1,25 @@
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{Net benefit on locked METABRIC \emph{test} (complete-case; $n{=}330$; prevalence $30.6\%$).
-$\Delta_{\mathrm{GBM-NPI}}{=}\mathrm{NB}_{\mathrm{GBM}}-\mathrm{NB}_{\mathrm{NPI}}$;
-$\Delta_{\mathrm{GBM-all}}{=}\mathrm{NB}_{\mathrm{GBM}}-\mathrm{NB}_{\mathrm{all}}$;
-$\Delta_{\mathrm{NPI-all}}{=}\mathrm{NB}_{\mathrm{NPI}}-\mathrm{NB}_{\mathrm{all}}$.
-Intervals are percentile bootstrap 95\% CIs ($B{=}2000$). Treat-all/none are reference strategies.
-At $p_t{=}0.15$, most of $\Delta_{\mathrm{GBM-NPI}}$ is NPI falling below treat-all ($\Delta_{\mathrm{NPI-all}}{=}{-}0.025$; CI includes 0), not GBM beating treat-all ($\Delta_{\mathrm{GBM-all}}{=}0.016$).
-Same-split certificate/pooled NB is in Table~\ref{tab:nb_cert}. IPCW grids move the $p_t{=}0.20$ NPI--treat-all contrast within a near-tie (Supplement).}
+\caption{Net benefit on locked METABRIC \emph{test} (no-\texttt{COHORT};
+complete-case; $n{=}330$; prevalence $30.6\%$).
+$\Delta_{\mathrm{GBM-NPI}}{=}\mathrm{NB}_{\mathrm{GBM}}-\mathrm{NB}_{\mathrm{NPI}}$
+with percentile bootstrap 95\% CIs ($B{=}2000$) from the same run as
+Table~\ref{tab:nb_cert}.
+Treat-all contrasts are point estimates on that split
+($\Delta_{\mathrm{GBM-all}}$, $\Delta_{\mathrm{NPI-all}}$).
+At $p_t{=}0.15$, most of $\Delta_{\mathrm{GBM-NPI}}$ is NPI falling below
+treat-all, not GBM beating treat-all.}
 \label{tab:nb_prespec}
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{rrrrrrrr}
+\begin{tabular}{rrrrrrr}
 \toprule
-$p_t$ & NB$_{\mathrm{all}}$ & NB$_{\mathrm{NPI}}$ & NB$_{\mathrm{GBM}}$ & $\Delta_{\mathrm{GBM-NPI}}$ [95\% CI] & $\Delta_{\mathrm{GBM-all}}$ [95\% CI] & $\Delta_{\mathrm{NPI-all}}$ [95\% CI] \\
+$p_t$ & NB$_{\mathrm{all}}$ & NB$_{\mathrm{NPI}}$ & NB$_{\mathrm{GBM}}$ & $\Delta_{\mathrm{GBM-NPI}}$ [95\% CI] & $\Delta_{\mathrm{GBM-all}}$ & $\Delta_{\mathrm{NPI-all}}$ \\
 \midrule
-0.10 & 0.229 & 0.221 & 0.229 & $+0.008$ [$-0.006$, $+0.022$] & $-0.000$ [$-0.011$, $+0.007$] & $-0.008$ [$-0.023$, $+0.004$] \\
-0.15 & 0.184 & 0.158 & 0.199 & $+0.041$ [$+0.014$, $+0.071$] & $+0.016$ [$-0.001$, $+0.030$] & $-0.025$ [$-0.056$, $+0.003$] \\
-0.20 & 0.133 & 0.132 & 0.153 & $+0.021$ [$-0.012$, $+0.055$] & $+0.020$ [$-0.010$, $+0.049$] & $-0.001$ [$-0.033$, $+0.029$] \\
-0.30 & 0.009 & 0.094 & 0.095 & $+0.000$ [$-0.039$, $+0.040$] & $+0.086$ [$+0.038$, $+0.134$] & $+0.086$ [$+0.032$, $+0.138$] \\
+0.10 & 0.229 & 0.221 & 0.220 & $-0.001$ [$-0.015$, $+0.013$] & $-0.009$ & $-0.008$ \\
+0.15 & 0.184 & 0.158 & 0.188 & $+0.030$ [$+0.005$, $+0.058$] & $+0.005$ & $-0.026$ \\
+0.20 & 0.133 & 0.132 & 0.147 & $+0.015$ [$-0.013$, $+0.046$] & $+0.014$ & $-0.001$ \\
+0.30 & 0.009 & 0.094 & 0.074 & $-0.020$ [$-0.058$, $+0.019$] & $+0.065$ & $+0.086$ \\
 \bottomrule
 \end{tabular}}
 \end{table}

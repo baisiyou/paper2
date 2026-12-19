@@ -7,9 +7,14 @@ $B{=}300$, $400$ Monte Carlo replicates). Spike magnitude
 $B_{\mathrm{clip}}{=}{-}\log\varepsilon\approx13.8$.
 \textbf{One-sided} replaces a fraction ${\approx}2/327$ of draws by $-B_{\mathrm{clip}}$
 (matches the observed challenger-favoring extreme $d{\approx}{-}13$).
-\textbf{Symmetric} uses equal rates of $\pm B_{\mathrm{clip}}$ (mean-preserving;
-sensitivity only). Normal $\sigma{=}0.367$ matches Table~\ref{tab:n_plan};
-$\sigma{=}0.30$ is the rounded main-text planning value.}
+That law \emph{shifts} the mean by ${\approx}{-}0.084$, so rates in the
+$\mu{=}{-}\gamma$ column are \emph{not} Type~I for the labeled $\mu$.
+\textbf{Symmetric} $\pm B_{\mathrm{clip}}$ is mean-preserving and is the Type~I
+check (${\approx}0.055$ at $\mu{=}{-}\gamma$).
+Normal $\sigma{=}0.367$ is the no-\texttt{COHORT} empirical scale of
+$d_i{=}\ell_{\mathrm{GBM\text{-}Platt}}-\ell_{\mathrm{NPI\text{-}Platt}}$ on the
+locked certificate (main-text sample-size table); $\sigma{=}0.30$ is the
+rounded planning value in the main-text figure.}
 \label{tab:gate_sim_clipped}
 \begin{tabular}{lrrr}
 \toprule
